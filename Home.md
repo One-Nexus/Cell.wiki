@@ -15,5 +15,11 @@
 ## Overview
 
 <img src="http://www.onenexus.io/cell/images/GokuvsCell.gif" />
+
+## Installation & Setup
+
 <img src="http://www.onenexus.io/cell/images/TrunksvsCell.gif" />
+
+## API
+
 <img src="http://www.onenexus.io/cell/images/freizaandcell.gif" />
