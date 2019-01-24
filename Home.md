@@ -1,6 +1,6 @@
 [![Build Status](https://travis-ci.com/One-Nexus/Cell.svg?branch=master)](https://travis-ci.com/One-Nexus/Cell)
 
-> Style DOM elements that follow the Synergy naming convention (including BEM) using Sass
+> A Sass library for styling Synergy modules
 
 <img height="80px" src="http://onenexus.io/cell/images/cell-logo.png" />
 
@@ -11,6 +11,10 @@
 <img src="http://www.onenexus.io/cell/images/CellvsSatan.gif" />
 
 ## Overview
+
+Cell is used for styling DOM elements that follow the [Synergy naming convention](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Synergy-Values#3-naming-convention).
+
+> [Learn how to integrate with React components](#TODO)
 
 <img src="http://www.onenexus.io/cell/images/GokuvsCell.gif" />
 
