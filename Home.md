@@ -6,8 +6,8 @@
 
 * [Overview](#overview)
 * [Installation & Setup](#TODO)
-* [API](#api)
-* [Utilities](#utilities)
+* [Mixins](#mixins)
+* [Functions](#functions)
 
 <img src="http://www.onenexus.io/cell/images/CellvsSatan.gif" />
 
@@ -99,7 +99,7 @@ $component-glue: '__';
 
 <img src="http://www.onenexus.io/cell/images/TrunksvsCell.gif" />
 
-## API
+## Mixins
 
 Synergy comes with the following mixins to help create and structure your modules in the most efficient way possible:
 
@@ -113,9 +113,7 @@ Synergy comes with the following mixins to help create and structure your module
 
 <img src="http://www.onenexus.io/cell/images/freizaandcell.gif" />
 
-## Utilities
-
-Synergy comes with the following tools/utilities which are used internally by Synergy, but are also available in any projects which import Synergy:
+## Functions
 
 * [Config](#TODO)
 * [CSS Properties](#TODO)
