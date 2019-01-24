@@ -41,62 +41,6 @@ If you have installed Synergy via NPM this might look like:
 @import '../../node_modules/Synergy/dist/synergy';
 ```
 
-### Global Synergy Variables
-
-Synergy makes use of default Sass variables which can be overwritten by re-defining them in your project.
-
-<table>
-    <thead>
-        <tr>
-            <th>Variable</th>
-            <th>Default Value</th>
-            <th>Description</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><code>module-namespace</code></td>
-            <td>null</td>
-            <td>Prepend all selectors with a specified namespace</td>
-        </tr>
-        <tr>
-            <td><code>modifier-glue</code></td>
-            <td>'-'</td>
-            <td>The glue to use when appending modifiers to a selector</td>
-        </tr>
-        <tr>
-            <td><code>component-glue</code></td>
-            <td>'_'</td>
-            <td>The glue to use when appending components to a selector</td>
-        </tr>
-        <tr>
-            <td><code>selector-type</code></td>
-            <td>'flex'</td>
-            <td>The <a href="Sass-Mixin-–-Module#flex">default selector type</a> ('flex'|'chain'|'static')</td>
-        </tr>
-        <tr>
-            <td><code>extend-options</code></td>
-            <td>true</td>
-            <td>Enable to create a modifier when using the <a href="Sass-Mixin-–-Option">Option mixin</a></td>
-        </tr>
-        <tr>
-            <td><code>sass-config-parser</code></td>
-            <td>null</td>
-            <td>Name of optional custom Sass function to parse module configuration</td>
-        </tr>
-    </tbody>
-</table>
-
-```scss
-$module-namespace: 'synergy__'
-$modifier-glue: '--';
-$component-glue: '__';
-
-// `header_wrapper-large` would now become `synergy__header__wrapper--large`
-
-@import 'PATH/TO/Synergy';
-```
-
 <img src="http://www.onenexus.io/cell/images/TrunksvsCell.gif" />
 
 ## Mixins
