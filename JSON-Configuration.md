@@ -1,4 +1,4 @@
-If you intend to use JSON configuration for your Synergy modules, you will also need to configure your Sass compiler to use [node-sass-json-importer](https://www.npmjs.com/package/node-sass-json-importer) if you are using Node-Sass, or [Sass JSON Vars](https://github.com/vigetlabs/sass-json-vars) if you are using Ruby Sass:
+If you intend to use JSON configuration for your Cell components, you will also need to configure your Sass compiler to use [node-sass-json-importer](https://www.npmjs.com/package/node-sass-json-importer) if you are using Node-Sass, or [Sass JSON Vars](https://github.com/vigetlabs/sass-json-vars) if you are using Ruby Sass:
 
 ## Node-Sass
 
@@ -16,9 +16,12 @@ node-sass /PATH/TO/app.scss --importer=node_modules/node-sass-json-importer/dist
 {
     test: /\.scss$/,
     use: [
-        {loader: 'sass-loader', options: {
-            importer: require('node-sass-json-importer'),
-        }}
+        {
+            loader: 'sass-loader', 
+            options: {
+                importer: require('node-sass-json-importer')
+            }
+        }
     ]
 }
 ```
