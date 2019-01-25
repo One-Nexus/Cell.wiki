@@ -7,7 +7,7 @@
 * [Overview](#overview)
 * [Installation & Setup](#TODO)
 * [Mixins](#mixins)
-* [Functions](#functions)
+* [Utility Functions](#utility-functions)
 
 <img src="http://www.onenexus.io/cell/images/CellvsSatan.gif" />
 
@@ -17,35 +17,37 @@ Cell is used for styling DOM elements that follow the [Synergy naming convention
 
 > [Learn how to integrate with React components](#TODO)
 
-* Synergy is used for creating modular, configurable and scalable Sass components
+* Cell is used for creating modular, configurable and scalable Sass components
 * Works with any Sass implementation (Ruby, Dart, Node...)
 * Requires Sass 3.4+ (4.9+ if using Node-Sass)
-* To import configuration as JSON, Synergy requires [node-sass-json-importer](https://github.com/Updater/node-sass-json-importer) (for Node Sass) or [sass-json-vars](https://github.com/vigetlabs/sass-json-vars) (for Ruby Sass)
+* To import configuration as JSON, Cell requires [node-sass-json-importer](https://github.com/Updater/node-sass-json-importer) (for Node Sass) or [sass-json-vars](https://github.com/vigetlabs/sass-json-vars) (for Ruby Sass)
 
 <img src="http://www.onenexus.io/cell/images/GokuvsCell.gif" />
 
 ## Installation & Setup
 
+> Head over to the [installation](Installation) page for full installation instructions
 
-> Head over to the [installation](Installation) page for installation instructions
-
-To use Synergy in your Sass project, simply import the Synergy Sass library into your project:
-
-```scss
-@import 'PATH/TO/synergy';
+```
+npm install --save @onenexus/cell
 ```
 
-If you have installed Synergy via NPM this might look like:
+```scss
+// this path will vary depending on where the library is imported
+@import '../../node_modules/@onenexus/cell/dist/cell';
+```
+
+If you are using Node Sass, you can import the library anywhere using:
 
 ```scss
-@import '../../node_modules/Synergy/dist/synergy';
+@import '~@onenexus/cell/dist/cell';
 ```
 
 <img src="http://www.onenexus.io/cell/images/TrunksvsCell.gif" />
 
 ## Mixins
 
-Synergy comes with the following mixins to help create and structure your modules in the most efficient way possible:
+Cell comes with the following mixins to help create and structure your modules in the most efficient way possible:
 
 * [Module](#TODO)
 * [Component](#TODO)
@@ -57,7 +59,7 @@ Synergy comes with the following mixins to help create and structure your module
 
 <img src="http://www.onenexus.io/cell/images/freizaandcell.gif" />
 
-## Functions
+## Utility Functions
 
 * [Config](#TODO)
 * [CSS Properties](#TODO)
