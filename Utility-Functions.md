@@ -3,7 +3,7 @@
 > Used to merge a module's default configuration with any custom configuration
 
 ```sass
-config($map-old, $map-new, $parser)
+config($defaults, $custom, $parser)
 ```
 
 <table class="table">
@@ -16,12 +16,12 @@ config($map-old, $map-new, $parser)
     </thead>
     <tbody>
         <tr>
-            <td><code>$map-old</code></td>
+            <td><code>$defaults</code></td>
             <td><code>Map</td>
             <td>The map which holds default configuration</td>
         </tr>
         <tr>
-            <td><code>$map-new</code></td>
+            <td><code>$custom</code></td>
             <td><code>Map</td>
             <td>The map which holds custom values</td>
         </tr>
