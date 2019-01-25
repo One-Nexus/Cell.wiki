@@ -26,8 +26,6 @@ Cell is used for styling DOM elements that follow the [Synergy naming convention
 
 ## Installation & Setup
 
-> Head over to the [installation](Installation) page for full installation instructions
-
 ```
 npm install --save @onenexus/cell
 ```
@@ -42,6 +40,8 @@ If you are using Node Sass, you can import the library anywhere using:
 ```scss
 @import '~@onenexus/cell/dist/cell';
 ```
+
+> See the [JSON Configuration](https://github.com/One-Nexus/Cell/wiki/JSON-Configuration) page for instructions on how to use JSON configuration
 
 <img src="http://www.onenexus.io/cell/images/TrunksvsCell.gif" />
 
