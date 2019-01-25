@@ -131,7 +131,7 @@ The value will be determined to be enabled if:
 
 ### Example
 
-```scss
+```sass
 @mixin accordion($custom: ()) {
     $accordion: config((
         'name': 'accordion',
