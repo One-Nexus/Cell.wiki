@@ -2,7 +2,9 @@ If you intend to use JSON configuration for your Cell components, you will also 
 
 ## Node-Sass
 
-> npm install --save-dev node-sass-json-importer
+```
+npm install --save-dev node-sass-json-importer
+```
 
 ### CLI
 
@@ -28,7 +30,9 @@ node-sass /PATH/TO/app.scss --importer=node_modules/node-sass-json-importer/dist
 
 ## Ruby Sass
 
-> gem install sass-json-vars
+```
+gem install sass-json-vars
+```
 
 ### CLI
 
