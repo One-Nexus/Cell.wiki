@@ -100,8 +100,7 @@ enabled($option, $true-value, $false-value)
 
 The value will be determined to be enabled if:
 
-* The value is a map which contains an `enabled` key that evaluates to a `truthy` value
-* The value evaluates to a `truthy` value (unless the value is a map which contains an `enabled` key that evaluates to a `falsey` value)
+* The value evaluates to a `truthy` value - unless the value is a map which contains an `enabled` key that evaluates to a `falsey` value
 
 <table class="table">
     <thead>
