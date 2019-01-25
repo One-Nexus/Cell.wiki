@@ -49,13 +49,13 @@ If you are using Node Sass, you can import the library anywhere using:
 
 Cell comes with the following mixins to help create and structure your modules in the most efficient way possible:
 
-* [Module](#TODO)
-* [Component](#TODO)
-* [Modifier](#TODO)
-* [Option](#TODO)
-* [Value](#TODO)
-* [Extend](#TODO)
-* [Context](#TODO)
+* [Module](https://github.com/One-Nexus/Cell/wiki/Module())
+* [Component](https://github.com/One-Nexus/Cell/wiki/Component())
+* [Modifier](https://github.com/One-Nexus/Cell/wiki/Modifier())
+* [Option](https://github.com/One-Nexus/Cell/wiki/Option())
+* [Value](https://github.com/One-Nexus/Cell/wiki/Value())
+* [Extend](https://github.com/One-Nexus/Cell/wiki/Extend())
+* [Context](https://github.com/One-Nexus/Cell/wiki/Context())
 
 <img src="http://www.onenexus.io/cell/images/freizaandcell.gif" />
 
