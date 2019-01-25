@@ -4,13 +4,13 @@ If you intend to use JSON configuration for your Synergy modules, you will also 
 
 > npm install --save-dev node-sass-json-importer
 
-#### CLI
+### CLI
 
 ```
 node-sass /PATH/TO/app.scss --importer=node_modules/node-sass-json-importer/dist/node-sass-json-importer.js
 ```
 
-#### Webpack
+### Webpack
 
 ```
 {
@@ -27,13 +27,13 @@ node-sass /PATH/TO/app.scss --importer=node_modules/node-sass-json-importer/dist
 
 > gem install sass-json-vars
 
-#### CLI
+### CLI
 
 ```
 sass /PATH/TO/app.scss -r sass-json-vars
 ```
 
-#### Grunt
+### Grunt
 
 ```js
 sass: {
@@ -46,7 +46,7 @@ sass: {
 }
 ```
 
-#### Gulp
+### Gulp
 
 ```js
 gulp.task('sass', function () {
