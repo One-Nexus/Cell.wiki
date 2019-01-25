@@ -1,6 +1,6 @@
 ## Config
 
-> Used to merge a module's default configuration with any custom values passed to the module
+> Used to merge a module's default configuration with any custom configuration
 
 ```sass
 config($map-old, $map-new, $parser)
