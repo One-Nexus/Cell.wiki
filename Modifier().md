@@ -1,0 +1,233 @@
+> [View Real Example](https://git.io/vHDXx) | [View SassDocs](http://esr360.github.io/Synergy/docs/sass/#undefined-mixin-modifier)
+
+* [Overview](#overview)
+* [Parameters](#parameters)
+* [Nested Modifiers](#nested-modifiers)
+
+## Overview
+
+> [Learn more](What-Is-a-Modifier) about modifiers
+
+* Must be used within a [`Module`](Sass-Mixin-–-Module) or [`Component`](Sass-Mixin-–-Component) mixin
+
+```scss
+@include modifier($modifiers, $special, $glue) {
+    ...    
+}
+```
+
+###### Example
+
+```scss
+@include module('button') {
+    
+    ...
+    
+    @include modifier('small') {
+        font-size: 0.75em;
+    }
+    
+    @include modifier('large') {
+        font-size: 1.5em;
+    }
+    
+}
+```
+
+```html
+<div class="button">Button</div>
+<div class="button-small">Button</div>
+<div class="button-large">Button</div>
+```
+
+###### CSS Output
+
+```css
+.button, [class*="button-"] {
+    ...
+}
+[class*="button-"][class*="-small"] {
+    font-size: 0.75em;
+}
+[class*="button-"][class*="-large"] {
+    font-size: 1.5em;
+}
+```
+
+You can use any number of modifiers on a single element in the HTML, and in any order, for example:
+
+```html
+<div class="button-large-round-primary">...</div>
+<div class="button-primary-large-round">...</div>
+```
+
+## Parameters
+
+* [`$modifiers`](#modifiers)
+* [`$special`](#special)
+* [`$glue`](#glue)
+
+### `$modifiers`
+
+<table>
+    <tr>
+        <td><b>Type</b></td>
+        <td><code>string</code> | <code>list</code></td>
+    </tr>
+    <tr>
+        <td><b>Description</b></td>
+        <td>[required] the name of the desired modifier(s)</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td><code>undefined</code></td>
+    </tr>
+</table>
+
+`$modifiers` is usually a single value but can also be a list, eg. `('small', 'large')`, should you wish to apply styles to more than one modifier. For such instances, an alias mixin of `modifiers()` is available:
+
+```scss
+@include module('button') {
+    
+    ...
+    
+    @include modifiers(('buy-now', 'add-to-basket')) {
+        text-transform: uppercase;
+    }
+    
+    @include modifier('buy-now') {
+        ...
+    }
+    
+    @include modifier('add-to-basket') {
+        ...
+    }
+    
+}
+```
+
+###### CSS Output
+
+```css
+.button, [class*="button-"] {
+    ...
+}
+[class*="button-"][class*="-buy-now"], 
+[class*="button-"][class*="-add-to-basket"] {
+    text-transform: uppercase;
+}
+[class*="button-"][class*="-buy-now"] {
+    ...
+}
+[class*="button-"][class*="-add-to-basket"] {
+    ...
+}
+```
+
+### `$special`
+
+<table>
+    <tr>
+        <td><b>Type</b></td>
+        <td><code>string</code></td>
+    </tr>
+    <tr>
+        <td><b>Description</b></td>
+        <td>Set a special operator</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td><code>null</code></td>
+    </tr>
+</table>
+
+### `$glue`
+
+<table>
+    <tr>
+        <td><b>Type</b></td>
+        <td><code>string</code></td>
+    </tr>
+    <tr>
+        <td><b>Description</b></td>
+        <td>The glue to chain modifiers to modules and components</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td><code>-</code></td>
+    </tr>
+</table>
+
+If you want to use a different string to chain modifiers to modules/components, you can pass the `$glue` parameter when including the modifier:
+
+```scss
+@include module('button') {
+    @include modifier('large', $glue: '--') {
+        ...    
+    }    
+}
+```
+
+###### CSS Output
+
+```css
+[class*="button--"][class*="--large"] {
+    ...
+}
+```
+
+To globally change the modifier glue, pass the `$modifier-glue` variable with before including your modules.
+
+```scss
+// Set custom modifier glue
+$modifier-glue: '--';
+
+// Import Synergy
+@import "path/to/synergy"
+
+// Modules
+...
+```
+
+## Nested Modifiers
+
+The `modifier()` mixin is infinitely nestable allowing you to require more than one modifier for styles to take effect:
+
+```scss
+@include module('header') {
+    
+    ...
+    
+    @include modifier('side') {
+        position: absolute;
+        @include modifier('left') {
+            left: 0;
+        }
+        @include modifier('right') {
+            right: 0;
+        }
+    }
+    
+}
+```
+
+```html
+<div class="header-side-left">...</div>
+```
+
+###### CSS Output
+
+```css
+.header, [class*="header-"] {
+    ...
+}
+[class*="header-"][class*="-side"] {
+    position: absolute;
+}
+[class*="header-"][class*="-side"][class*="-left"] {
+    left: 0;
+}
+[class*="header-"][class*="-side"][class*="-right"] {
+    right: 0;
+}
+```
