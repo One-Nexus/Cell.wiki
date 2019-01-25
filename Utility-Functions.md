@@ -92,7 +92,66 @@ This is useful to act as an effective `middleware` for your configuration, shoul
 
 ## Enabled
 
-> Return a CSS property if the passed option is enabled
+> Return a CSS property if the passed option is determined to be enabled
+
+```sass
+enabled($option, $true-value, $false-value)
+```
+
+The value will be determined to be enabled if:
+
+* The value is a map which contains an `enabled` key that evaluates to a `truthy` value
+* The value evaluates to a `truthy` value (unless the value is a map which contains an `enabled` key that evaluates to a `falsey` value)
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Param</th>
+            <th>Type</th>
+            <th>Info</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>$option</code></td>
+            <td><code>(String|List)</td>
+            <td>The option of interest</td>
+        </tr>
+        <tr>
+            <td><code>$true-value</code></td>
+            <td><code>*</td>
+            <td>The value to return if <code>$option</code> is determined to be <code>enabled</code></td>
+        </tr>
+        <tr>
+            <td><code>$false-value</code></td>
+            <td><code>*</td>
+            <td>The value to return if <code>$option</code> is not determined to be <code>enabled</code></td>
+        </tr>
+    </tbody>
+</table>
+
+### Example
+
+```scss
+@mixin accordion($custom: ()) {
+    $accordion: config((
+        'name': 'accordion',
+        'someOption': true,
+        'foo': (
+            'bar': (
+                'enabled': true
+            )
+        )
+    ), $custom);
+
+    @include module {
+        color: if(enabled('someOption', red, blue);
+        font-family: if(enabled(('foo', 'bar'), 'Comic Sans', 'Helvetica');        
+
+        ...
+    }
+}
+```
 
 ## Value Enabled
 
