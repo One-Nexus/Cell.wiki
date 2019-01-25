@@ -62,14 +62,8 @@ Cell comes with the following mixins to help create and structure your modules i
 ## Utility Functions
 
 * [Config](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#config)
-* [CSS Properties](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#css-properties)
 * [Enabled](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#enabled)
-* [Get Styles](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#get-styles)
-* [Module Tree](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#module-tree)
+* [Value Enabled](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#value-enabled)
 * [Option](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#option)
-* [Remove Components](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#remove-components)
-* [Remove Modifiers](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#remove-modifiers)
-* [Selector](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#selector)
 * [Setting](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#setting)
 * [This](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#this)
-* [Value Enabled](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#value-enabled)
