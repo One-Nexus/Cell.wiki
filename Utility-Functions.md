@@ -2,10 +2,6 @@
 
 @TODO
 
-## CSS Properties
-
-@TODO
-
 ## Enabled
 
 @TODO
