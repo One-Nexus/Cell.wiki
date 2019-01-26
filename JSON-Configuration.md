@@ -44,7 +44,7 @@ const SassJSONImporter = require('@onenexus/sass-json-importer');
 > In Node.js projects with Node-Sass and Cell installed, no setup is needed if you generate your CSS using the `node-sass` CLI command
 
 ```
-node-sass /PATH/TO/app.scss --importer=node_modules/sass-json-importer/dist/sass-json-importer.js
+node-sass /PATH/TO/app.scss --importer=node_modules/@onenexus/sass-json-importer/dist/sass-json-importer.js
 ```
 
 ### Ruby Sass
