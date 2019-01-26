@@ -173,4 +173,35 @@ For the continuous data, which will effectively be the accordion's *cosmetic* da
 
 ## Configuration (JSON)
 
-@TODO
+> [Learn more](#TODO) about module configuration
+
+```js
+{
+    "accordion": {
+        "name": "accordion",
+        "title": {
+            "background": "transparent",
+            "color": "#444444",
+            "border": "1px solid rgba(black, 0.15)",
+            "padding": "1em",
+            "transition": "0.4s",
+            ":hover": {
+                "background": "#384BC9",
+                "border-color": "#384BC9",
+                "color": "white"
+            },
+            "active": {
+                "background": "#2E3882",
+                "border-color": "#2E3882",
+                "color": "white",
+            }
+        },
+        "content": {
+            "background": "white",
+            "color": "#444444",
+            "border": "1px solid rgba(black, 0.15)",
+            "padding": "1.5em"
+        }
+    }
+}
+```
