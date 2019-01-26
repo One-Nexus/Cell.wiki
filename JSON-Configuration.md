@@ -92,7 +92,7 @@ It's important to note that upon importing a `.json` file into you `.scss` file,
 
 ###### /config.json
 
-```json
+```js
 {
     "foo": "red",
     "bar": {
