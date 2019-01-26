@@ -53,6 +53,10 @@ The interface in a Synergy module is essentially the markup; the place where int
 ###### modules/accordion/accordion.jsx
 
 ```jsx
+// Import Lucid library
+import { Module, Component } from '@onenexus/lucid';
+
+// Import module assets
 import configuration from './assets/configuration.json';
 import interactions from './assets/interactions.js';
 
