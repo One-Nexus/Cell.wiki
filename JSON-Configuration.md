@@ -123,7 +123,7 @@ It's important to note that upon importing a `.json` file into you `.scss` file,
 
 The best way to organise JSON configuration files for Synergy modules is to have a single top-level key named after your modules which contains your module's configuration:
 
-```json
+```js
 {
     "accordion": {
         ...
