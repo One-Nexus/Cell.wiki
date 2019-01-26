@@ -13,7 +13,7 @@ Each area of concern is to be handled independently without having strict depend
 
 <p align="center"><img src="http://www.onenexus.io/synergy/module-illustration.png?v=1" width="600px" /></p>
 
-Cell was built to tackle the `styles` area of concern with regard to a Synergy module, using `Sass` as the technology. An alternative is [Polymorph](#TODO), which solves the same problem only sing `JavaScript` as the technology.
+Cell was built to tackle the `styles` area of concern with regard to a Synergy module, using `Sass` as the technology. An alternative is [Polymorph](https://github.com/One-Nexus/Polymorph), which solves the same problem only sing `JavaScript` as the technology.
 
 This guide will walk through how to create a Synergy module using Cell for styling. For the bigger picture, see the [Creating a Module](#TODO) page for the [Synergy](#TODO) repository.
 
@@ -128,7 +128,7 @@ From our interface we can identify the following components:
 }
 ```
 
-So far we have used the [Module](#TODO) and [Component](#TODO) mixins, as well as the [`config`](#TODO) function. This file is where will we keep fundamental style properties for the accordion. Fundamental style properties include:
+So far we have used the [Module](https://github.com/One-Nexus/Cell/wiki/Module()) and [Component](https://github.com/One-Nexus/Cell/wiki/Component()) mixins, as well as the [`config`](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#config) function. This file is where will we keep fundamental style properties for the accordion. Fundamental style properties include:
 
 * Properties that determine layout/structure
 * Properties that are unlikely to ever change
@@ -169,13 +169,13 @@ Adding all the discrete data (fundamental styles) to our Accordion `styles.scss`
 }
 ```
 
-* We have introduced the [`modifier`](#TODO) mixin to toggle visibility with the presence of an `active` modifier
+* We have introduced the [`modifier`](https://github.com/One-Nexus/Cell/wiki/Modifier()) mixin to toggle visibility with the presence of an `active` modifier
 
 For the continuous data, which will effectively be the accordion's *cosmetic* data, we will allow this to be configurable, so it will be added to the accordion's configuration.
 
 ## Configuration (JSON)
 
-> [Learn more](#TODO) about module configuration
+> [Learn more](https://github.com/One-Nexus/Cell/wiki/Module-Configuration) about module configuration
 
 This file is to be used to contain all configurable aspects of the module, regardless of whether or not they relate to styles or interactions. As Lucid is able to match configuration property keys to CSS properties, this allows you to effectively make cosmetic changes to your module without touching any source code (by just modifying the `configuration.json` file).
 
@@ -243,7 +243,7 @@ export function toggle(event) {
 
 ###### Using sQuery
 
-> [Learn More](#TODO) about sQuery
+> [Learn More](https://github.com/One-Nexus/sQuery) about sQuery
 
 ```js
 export default {
@@ -328,7 +328,7 @@ It's now possible to render a complete UI accordion using what we've created.
 <div id="demo"></div>
 ```
 
-> Checkout [Polymorph](#TODO) to style your Synergy modules using JavaScript
+> Checkout [Polymorph](https://github.com/One-Nexus/Polymorph) to style your Synergy modules using JavaScript
 
 ```jsx
 import React from 'react';
