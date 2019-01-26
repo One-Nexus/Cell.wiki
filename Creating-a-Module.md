@@ -9,15 +9,15 @@ A Synergy module is essentially a UI component that's been broken up into the fo
 
 Each area of concern is to be handled independently without having strict dependencies on each other; i.e if you remove the styles aspect of a Synergy module, you should still be able to render a functional, but styleless, UI component. Likewise, if you remove the interactions aspect of a Synergy module, you should still be able to render a styled, but functionless component etc.
 
+> This is an opinionated guide to building a Synergy module using Cell for styles
+
 <p align="center"><img src="http://www.onenexus.io/synergy/module-illustration.png?v=1" width="600px" /></p>
 
 Cell was built to tackle the `styles` area of concern with regard to a Synergy module, using `Sass` as the technology. An alternative is [Polymorph](#TODO), which solves the same problem only sing `JavaScript` as the technology.
 
 This guide will walk through how to create a Synergy module using Cell for styling. For the bigger picture, see the [Creating a Module](#TODO) page for the [Synergy](#TODO) repository.
 
-----
-
-## Structure
+## Example Structure
 
 As we are using Cell, our styles will be handled with an `scss` file. For interactions we will use plain `JavaScript`. For the interface, we will use `React`. For configuration we will use JSON, so it can be shared between the assets (`jsx`, `js` and `scss` files). This might leave us with a setup like this:
 
@@ -36,9 +36,9 @@ An alternative approach might be structuring the accordion files like so:
 modules/
 |    |- accordion/
 |    |    |- assets/
-|    |    |   |- interactions.js
-|    |    |   |- configuration.json
-|    |    |   |- styles.scss
+|    |    |    |- interactions.js
+|    |    |    |- configuration.json
+|    |    |    |- styles.scss
 |    |    |- accordion.jsx
 ```
 
@@ -100,11 +100,15 @@ From our interface we can identify the following components:
 
 > See the [JSON Configuration](https://github.com/One-Nexus/Cell/wiki/JSON-Configuration) page to get setup using JSON for configuration with Cell
 
+###### modules/accordion/assets/styles.scss
+
 ```scss
 @import 'assets/configuration.json';
 
-@mixin accordion() {
-    @include module('accordion') {
+@mixin accordion($custom: ()) {
+    $config: config($accordion, $custom);
+
+    @include module {
         @include component('panel') {
             ...
         }
@@ -120,17 +124,19 @@ From our interface we can identify the following components:
 }
 ```
 
-So far we have used the [Module](#TODO) and [Component](#TODO) mixins. This file is where will we keep fundamental style properties for the accordion. Fundamental style properties include:
+So far we have used the [Module](#TODO) and [Component](#TODO) mixins, as well as the [`config`](#TODO) function. This file is where will we keep fundamental style properties for the accordion. Fundamental style properties include:
 
 * Properties that determine layout/structure
 * Properties that are unlikely to ever change
 * Properties that should not be configurable
 
-A general rule of thumb is that CSS properties which account for [continuous data](#TODO) can be configurable (but don't have to be) and that properties which account for [discrete data](#TODO) cannot be configurable.
+A general rule of thumb is that CSS properties which account for [continuous data](#TODO) can be configurable (but don't have to be) and will typically be responsible for *cosmetic* properties; properties which account for [discrete data](#TODO) cannot be configurable and will generally not be responsible for cosmetic properties.
 
 > [Learn more](#TODO) about discrete vs continuous and fundamental vs cosmetic CSS properties
 
 Adding all the discrete data (fundamental styles) to our Accordion `styles.scss` file might leave us with something like:
+
+###### modules/accordion/assets/styles.scss
 
 ```scss
 @import 'assets/configuration.json';
@@ -157,7 +163,9 @@ Adding all the discrete data (fundamental styles) to our Accordion `styles.scss`
 }
 ```
 
-For the continuous data, which will effectively be the accordion's *cosmetic* data, we will allow this to be configurable, so will add it to the accordion's configuration.
+* We have introduced the [`modifier`](#TODO) mixin to toggle visibility with the presence of an `active` modifier
+
+For the continuous data, which will effectively be the accordion's *cosmetic* data, we will allow this to be configurable, so it will be added to the accordion's configuration.
 
 ## Configuration (JSON)
 
