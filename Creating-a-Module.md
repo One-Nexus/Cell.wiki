@@ -179,6 +179,15 @@ For the continuous data, which will effectively be the accordion's *cosmetic* da
 {
     "accordion": {
         "name": "accordion",
+        "panel": {
+            "modifier(active)": {
+                "title": {
+                    "background": "#2E3882",
+                    "border-color": "#2E3882",
+                    "color": "white",
+                }
+            }
+        },
         "title": {
             "background": "transparent",
             "color": "#444444",
@@ -189,11 +198,6 @@ For the continuous data, which will effectively be the accordion's *cosmetic* da
                 "background": "#384BC9",
                 "border-color": "#384BC9",
                 "color": "white"
-            },
-            "active": {
-                "background": "#2E3882",
-                "border-color": "#2E3882",
-                "color": "white",
             }
         },
         "content": {
@@ -203,5 +207,22 @@ For the continuous data, which will effectively be the accordion's *cosmetic* da
             "padding": "1.5em"
         }
     }
+}
+```
+
+## Interactions (JavaScript)
+
+```js
+import configuration from './configuration.json';
+
+export default {
+    toggle
+}
+
+export function toggle(event) {
+    const toggleClass = `${configuration.name}_panel-active`;
+    const toggleElement = event.target.closest(`.${configuration.name}_panel`);
+
+    toggleElement.classList.toggle(toggleClass);
 }
 ```
