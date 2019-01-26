@@ -305,6 +305,13 @@ It's now possible to render a complete UI accordion using what we've created.
   transition: 0.4s;
 }
 
+.accordion_title:hover, 
+[class*="accordion_title-"]:hover {
+  background: #384BC9;
+  border-color: #384BC9;
+  color: white;
+}
+
 .accordion_content, [class*="accordion_content-"] {
   display: none;
   background: white;
