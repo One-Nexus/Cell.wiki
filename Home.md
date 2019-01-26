@@ -5,7 +5,8 @@
 <img height="80px" src="http://onenexus.io/cell/images/cell-logo.png" />
 
 * [Overview](#overview)
-* [Installation & Setup](#TODO)
+* [Installation & Setup](installation--setup)
+* [Creating a Module](https://github.com/One-Nexus/Cell/wiki/Creating-a-Module)
 * [Mixins](#mixins)
 * [Utility Functions](#utility-functions)
 
@@ -21,6 +22,49 @@ Cell is used for styling DOM elements that follow the [Synergy naming convention
 * Works with any Sass implementation (Ruby, Dart, Node...)
 * Requires Sass 3.4+ (4.9+ if using Node-Sass)
 * To import configuration as JSON, Cell requires [node-sass-json-importer](https://github.com/Updater/node-sass-json-importer) (for Node Sass) or [sass-json-vars](https://github.com/vigetlabs/sass-json-vars) (for Ruby Sass)
+
+### Example
+
+Given the following markup for an accordion:
+
+```html
+<div class="accordion">
+    <div class="accordion_panel">
+        <div class="accordion_title">foo</div>
+        <div class="accordion_content">bar</div>
+    </div>
+    <div class="accordion_panel-active">
+        <div class="accordion_title">fizz</div>
+        <div class="accordion_content">buzz</div>
+    </div>
+</div>
+```
+
+This could be styled with Cell like so:
+
+```scss
+@include module('accordion') {
+    @include component('panel') {
+        ...
+
+        @include modifier('active') {
+            @include component('content') {
+                display: block;
+                ...
+            }
+        }
+    }
+
+    @include component('title') {
+        ...
+    }
+
+    @include component('content') {
+        display: none;
+        ...
+    }
+}
+```
 
 <img src="http://www.onenexus.io/cell/images/GokuvsCell.gif" />
 
