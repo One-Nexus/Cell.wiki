@@ -192,7 +192,7 @@ This file is to be used to contain all configurable aspects of the module, regar
                 "_title": {
                     "background": "#2E3882",
                     "border-color": "#2E3882",
-                    "color": "white",
+                    "color": "white"
                 }
             }
         },
