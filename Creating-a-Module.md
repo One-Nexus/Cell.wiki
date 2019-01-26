@@ -145,8 +145,10 @@ Adding all the discrete data (fundamental styles) to our Accordion `styles.scss`
 ```scss
 @import 'assets/configuration.json';
 
-@mixin accordion() {
-    @include module('accordion') {
+@mixin accordion($custom: ()) {
+    $config: config($accordion, $custom);
+
+    @include module {
         @include component('panel') {
             @include modifier('active') {
                 @include component('content') {
@@ -186,8 +188,8 @@ This file is to be used to contain all configurable aspects of the module, regar
     "accordion": {
         "name": "accordion",
         "panel": {
-            "modifier(active)": {
-                "title": {
+            "-active": {
+                "_title": {
                     "background": "#2E3882",
                     "border-color": "#2E3882",
                     "color": "white",
@@ -278,6 +280,40 @@ It's now possible to render a complete UI accordion using what we've created.
 ));
 ```
 
+###### CSS Output
+
+```css
+[class*="accordion_panel-"][class*="-active"] .accordion_content, 
+[class*="accordion_panel-"][class*="-active"] [class*="accordion_content-"] {
+  display: block;
+}
+
+[class*="accordion_panel-"][class*="-active"] .accordion_title, 
+[class*="accordion_panel-"][class*="-active"] [class*="accordion_title-"] {
+  background: #2E3882;
+  border-color: #2E3882;
+  color: white;
+}
+
+.accordion_title, [class*="accordion_title-"] {
+  display: block;
+  cursor: pointer;
+  background: #06D2FF;
+  color: white;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  padding: 1em;
+  transition: 0.4s;
+}
+
+.accordion_content, [class*="accordion_content-"] {
+  display: none;
+  background: white;
+  color: #444444;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  padding: 1.5em;
+}
+```
+
 ### JavaScript
 
 ```html
@@ -302,3 +338,7 @@ ReactDOM.render(
     document.getElementById('demo')
 );
 ```
+
+----
+
+And that's it! Providing the page where you rendered the React Component/Synergy Module has the CSS loaded that's all that's needed.
