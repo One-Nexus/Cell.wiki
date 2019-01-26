@@ -84,7 +84,7 @@ gulp.task('sass', function () {
 
 ## Usage
 
-Once your Sass compiler has been setup to use `SassJSONImporter`, you can begin to import JSON files in your `.scss` files.
+Once your Sass compiler has been setup to use `Sass-JSON-Importer`, you can begin to import JSON files in your `.scss` files.
 
 > See the [Sass-JSON-Importer Wiki](https://github.com/One-Nexus/sass-json-importer/wiki) for documentation
 
