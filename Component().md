@@ -8,9 +8,9 @@
 
 ## Overview
 
-> [Learn more](What-Is-a-Component) about components
+> [Learn more](#TODO) about components
 
-* Must be used within a [`Module`](Sass-Mixin-–-Module) mixin
+* Must be used within a [`Module`](https://github.com/One-Nexus/Cell/wiki/Module()) mixin
 
 ```scss
 @include component($components, $content, $sub-component, $glue) {
