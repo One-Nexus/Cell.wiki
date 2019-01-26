@@ -25,7 +25,7 @@ Cell is used for styling DOM elements that follow the [Synergy naming convention
 
 ### Example
 
-Given the following markup for an accordion:
+Given the following markup for an accordion module with an active panel component:
 
 ```html
 <div class="accordion">
