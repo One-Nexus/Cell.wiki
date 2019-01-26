@@ -42,7 +42,7 @@ config($defaults, $custom, $parser)
 
 ### $parser
 
-This function will be invoked on the resultant merged map of `$map-old` and $map-new` like so:
+This function will be invoked on the resultant merged map of `$map-old` and `$map-new` like so:
 
 ```sass
 call(get-function($parser), $map-merged)
