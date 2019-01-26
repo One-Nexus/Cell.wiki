@@ -175,6 +175,10 @@ For the continuous data, which will effectively be the accordion's *cosmetic* da
 
 > [Learn more](#TODO) about module configuration
 
+This file is to be used to contain all configurable aspects of the module, regardless of whether or not they relate to styles or interactions. As Lucid is able to match configuration property keys to CSS properties, this allows you to effectively make cosmetic changes to your module without touching any source code (by just modifying the `configuration.json` file).
+
+###### modules/accordion/assets/configuration.json
+
 ```js
 {
     "accordion": {
@@ -212,6 +216,12 @@ For the continuous data, which will effectively be the accordion's *cosmetic* da
 
 ## Interactions (JavaScript)
 
+> [Learn more](#TODO) about module interactions
+
+Earlier we saw in the module interface the importing of `interactions.js` and use of `interactions.toggle` on the `title` component - this file might look something like:
+
+###### modules/accordion/assets/interactions.js
+
 ```js
 import configuration from './configuration.json';
 
@@ -225,4 +235,68 @@ export function toggle(event) {
 
     toggleElement.classList.toggle(toggleClass);
 }
+```
+
+###### Using sQuery
+
+> [Learn More](#TODO) about sQuery
+
+```js
+export default {
+    toggle
+}
+
+export function toggle(event) {
+    event.target.parent('panel').modifier('active', 'toggle');
+}
+```
+
+## Demo
+
+It's now possible to render a complete UI accordion using what we've created.
+
+### Sass
+
+> Import the accordion Sass module and `include` it in your project's Sass
+
+```scss
+@import '/modules/accordion/accordion';
+
+@include accordion();
+```
+
+###### With Custom Options
+
+```scss
+@include accordion((
+    'title': (
+        'background': #06D2FF,
+        'color': white
+    )
+));
+```
+
+### JavaScript
+
+```html
+<!-- Container to render the Accordion -->
+<div id="demo"></div>
+```
+
+> Checkout [Polymorph](#TODO) to style your Synergy modules using JavaScript
+
+```jsx
+import React from 'react';
+import ReactDOM from 'react-dom';
+
+import Accordion from './modules/accordion/accordion.jsx';
+
+ReactDOM.render(
+    <Accordion panels={[
+        {title: 'foo', content: 'bar'},
+        {title: 'fizz', content: 'buzz'},
+    ]} />, 
+
+    document.getElementById('demo')
+);
 ```
