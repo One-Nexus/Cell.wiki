@@ -8,7 +8,7 @@
 
 > Conditionally apply styles to a module if a defined option is a certain value
 
-* Must be used within an [Option](Sass-Mixin-–-Option) mixin
+* Must be used within an [Option](https://github.com/One-Nexus/Cell/wiki/Option()) mixin
 
 ```scss
 @include value($value) {
