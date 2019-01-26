@@ -142,7 +142,7 @@ The above styles will only be output if the source `buttons()` mixin includes th
 
 ### Pass Custom CSS to Modifiers
 
-Pass CSS to a modifier by prepending the key of they property with the modifier glue (default is '-'):
+Pass CSS to a modifier by prepending the key of the property with the modifier glue (default is '-'):
 
 ```scss
 @mixin button($custom: ()) {
