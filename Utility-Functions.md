@@ -298,7 +298,7 @@ This is similar to the `option()` function except you don't need to pass the fir
     @include module {    
         color: this('colors', 'base-color');
         // this is the same as:
-        // color: option($header, 'base-color');
+        // color: option($header, 'colors', 'base-color');
     }
 }
 ```
