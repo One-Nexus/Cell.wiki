@@ -7,7 +7,7 @@ If you intend to use JSON configuration for your Cell components, you will also 
 
 ### Node-Sass
 
-Cell comes with `@onenexus/sass-json-importer` as a dependency so does not need to be manually installed
+> Cell comes with `@onenexus/sass-json-importer` as a dependency so does not need to be manually installed
 
 #### Webpack
 
