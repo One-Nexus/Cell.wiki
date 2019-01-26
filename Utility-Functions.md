@@ -65,8 +65,8 @@ This is useful to act as an effective `middleware` for your configuration, shoul
 ```scss
 @mixin accordion($custom: ()) {
     $accordion: config((
-        'name': 'accordion',
-        'color': red
+        name: 'accordion',
+        color: red
     ), $custom, 'config-middleware');
 
     @include module {
@@ -77,8 +77,8 @@ This is useful to act as an effective `middleware` for your configuration, shoul
 
 ```scss
 @include accordion((
-    'name': 'collapsable'
-    'color': #0083FF
+    name: 'collapsable'
+    color: #0083FF
 ));
 ```
 
@@ -101,6 +101,8 @@ enabled($option, $true-value, $false-value)
 The value will be determined to be enabled if:
 
 * The value evaluates to a `truthy` value - unless the value is a map which contains an `enabled` key that evaluates to a `falsey` value
+
+> This function will only work if [`config()`](#config) has been called within the module
 
 <table class="table">
     <thead>
@@ -131,21 +133,21 @@ The value will be determined to be enabled if:
 
 ### Example
 
-```sass
+```scss
 @mixin accordion($custom: ()) {
     $accordion: config((
-        'name': 'accordion',
-        'someOption': true,
-        'foo': (
-            'bar': (
-                'enabled': true
+        name: 'accordion',
+        someOption: true,
+        foo: (
+            bar: (
+                enabled: true
             )
         )
     ), $custom);
 
     @include module {
-        color: if(enabled('someOption', red, blue);
-        font-family: if(enabled(('foo', 'bar'), 'Comic Sans', 'Helvetica');        
+        color: enabled('someOption', red, blue);
+        font-family: enabled(('foo', 'bar'), 'Comic Sans', 'Helvetica');        
 
         ...
     }
@@ -156,9 +158,110 @@ The value will be determined to be enabled if:
 
 > Determine if a passed value should be considered 'enabled'
 
+```sass
+value-enabled($value)
+```
+
+The value will be determined to be enabled if:
+
+* The value evaluates to a `truthy` value - unless the value is a map which contains an `enabled` key that evaluates to a `falsey` value
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Param</th>
+            <th>Type</th>
+            <th>Info</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>$value</code></td>
+            <td><code>*</td>
+            <td>The value to test for enablement</td>
+        </tr>
+    </tbody>
+</table>
+
+### Example
+
+```scss
+@mixin accordion($custom: ()) {
+    $accordion: config((
+        name: 'accordion',
+        foo: (
+            bar: (
+                enabled: true
+            )
+        )
+    ), $custom);
+
+    @include module {
+        @if value-enabled(map-get-deep('foo', 'bar')) {
+            // add some styles
+        }       
+
+        ...
+    }
+}
+```
+
 ## Option
 
 > Return the value of a module's option
+
+> This is an alias function for [map-get-deep](https://esr360.github.io/Sass-Boost/#undefined-function-map-get-deep)
+
+```sass
+option($args...)
+```
+
+### Example
+
+```scss
+@mixin accordion($custom: ()) {
+    $accordion: config((
+        name: 'accordion',
+        foo: 'bar'
+    ), $custom);
+
+    @include module {
+        @if option($accordion, 'foo') {
+            // add some styles
+        }       
+
+        ...
+    }
+}
+```
+
+This is useful for retrieving config from other modules whose configuration is globally exposed:
+
+```scss
+@mixin header($custom: ()) {
+    $header: config((
+        name: 'header',
+        height: 50px
+    ), $custom) !global;
+
+    @include module {    
+        ...
+    }
+}
+```
+
+```scss
+@mixin billboard($custom: ()) {
+    $billboard: config((
+        name: 'billboard',
+        padding-top: option($header, 'height')
+    ), $custom) !global;
+
+    @include module {    
+        ...
+    }
+}
+```
 
 ## Setting
 
@@ -167,3 +270,28 @@ The value will be determined to be enabled if:
 ## This
 
 > Get a value from the module's configuration
+
+```sass
+this($options...)
+```
+
+This is similar to the `option()` function except you don't need to pass the first argument - the function will always use the current module's configuration (assuming the [`config()`](#TODO) function has been called).
+
+### Example
+
+```scss
+@mixin header($custom: ()) {
+    $header: config((
+        name: 'header',
+        colors: (
+            base-color: red
+        )
+    ), $custom);
+
+    @include module {    
+        color: this('colors', 'base-color');
+        // this is the same as:
+        // color: option($header, 'base-color');
+    }
+}
+```
