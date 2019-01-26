@@ -88,7 +88,7 @@ Once your Sass compiler has been setup to use `SassJSONImporter`, you can begin 
 
 > See the [Sass-JSON-Importer Wiki](https://github.com/One-Nexus/sass-json-importer/wiki) for documentation
 
-It's important to note that upon importing a `.json` file into you `.scss` file, the top-level keys become available as variables:
+It's important to note that upon importing a `.json` file into your `.scss` file, the top-level keys become available as variables:
 
 ###### /config.json
 
