@@ -9,7 +9,7 @@
 
 > Conditionally apply styles to a module if a defined option is `true`
 
-* Must be used within a [configurable module](Sass#making-use-of-synergy)
+* Must be used within a [configurable module](https://github.com/One-Nexus/Cell/wiki/Module-Configuration)
 
 ```scss
 @include option($option-path...) {
