@@ -10,7 +10,7 @@
 
 This mixin allows you to extend multiple modifiers into a new, seperate modifer, essentially combining several modifiers into one.
 
-* Must be used within a [`Module`](Sass-Mixin-–-Module) mixin
+* Must be used within a [`Module`](https://github.com/One-Nexus/Cell/wiki/Module()) mixin
 
 ```scss
 @include extend($modifiers, $parent, $core);
