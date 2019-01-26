@@ -6,9 +6,9 @@
 
 ## Overview
 
-> [Learn more](What-Is-a-Modifier) about modifiers
+> [Learn more](#TODO about modifiers
 
-* Must be used within a [`Module`](Sass-Mixin-–-Module) or [`Component`](Sass-Mixin-–-Component) mixin
+* Must be used within a [`Module`](https://github.com/One-Nexus/Cell/wiki/Module()) or [`Component`](https://github.com/One-Nexus/Cell/wiki/Component()) mixin
 
 ```scss
 @include modifier($modifiers, $special, $glue) {
