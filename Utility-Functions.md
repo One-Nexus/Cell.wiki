@@ -1,3 +1,10 @@
+* [config](#config)
+* [enabled](#enabled)
+* [value-enabled](#value-enabled)
+* [option](#option)
+* [setting](#setting)
+* [this](#this)
+
 ## Config
 
 > Used to merge a module's default configuration with any custom configuration
