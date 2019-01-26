@@ -57,7 +57,7 @@ Cell comes with the following mixins to help create and structure your modules i
 * [Extend](https://github.com/One-Nexus/Cell/wiki/Extend())
 * [Context](https://github.com/One-Nexus/Cell/wiki/Context())
 
-<img src="http://www.angelfire.com/anime/friezasdomain/animatedgifs/cell/cell2.gif" />
+<img src="http://www.angelfire.com/anime/friezasdomain/animatedgifs/cell/cell6.gif" />
 
 ## Utility Functions
 
