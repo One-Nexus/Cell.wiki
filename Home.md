@@ -21,7 +21,7 @@ Cell is used for styling DOM elements that follow the [Synergy naming convention
 * Cell is used for creating modular, configurable and scalable Sass components
 * Works with any Sass implementation (Ruby, Dart, Node...)
 * Requires Sass 3.4+ (4.9+ if using Node-Sass)
-* To import configuration as JSON, Cell requires [node-sass-json-importer](https://github.com/Updater/node-sass-json-importer) (for Node Sass) or [sass-json-vars](https://github.com/vigetlabs/sass-json-vars) (for Ruby Sass)
+* To import configuration as JSON, Cell requires [sass-json-importer](https://github.com/One-Nexus/sass-json-importer) (for Node Sass) or [sass-json-vars](https://github.com/vigetlabs/sass-json-vars) (for Ruby Sass)
 
 ### Example
 
