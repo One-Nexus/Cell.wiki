@@ -6,7 +6,7 @@
 
 ## Overview
 
-> [Learn more](What-Is-a-Module) about modules
+> [Learn more](#TODO) about modules
 
 The `module()` mixin is what generates the selectors for your module.
 
@@ -16,9 +16,9 @@ The `module()` mixin is what generates the selectors for your module.
 };
 ```
 
-> Unlock more power of modules by [making them configurable](Configuring-a-Module)
+> Unlock more power of modules by [making them configurable](https://github.com/One-Nexus/Cell/wiki/Module-Configuration)
 
-> [Learn how to add modifiers](Sass-Mixin-–-Modifier) to a module
+> [Learn how to add modifiers](https://github.com/One-Nexus/Cell/wiki/Modifier()) to a module
 
 ## Parameters
 
