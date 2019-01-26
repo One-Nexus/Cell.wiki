@@ -50,10 +50,6 @@ CSS can be passed straight to modules, components and modifiers when including t
 }
 ```
 
-```scss
-@include button;
-```
-
 ###### CSS Output
 
 ```css
