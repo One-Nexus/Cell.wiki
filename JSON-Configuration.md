@@ -144,3 +144,5 @@ Upon importing this configuration file in the corresponding `styles.scss` file, 
     }       
 }
 ```
+
+For more information on how to create a Synergy module using Cell and JSON configuration, see the [Module Configuration](https://github.com/One-Nexus/Cell/wiki/Creating-a-Module) page.
