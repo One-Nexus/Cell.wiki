@@ -35,7 +35,7 @@ One of the most powerful aspects of Cell is the ability to configure modules.
 
 ### Pass Custom CSS to Modules
 
-CSS can be passed straight to modules, components and modifiers when including them, allowing you to keep your module's source code free from any trivial CSS styles. Module configuration properties are tested against a [list of known CSS properties](https://github.com/esr360/Synergy/blob/master/src/scss/utilities/_css-properties.scss), and if a match is found, the option is treated as a CSS property.
+CSS can be passed straight to modules, components and modifiers when including them, allowing you to keep your module's source code free from any trivial CSS styles. Module configuration properties are tested against a [list of known CSS properties](https://github.com/One-Nexus/Cell/blob/master/src/utilities/_css-properties.scss), and if a match is found, the option is treated as a CSS property.
 
 ```scss
 @mixin button($custom: ()) {
