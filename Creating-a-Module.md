@@ -19,7 +19,7 @@ This guide will walk through how to create a Synergy module using Cell for styli
 
 ## Example Structure
 
-As we are using Cell, our styles will be handled with an `scss` file. For interactions we will use plain `JavaScript`. For the interface, we will use `React`. For configuration we will use JSON, so it can be shared between the assets (`jsx`, `js` and `scss` files). This might leave us with a setup like this:
+As we are using Cell, our styles for the example module will be handled with an `scss` file. For interactions we will use plain `JavaScript`. For the interface, we will use `React`. For configuration we will use JSON, so it can be shared between the assets (`jsx`, `js` and `scss` files). This might leave us with a setup like this:
 
 ```
 modules/
