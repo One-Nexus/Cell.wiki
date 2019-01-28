@@ -196,7 +196,7 @@ To make this module reusable and configurable, it needs to be included within a 
 ###### modules/accordion/assets/styles.scss
 
 ```scss
-// configuration will now exists under `$accordion`
+// configuration will now exist under `$accordion`
 @import 'assets/configuration.json';
 
 @mixin accordion($custom: ()) {
