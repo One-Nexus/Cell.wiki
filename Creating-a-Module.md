@@ -271,7 +271,7 @@ For the continuous data, which will effectively be the accordion's *cosmetic* da
 
 > [Learn more](https://github.com/One-Nexus/Cell/wiki/Module-Configuration) about module configuration
 
-This file is to be used to contain all configurable aspects of the module, regardless of whether or not they relate to styles or interactions. As Cell is able to match configuration property keys to CSS properties, this allows you to effectively make cosmetic changes to your module without touching any source code (by just modifying the `configuration.json` file).
+This file is to be used to contain all configurable aspects of the module, regardless of whether or not they relate to styles or interactions. As Cell is able to automagically match configuration property keys to CSS properties, this allows you to effectively make cosmetic changes to your module without touching any source code (by just modifying the `configuration.json` file).
 
 > See the [JSON Configuration](https://github.com/One-Nexus/Cell/wiki/JSON-Configuration) page to get setup using JSON for configuration with Cell
 
