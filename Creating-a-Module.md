@@ -102,17 +102,29 @@ From our interface we can identify the following components:
 
 ...which allows for the foundation of the Sass file:
 
-> See the [JSON Configuration](https://github.com/One-Nexus/Cell/wiki/JSON-Configuration) page to get setup using JSON for configuration with Cell
+```scss
+@include module('accordion') {
+    @include component('panel') {
+        ...
+    }
 
-###### modules/accordion/assets/styles.scss
+    @include component('title') {
+        ...
+    }
+
+    @include component('content') {
+        ...
+    }
+}
+```
+
+### Make reusable and configurable
+
+To make this module reusable and configurable, it needs to be included within a mixin:
 
 ```scss
-@import 'assets/configuration.json';
-
-@mixin accordion($custom: ()) {
-    $config: config($accordion, $custom);
-
-    @include module {
+@mixin accordion($options: ()) {
+    @include module('accordion') {
         @include component('panel') {
             ...
         }
@@ -124,7 +136,84 @@ From our interface we can identify the following components:
         @include component('content') {
             ...
         }
-    }       
+    }
+}
+```
+
+* An `$options` argument is suppled to the mixin to provide configuration
+
+###### Usage
+
+```scss
+@include accordion((
+    // options
+));
+```
+
+### Adding Default Options
+
+```scss
+@mixin accordion($custom: ()) {
+    $options: config((
+        // default options
+    ), $custom);
+
+    @include module('accordion') {
+        @include component('panel') {
+            ...
+        }
+
+        @include component('title') {
+            ...
+        }
+
+        @include component('content') {
+            ...
+        }
+    }
+}
+```
+
+* `$options` argument has been renamed to `$custom`
+* `$options` is now defined inside the mixin, where default options can be supplied
+* The [`config()`](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#config) function is called and is passed the default configuration along with any custom configuration
+* [`this()`](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#this) can now be called to retrieve a value from the merged configuration 
+
+### Moving configuration to JSON
+
+> See the [JSON Configuration](https://github.com/One-Nexus/Cell/wiki/JSON-Configuration) page to learn more about using JSON for configuration for Cell modules
+
+###### modules/accordion/assets/configuration.json
+
+```js
+{
+    "accordion": {
+        // options
+    }
+}
+```
+
+###### modules/accordion/assets/styles.scss
+
+```scss
+@import 'assets/configuration.json'; // configuration now exists under `$accordion`
+
+@mixin accordion($custom: ()) {
+    $options: config($accordion, $custom);
+
+    @include module('accordion') {
+        @include component('panel') {
+            ...
+        }
+
+        @include component('title') {
+            ...
+        }
+
+        @include component('content') {
+            ...
+        }
+    }
 }
 ```
 
@@ -134,7 +223,7 @@ So far we have used the [Module](https://github.com/One-Nexus/Cell/wiki/Module()
 * Properties that are unlikely to ever change
 * Properties that should not be configurable
 
-A general rule of thumb is that CSS properties which account for [continuous data](#TODO) can be configurable (but don't have to be) and will typically be responsible for *cosmetic* properties; properties which account for [discrete data](#TODO) cannot be configurable and will generally not be responsible for cosmetic properties.
+One of the benefits of Synergy is the ability to isolate configurable styles from your module's source code. The idea is that if a CSS property exists only for cosmetic effect, then it does not need to be hard coded in the module. A general rule of thumb is that CSS properties which account for [continuous data](#TODO) can be configurable (but don't have to be) and will typically be responsible for *cosmetic* properties; properties which account for [discrete data](#TODO) cannot be configurable and will generally not be responsible for cosmetic properties.
 
 > [Learn more](#TODO) about discrete vs continuous and fundamental vs cosmetic CSS properties
 
