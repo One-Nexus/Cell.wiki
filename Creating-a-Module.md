@@ -351,7 +351,7 @@ export function toggle(event) {
 
 ## Demo
 
-It's now possible to render a complete UI accordion using what we've created.
+It's now possible to render a complete working accordion using what we've created.
 
 ### Sass
 
