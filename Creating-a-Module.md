@@ -252,7 +252,6 @@ Adding all the discrete data (fundamental styles) to our Accordion `styles.scss`
         }
 
         @include component('title', (
-            'display': block,
             'cursor': pointer
         ));
 
