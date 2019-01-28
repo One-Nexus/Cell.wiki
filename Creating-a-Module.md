@@ -13,7 +13,7 @@ Each area of concern is to be handled independently without having strict depend
 
 <p align="center"><img src="http://www.onenexus.io/synergy/module-illustration.png?v=1" width="600px" /></p>
 
-Cell was built to tackle the `styles` area of concern with regard to a Synergy module, using `Sass` as the technology. An alternative is [Polymorph](https://github.com/One-Nexus/Polymorph), which solves the same problem only sing `JavaScript` as the technology.
+Cell was built to tackle the `styles` area of concern with regard to a Synergy module, using `Sass` as the technology. An alternative is [Polymorph](https://github.com/One-Nexus/Polymorph), which solves the same problem only using `JavaScript` as the technology.
 
 This guide will walk through how to create a Synergy module using Cell for styling. For the bigger picture, see the [Creating a Module](#TODO) page for the [Synergy](#TODO) repository.
 
