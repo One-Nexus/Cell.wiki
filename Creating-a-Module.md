@@ -152,6 +152,8 @@ To make this module reusable and configurable, it needs to be included within a 
 
 ### Adding Default Options
 
+> [Learn more](https://github.com/One-Nexus/Cell/wiki/Module-Configuration) about module configuration
+
 ```scss
 @mixin accordion($custom: ()) {
     $options: config((
