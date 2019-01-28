@@ -220,7 +220,9 @@ To make this module reusable and configurable, it needs to be included within a 
 }
 ```
 
-So far we have used the [Module](https://github.com/One-Nexus/Cell/wiki/Module()) and [Component](https://github.com/One-Nexus/Cell/wiki/Component()) mixins, as well as the [`config`](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#config) function. This file is where will we keep fundamental style properties for the accordion. Fundamental style properties include:
+### Isolating Configurable Styles
+
+So far we have used the [Module](https://github.com/One-Nexus/Cell/wiki/Module()) and [Component](https://github.com/One-Nexus/Cell/wiki/Component()) mixins, as well as the [`config`](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#config) function. The `accordion.scss` file is where will we keep fundamental style properties for the accordion. Fundamental style properties include:
 
 * Properties that determine layout/structure
 * Properties that are unlikely to ever change
