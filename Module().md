@@ -11,7 +11,7 @@
 The `module()` mixin is what generates the selectors for your module.
 
 ```scss
-@include module($modules, $type) {
+@include module($modules) {
     ...
 };
 ```
@@ -23,7 +23,6 @@ The `module()` mixin is what generates the selectors for your module.
 ## Parameters
 
 * [`$modules`](#modules)
-* [`$type`](#type)
 
 ### `$modules`
 
@@ -70,99 +69,6 @@ If `$modules` is not defined, it will look for a `name` value in your module's c
 @include modules(('header', 'footer')) {
     ...
 }
-```
-
-### `$type`
-
-<table>
-    <tr>
-        <td><b>Type</b></td>
-        <td><code>('flex'|'chain'|'static')</code></td>
-    </tr>
-    <tr>
-        <td><b>Description</b></td>
-        <td>[optional] this defines how the mixin generates the selectors for your component(s)</td>
-    </tr>
-    <tr>
-        <td><b>Default</b></td>
-        <td><code>flex</code></td>
-    </tr>
-</table>
-
-* [Flex](#flex)
-* [Chain](#chain)
-* [Static](#static)
-* [Change Globally](#change-globally)
-
-#### Flex
-
-```scss
-@include module('header', 'flex') {
-    ...
-}
-```
-
-This is the default value for a module; it creates selectors for both `.module` and `[class*="module-"]`, allowing you to use both the naked module as well as modifiers. Whilst this is the most flexible option, it does mean the generated CSS is slightly greater, which is what the other 2 options are for.
-
-###### CSS Output
-
-```css
-.header, [class*="header-"] {
-    ...
-}
-```
-
-> If using the global default `$type` value of `flex`, you do not need to pass a second parmeter here to achieve the `flex` option
-
-#### Chain
-
-```scss
-@include module('header', 'chain') {
-    ...
-}
-```
-
-###### CSS Output
-
-```css
-[class*="header-"] {
-    ...
-}
-```
-
-The chain option should be used if you are looking to optimise your CSS output, and you know your module will not exist as a naked selector without modifiers. Ie - this option outputs only `[class*="module-"]`, thefore you cannot use `.module` to achieve any styles.
-
-#### Static
-
-```scss
-@include module('header', 'static') {
-    ...
-}
-```
-
-###### CSS Output
-
-```css
-.header {
-    ...
-}
-```
-
-The static option creates only the naked selector for your module; ie - `.selector`, meaning no modifiers or components can be used.
-
-#### Change Globally
-
-To globally change the default type from `flex` to something else, pass your specified value to the `$selector-type` variable before including your modules.
-
-```scss
-// Re-define default selector type
-$selector-type: 'chain';
-
-// Import Synergy
-@import 'path/to/synergy'
-
-// Modules
-...
 ```
 
 ## Nested Modules
