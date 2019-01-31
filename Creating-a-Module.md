@@ -23,23 +23,23 @@ As we are using Cell, our styles for the example module will be handled with an 
 
 ```
 modules/
-|    |- accordion/
-|    |    |- accordion.js
-|    |    |- accordion.json
-|    |    |- accordion.jsx
-|    |    |- accordion.scss
+|    |-- accordion/
+|    |    |-- accordion.js
+|    |    |-- accordion.json
+|    |    |-- accordion.jsx
+|    |    |-- accordion.scss
 ```
 
 An alternative approach might be structuring the accordion files like so: 
 
 ```
 modules/
-|    |- accordion/
-|    |    |- assets/
-|    |    |    |- interactions.js
-|    |    |    |- configuration.json
-|    |    |    |- styles.scss
-|    |    |- accordion.jsx
+|    |-- accordion/
+|    |    |-- assets/
+|    |    |    |-- interactions.js
+|    |    |    |-- configuration.json
+|    |    |    |-- styles.scss
+|    |    |-- accordion.jsx
 ```
 
 ## Interface (React - JSX)
