@@ -8,7 +8,7 @@
 
 ## Overview
 
-> [Learn more](#TODO) about components
+> [Learn more](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#components) about components
 
 * Must be used within a [`Module`](https://github.com/One-Nexus/Cell/wiki/Module()) mixin
 

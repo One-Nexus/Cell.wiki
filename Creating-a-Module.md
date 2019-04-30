@@ -1,4 +1,4 @@
-> [Learn more about Synergy modules](#TODO)
+> [Learn more about Synergy modules](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#modules)
 
 A Synergy module is essentially a UI component that's been broken up into the following areas of concern:
 
@@ -15,7 +15,7 @@ Each area of concern is to be handled independently without having strict depend
 
 Cell was built to tackle the `styles` area of concern with regard to a Synergy module, using `Sass` as the technology. An alternative is [Polymorph](https://github.com/One-Nexus/Polymorph), which solves the same problem only using `JavaScript` as the technology.
 
-This guide will walk through how to create a Synergy module using Cell for styling. For the bigger picture, see the [Creating a Module](#TODO) page for the [Synergy](#TODO) repository.
+This guide will walk through how to create a Synergy module using Cell for styling. For the bigger picture, see the [Creating a Module](https://github.com/One-Nexus/Synergy/wiki/Creating-a-Module) page for the [Synergy](https://github.com/One-Nexus/Synergy) repository.
 
 ## Example Structure
 
@@ -44,7 +44,7 @@ modules/
 
 ## Interface (React - JSX)
 
-> [Learn more about Synergy module interfaces](#TODO)
+> [Learn more about Synergy module interfaces](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#interface)
 
 The interface in a Synergy module is essentially the markup; the place where interactions and styles converge to create the end result that a user interacts with. This could be achieved using various methods and technologies (e.g. Handlebars, plain HTML, PHP, Web Components etc.), but for this example we will use React.
 
@@ -313,7 +313,7 @@ This file is to be used to contain all configurable aspects of the module, regar
 
 ## Interactions (JavaScript)
 
-> [Learn more](#TODO) about module interactions
+> [Learn more](https://github.com/One-Nexus/Synergy/wiki/Interactions) about module interactions
 
 Earlier we saw in the module interface the importing of `interactions.js` and use of `interactions.toggle` on the `title` component - this file might look something like:
 

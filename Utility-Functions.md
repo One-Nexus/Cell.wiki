@@ -282,7 +282,7 @@ This is useful for retrieving config from other modules whose configuration is g
 this($options...)
 ```
 
-This is similar to the `option()` function except you don't need to pass the first argument - the function will always use the current module's configuration (assuming the [`config()`](#TODO) function has been called).
+This is similar to the `option()` function except you don't need to pass the first argument - the function will always use the current module's configuration (assuming the [`config()`](#config) function has been called).
 
 ### Example
 

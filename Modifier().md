@@ -6,7 +6,7 @@
 
 ## Overview
 
-> [Learn more](#TODO about modifiers
+> [Learn more](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#modifiers) about modifiers
 
 * Must be used within a [`Module`](https://github.com/One-Nexus/Cell/wiki/Module()) or [`Component`](https://github.com/One-Nexus/Cell/wiki/Component()) mixin
 

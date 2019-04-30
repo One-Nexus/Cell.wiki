@@ -6,7 +6,7 @@
 
 ## Overview
 
-> [Learn more](#TODO) about modules
+> [Learn more](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#modules) about modules
 
 The `module()` mixin is what generates the selectors for your module.
 
