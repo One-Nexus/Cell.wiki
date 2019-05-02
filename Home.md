@@ -1,6 +1,6 @@
 [![Build Status](https://travis-ci.com/One-Nexus/Cell.svg?branch=master)](https://travis-ci.com/One-Nexus/Cell)
 
-> A Sass library for styling Synergy modules
+> Style Synergy modules/BEM DOM elements using Sass
 
 <img height="80px" src="http://onenexus.io/cell/images/cell-logo.png" />
 
@@ -14,7 +14,7 @@
 
 ## Overview
 
-Cell is used for styling DOM elements that follow the [Synergy naming convention](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Synergy-Values#3-naming-convention).
+Cell is used for styling DOM elements that follow the [Synergy naming convention](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Synergy-Values#3-naming-convention) (which includes BEM).
 
 > [Learn how to integrate with React components](https://github.com/One-Nexus/Cell/wiki/Creating-a-Module#interface-react---jsx)
 
@@ -25,7 +25,7 @@ Cell is used for styling DOM elements that follow the [Synergy naming convention
 
 ### Example
 
-Given the following markup for an accordion module with an active panel component:
+Given the following markup for an accordion with an active panel component:
 
 ```html
 <div class="accordion">
@@ -40,7 +40,7 @@ Given the following markup for an accordion module with an active panel componen
 </div>
 ```
 
-This could be styled with Cell like so:
+This can be styled with Cell like so:
 
 ```scss
 @include module('accordion') {
@@ -64,6 +64,55 @@ This could be styled with Cell like so:
         ...
     }
 }
+```
+
+...or like so:
+
+```scss
+@include module('accordion', (
+    'component(panel)': (
+        'modifier(active)': (
+            'component(content)': (
+                display: block,
+                ...
+            )
+        )
+    ),
+
+    'component(title)': (
+        ...
+    ),
+
+    'component(content)': (
+        display: none,
+        ...
+    )
+));
+```
+
+...and even:
+
+
+```scss
+@include module('accordion', (
+    _panel: (
+        -active: (
+            _content: (
+                display: block,
+                ...
+            )
+        )
+    ),
+
+    _title: (
+        ...
+    ),
+
+    _content: (
+        display: none,
+        ...
+    )
+));
 ```
 
 <img src="http://www.onenexus.io/cell/images/GokuvsCell.gif" />

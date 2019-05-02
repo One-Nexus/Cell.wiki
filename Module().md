@@ -23,6 +23,7 @@ The `module()` mixin is what generates the selectors for your module.
 ## Parameters
 
 * [`$modules`](#modules)
+* [`$content`](#modules)
 
 ### `$modules`
 
@@ -67,6 +68,50 @@ If `$modules` is not defined, it will look for a `name` value in your module's c
 
 ```scss
 @include modules(('header', 'footer')) {
+    ...
+}
+```
+
+### `$content` (optional)
+
+<table>
+    <tr>
+        <td><b>Type</b></td>
+        <td><code>map</code></td>
+    </tr>
+    <tr>
+        <td><b>Description</b></td>
+        <td>[optional] pass a <a href="https://github.com/One-Nexus/Cell/wiki/Module-Configuration#pass-custom-css-to-modules">configuration map</a> from which to generate CSS for the module</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td><code>()</code></td>
+    </tr>
+</table>
+
+```scss
+@include module('header', (
+    'component(nav)': (
+        ...
+    ),
+    ...
+));
+```
+
+###### With Regular Content
+
+The `module` mixin can still accept a `content` directive when passing the `content` parameter:
+
+```scss
+@include module('header', (
+    'component(nav)': (
+        ...
+    ),
+    ...
+)) {
+    @include component('nav') {
+        ...
+    },
     ...
 }
 ```
