@@ -14,7 +14,7 @@
 
 ## Overview
 
-Cell is used for styling DOM elements that follow the [Synergy naming convention](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Synergy-Values#3-naming-convention) (which includes BEM).
+Cell is used for styling DOM elements that follow the [Synergy naming convention](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Synergy-Values#synergy-naming-convention) (which includes BEM).
 
 > [Learn how to integrate with React components](https://github.com/One-Nexus/Cell/wiki/Creating-a-Module#interface-react---jsx)
 
@@ -68,7 +68,7 @@ This can be styled with Cell like so:
 
 ...or like so:
 
-```scss
+```sass
 @include module('accordion', (
     'component(panel)': (
         'modifier(active)': (
@@ -93,7 +93,7 @@ This can be styled with Cell like so:
 ...and even:
 
 
-```scss
+```sass
 @include module('accordion', (
     _panel: (
         -active: (
