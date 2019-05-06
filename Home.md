@@ -134,6 +134,8 @@ If you are using Node Sass, you can import the library anywhere using:
 @import '~@onenexus/cell/dist/cell';
 ```
 
+> Using BEM? Checkout the [Working With BEM](https://github.com/One-Nexus/Cell/wiki/Working-With-BEM) page
+
 > See the [JSON Configuration](https://github.com/One-Nexus/Cell/wiki/JSON-Configuration) page for instructions on how to use JSON configuration
 
 <img src="http://www.onenexus.io/cell/images/TrunksvsCell.gif" />

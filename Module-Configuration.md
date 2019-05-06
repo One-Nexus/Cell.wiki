@@ -19,7 +19,7 @@ One of the most powerful aspects of Cell is the ability to configure modules.
 
 > Custom values are passed when including the module
 
-```scss
+```sass
 @include header((
     'bg-color': blue,
     'top': 30px
@@ -61,7 +61,7 @@ CSS can be passed straight to modules, components and modifiers when including t
 
 ### Pass Custom CSS to Components
 
-There are two ways to pass CSS to a component using configuration. The first way is by preprending the key of your property with the component glue (default is '_'):
+There are three ways to pass CSS to a component using configuration. The first way is by preprending the key of your property with the component glue (default is '_'):
 
 ```scss
 @mixin button($custom: ()) {
@@ -87,7 +87,24 @@ There are two ways to pass CSS to a component using configuration. The first way
 }
 ```
 
-The second way involves passing the same key (e.g. `_wrapper`) without the prepended glue:
+The second way is similar to the first except instead of `_componentName` you can do `component(componentName)`:
+
+```scss
+@mixin button($custom: ()) {
+    $button: config((
+        'component(wrapper)': (
+            'overflow': hidden,
+            'margin-bottom': 10px
+        )
+    ), $custom);
+
+    @include module('button') {
+        ...
+    }
+}
+```
+
+The third and final way involves passing the same key (e.g. `_wrapper`) without the prepended glue:
 
 ```scss
 @mixin button($custom: ()) {

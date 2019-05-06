@@ -52,15 +52,13 @@ If `$modules` is not defined, it will look for a `name` value in your module's c
 
 ```scss
 @mixin header($custom: ()) {
-    
     $header: config((
         'name' : 'header'
     ), $custom);
     
     @include module {
         ...   
-    }
-        
+    }   
 }
 ```
 
@@ -72,7 +70,7 @@ If `$modules` is not defined, it will look for a `name` value in your module's c
 }
 ```
 
-### `$content` (optional)
+### `$content`
 
 <table>
     <tr>
@@ -91,29 +89,50 @@ If `$modules` is not defined, it will look for a `name` value in your module's c
 
 ```scss
 @include module('header', (
-    'component(nav)': (
-        ...
-    ),
+    'display': block,
     ...
 ));
 ```
 
 ###### With Regular Content
 
-The `module` mixin can still accept a `content` directive when passing the `content` parameter:
+The `module` mixin can still accept a `content` directive when passing the `content` parameter, which will take precedence:
 
 ```scss
 @include module('header', (
-    'component(nav)': (
-        ...
-    ),
+    'display': block,
     ...
 )) {
-    @include component('nav') {
-        ...
-    },
+    // this will take precedence
+    display: flex;
     ...
 }
+```
+
+###### With Components/Modifiers
+
+> ...as documented by the [Module Configuration](https://github.com/One-Nexus/Cell/wiki/Module-Configuration) page
+
+```sass
+@include module('accordion', (
+    'component(panel)': (
+        'modifier(active)': (
+            'component(content)': (
+                display: block,
+                ...
+            )
+        )
+    ),
+
+    'component(title)': (
+        ...
+    ),
+
+    'component(content)': (
+        display: none,
+        ...
+    )
+));
 ```
 
 ## Nested Modules

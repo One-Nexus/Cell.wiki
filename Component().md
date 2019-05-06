@@ -121,7 +121,7 @@ Instead of passing content via the module's `@content` directive, you can option
 
 ###### Shorthand
 
-```scss
+```sass
 @include component('foo', (
     'color': red,
     'border-radius': 4px
@@ -129,7 +129,7 @@ Instead of passing content via the module's `@content` directive, you can option
 ```
 Which is equivalent to:
 
-```scss
+```sass
 @include component('foo') {
     color: red;
     border-radius: 4px;
