@@ -176,14 +176,14 @@ If you want to use a different string to chain modifiers to modules/components, 
 }
 ```
 
-To globally change the modifier glue, pass the `$modifier-glue` variable with before including your modules.
+To globally change the modifier glue, pass the `$modifier-glue` variable before including your modules.
 
 ```scss
 // Set custom modifier glue
 $modifier-glue: '--';
 
 // Import Synergy
-@import "path/to/synergy"
+@import "path/to/synergy";
 
 // Modules
 ...

@@ -211,7 +211,7 @@ To globally change the component glue, pass the `$component-glue` variable with 
 $component-glue: '__';
 
 // Import Synergy
-@import "path/to/synergy"
+@import "path/to/synergy";
 
 // Modules
 ...
