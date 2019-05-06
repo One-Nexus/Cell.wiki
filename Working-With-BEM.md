@@ -2,7 +2,7 @@ In BEM, what Synergy refers to as a *Module* is known as a "Block", and what's r
 
 ### Update Element/Modifier Glue
 
-To globally change the Synergy component/modifier glue ro reflect BEM element/modifiers, pass the `$component-glue`  `$modifier-glue` variables before including your modules:
+To globally change the Cell/Synergy component/modifier glue ro reflect BEM element/modifiers, pass the `$component-glue`  and `$modifier-glue` variables before including your modules:
 
 ```scss
 // Set custom glue ro reflect BEM convention
@@ -42,7 +42,22 @@ $modifier-glue: '--';
 
 ### Example/Usage
 
-With the above done, you can use Cell like so:
+Given the following markup for a BEM accordion with an active panel component:
+
+```html
+<div class="accordion">
+    <div class="accordion__panel">
+        <div class="accordion__title">foo</div>
+        <div class="accordion__content">bar</div>
+    </div>
+    <div class="accordion__panel accordion__panel--active">
+        <div class="accordion__title">fizz</div>
+        <div class="accordion__content">buzz</div>
+    </div>
+</div>
+```
+
+...with the above BEM setup done, you can use Cell to style the above accordion like so:
 
 ```scss
 @include block('accordion') {
