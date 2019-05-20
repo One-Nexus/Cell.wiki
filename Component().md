@@ -204,11 +204,11 @@ If you want to use a different string to chain components to modules, you can pa
 }
 ```
 
-To globally change the component glue, pass the `$component-glue` variable with before importing Synergy.
+To globally change the component glue, pass the `$componentGlue` variable with before importing Synergy.
 
 ```scss
 // Set custom component glue
-$component-glue: '__';
+$componentGlue: '__';
 
 // Import Synergy
 @import "path/to/synergy";

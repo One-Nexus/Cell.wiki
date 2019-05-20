@@ -2,12 +2,12 @@ In BEM, what Synergy refers to as a *Module* is known as a "Block", and what's r
 
 ### Update Element/Modifier Glue
 
-To globally change the Cell/Synergy component/modifier glue ro reflect BEM element/modifiers, pass the `$component-glue`  and `$modifier-glue` variables before including your modules:
+To globally change the Cell/Synergy component/modifier glue ro reflect BEM element/modifiers, pass the `$componentGlue`  and `$modifierGlue` variables before including your modules:
 
 ```scss
 // Set custom glue ro reflect BEM convention
-$component-glue: '__';
-$modifier-glue: '--';
+$componentGlue: '__';
+$modifierGlue: '--';
 
 // Import Synergy
 @import "path/to/synergy";
@@ -22,8 +22,8 @@ The final step is to update the Synergy Module/Component mixins to reflect the B
 
 ```scss
 // Set custom glue ro reflect BEM convention
-$component-glue: '__';
-$modifier-glue: '--';
+$componentGlue: '__';
+$modifierGlue: '--';
 
 // Import Synergy
 @import "path/to/synergy";
