@@ -122,13 +122,13 @@ By default, using the `option` mixin will also create a modifier for the setting
 
 > N.B - if you are retrieving a nested value from the configuration, the modifier key will be the last key in the tree:
 
-If you are watching your CSS output, you may wish to remove these modifiers (and related selectors) from the generated styles and only use them conditionally. To do so, you can pass the `extend-options` option to your module's config, and set it to **false**:
+If you are watching your CSS output, you may wish to remove these modifiers (and related selectors) from the generated styles and only use them conditionally. To do so, you can pass the `extendOptions` option to your module's config, and set it to **false**:
 
 ```scss
 @mixin header($custom: ()) {
 
     $header: config((
-        'extend-options': false,
+        'extendOptions': false,
         'dark' : false,
         'top'  : 50px
     ), $custom);
@@ -138,11 +138,11 @@ If you are watching your CSS output, you may wish to remove these modifiers (and
 }
 ```
 
-To set this option globally for all modules, use the `$extend-options` variable before importing your modules:
+To set this option globally for all modules, use the `$extendOptions` variable before importing your modules:
 
 ```scss
 // Disable creation of modifiers for module settings
-$extend-options : false;
+$extendOptions : false;
 
 // Import Synergy
 @import "path/to/synergy"
