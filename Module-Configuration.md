@@ -10,8 +10,6 @@ One of the most powerful aspects of Cell is the ability to configure modules. Mo
 
 ### Sass-Level Configuration
 
-> This used to be the primary (read: only) way to configure Cell components; after the creation of [Synergy](https://github.com/One-Nexus/Synergy) and the focus on sharing configuraton betwen techologies, there may be some undocumented features here. Please see the [Cell SassDocs](#TODO) for all features.
-
 If you are not concerned with things like using [JavaScript/JSON for your module's configuration](https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration) or using fancy JavaScript frameworks like React, and just want to use Cell to generate a CSS stylesheet file for your project, you can still harness the power of configuration.
 
 * Wrap the `module()` inclusion in a mixin named after the module

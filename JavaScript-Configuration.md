@@ -1,4 +1,4 @@
-If you are using Node.js, you can use JavaScript (or JSON) to handle the configuration for your Cell component using [`Synergy-Sass-Importer`](#TODO). This essentially lets you import JavaScript/JSON files into your Sass file. The JavaScript file can either be a JSON file, a JavaScript file that export an object, or a JavaScript file that exports a function which returns an object. The object will be converted to a Sass map and assigned to a variable named after the name of the file that was imported (e.g importing `config.js` would create a `$config` variable), which will be exposed to Cell.
+If you are using Node.js, you can use JavaScript (or JSON) to handle the configuration for your Cell component using [`Synergy-Sass-Importer`](https://github.com/One-Nexus/Synergy-Sass-Importer). This essentially lets you import JavaScript/JSON files into your Sass file. The JavaScript file can either be a JSON file, a JavaScript file that export an object, or a JavaScript file that exports a function which returns an object. The object will be converted to a Sass map and assigned to a variable named after the name of the file that was imported (e.g importing `config.js` would create a `$config` variable), which will be exposed to Cell.
 
 * [Setup](#setup)
 * [Usage](#usage)
@@ -64,7 +64,7 @@ If your JavaScript configuration file exports a plain JavaScript object, please 
 
 #### File Exports a Function
 
-This is the most flexible way to handle module configuration. It allows you to use themes and easily share properties accross modules. Simply export a function that takes an optional single parameter as the input. The parameter will expose the project's theme ([learn more](#todo)). The function should return an object. The object will be converted to a Sass map and attached to a variable named after the file which is imported (e.g `$config` from a `config.json` file) and then made available to Sass. Under the hood, various cell tools (such as [`this()`](#TODO)) [look for a `$config` variable](https://github.com/One-Nexus/Cell/wiki/Module-Configuration#how-it-works), so it's recommended to import your config files as `config.js`.
+This is the most flexible way to handle module configuration. It allows you to use themes and easily share properties accross modules. Simply export a function that takes an optional single parameter as the input. The parameter will expose the project's theme ([learn more](https://github.com/One-Nexus/Synergy-Sass-Importer/wiki#themes)). The function should return an object. The object will be converted to a Sass map and attached to a variable named after the file which is imported (e.g `$config` from a `config.json` file) and then made available to Sass. Under the hood, various cell tools (such as [`this()`](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#this)) [look for a `$config` variable](https://github.com/One-Nexus/Cell/wiki/Module-Configuration#how-it-works), so it's recommended to import your config files as `config.js`.
 
 ###### config.js
 
@@ -90,7 +90,7 @@ export default (theme) => ({
 
 ### JSON
 
-JSON files are useful for static configuration, but if you require themeing or any sort of logic, consider using [JavaScript](#javascript) instead. The JSON object will be converted to a Sass map and attached to a variable named after the file which is imported (e.g `$config` from a `config.json` file) and then made available to Sass. Under the hood, various cell tools (such as [`this()`](#TODO)) [look for a `$config` variable](https://github.com/One-Nexus/Cell/wiki/Module-Configuration#how-it-works), so it's recommended to import your config files as `config.json`.
+JSON files are useful for static configuration, but if you require themeing or any sort of logic, consider using [JavaScript](#javascript) instead. The JSON object will be converted to a Sass map and attached to a variable named after the file which is imported (e.g `$config` from a `config.json` file) and then made available to Sass. Under the hood, various cell tools (such as [`this()`](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#this)) [look for a `$config` variable](https://github.com/One-Nexus/Cell/wiki/Module-Configuration#how-it-works), so it's recommended to import your config files as `config.json`.
 
 ###### /config.json
 

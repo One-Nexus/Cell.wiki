@@ -268,7 +268,7 @@ export function toggle(event) {
 
 It's now possible to render a complete working accordion using what we've created.
 
-> Ensure your webpack configuration is setup to pass [`Synergy-Sass-Importer`](#TODO) to your `sass-loader`
+> Ensure your webpack configuration is setup to pass [`Synergy-Sass-Importer`](https://github.com/One-Nexus/Synergy-Sass-Importer) to your `sass-loader`
 
 ```html
 <!-- Container in which to render the React screen -->
