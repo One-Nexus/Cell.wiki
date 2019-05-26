@@ -80,7 +80,7 @@ CSS can be passed straight to modules and components through configuration, allo
 
 ###### How It Works
 
-Internally, Cell mixins look for a `$config` variable. By ensuring that the module's configuration Sass map is always attached to `$config`, then the following features will work. When importing JSON files into your module's Sass file, the top level keys will be exposed as variables ([learn more](https://github.com/One-Nexus/Cell/wiki/Module-Configuration#json)), so configuration in JSON should be attached under a `config` key. You can exploit this feature however you see fit.
+Internally, Cell mixins look for a `$config` variable. By ensuring that the module's configuration Sass map is always attached to `$config`, then the following features will work. When importing JSON files into your module's Sass file, the top level keys will be exposed as variables ([learn more](https://github.com/One-Nexus/Cell/wiki/Module-Configuration#json)), so configuration in JSON should be attached under a `config` key.
 
 ###### config.json
 
