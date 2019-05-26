@@ -5,7 +5,7 @@
 <img height="80px" src="http://onenexus.io/cell/images/cell-logo.png" />
 
 * [Overview](#overview)
-* [Installation & Setup](installation--setup)
+* [Installation & Setup](#installation--setup)
 * [Creating a Module](https://github.com/One-Nexus/Cell/wiki/Creating-a-Module)
 * [Mixins](#mixins)
 * [Utility Functions](#utility-functions)
