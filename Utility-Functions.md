@@ -4,6 +4,7 @@
 * [option](#option)
 * [setting](#setting)
 * [this](#this)
+* [theme](#theme)
 
 ## Config
 
@@ -300,5 +301,31 @@ This is similar to the `option()` function except you don't need to pass the fir
         // this is the same as:
         // color: option($header, 'colors', 'base-color');
     }
+}
+```
+
+## Theme
+
+> Get a value from $theme if it exists
+
+```sass
+theme($options...)
+```
+
+This is similar to the `option()` function except you don't need to pass the first argument - the function will always use `$theme` as the first argument (this is useful when [using JavaScript for configuration](https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration#javascript)).
+
+
+### Example
+
+```scss
+@import '../../themes/myTheme.js';
+@import 'config.js';
+
+@include module {
+    color: theme('primaryColor');
+    // this is equivalent to:
+    color: option($theme, 'primaryColor');
+    // which in turn is equivalent to:
+    color: map-get-deep($theme, 'primaryColor');
 }
 ```
