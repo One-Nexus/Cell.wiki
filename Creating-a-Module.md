@@ -92,7 +92,7 @@ From our interface we can identify the following components:
 
 ```scss
 // later we can remove passing the module name here as it will
-// bautomatically e taken from the configuration 
+// automatically be taken from the configuration 
 @include module('accordion') {
     @include component('panel') {
         ...
