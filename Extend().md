@@ -1,4 +1,4 @@
-> This feature will not work in Sass 4+ because extending compound selectors is no longer allowed. Please voice your concerns here: https://github.com/sass/sass/issues/1599
+> This feature will not work in Sass 4+ because extending compound selectors is no longer allowed. Please see https://github.com/sass/sass/issues/1599.
 
 > [View Real Example](https://git.io/vHDXh) | [View SassDocs](http://esr360.github.io/Synergy/docs/sass/#undefined-mixin-extend)
 

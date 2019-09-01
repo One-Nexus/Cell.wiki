@@ -1,30 +1,24 @@
 > [Learn more about Synergy modules](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#modules)
 
-A Synergy module is essentially a UI component that has been broken up into the following areas of concern:
-
 * [Interface](#interface-react---jsx)
 * [Styles](#styles-cell---sass)
 * [Configuration](#configuration)
-* [Interactions](#interactions-javascript)
-
-Each area of concern is to be handled independently without having strict dependencies on each other; i.e if you remove the styles aspect of a Synergy module, you should still be able to render a functional, but styleless UI component. Likewise, if you remove the interactions aspect of a Synergy module, you should still be able to render a styled, but functionless component etc. This is to simply allow for portability; if your project used React and decided to switch to another framework at some point, it would be very easy to port your Synergy UI modules over as you would only have to change the interface aspect.
 
 > This is an opinionated guide to building a Synergy module using React and Cell for styles
 
 <p align="center"><img src="http://www.onenexus.io/synergy/module-illustration.png?v=1" width="600px" /></p>
 
-Cell was built to tackle the `styles` area of concern with regard to a Synergy module, using `Sass` as the technology. An alternative is [Polymorph](https://github.com/One-Nexus/Polymorph), which solves the same problem only using `JavaScript` as the technology.
+Cell was built to tackle the `styles` area of concern with regard to a Synergy module, using `Sass` as the technology. An alternative is [Lucud](https://github.com/One-Nexus/Lucid), which solves the same problem only using JavaScript/React as the technology.
 
 This guide will walk through how to create a Synergy module using Cell for styling. For the bigger picture, see the [Creating a Module](https://github.com/One-Nexus/Synergy/wiki/Creating-a-Module) page from the [Synergy](https://github.com/One-Nexus/Synergy) repository.
 
 ## Example Structure
 
-As we are using Cell, our styles for the example module will be handled with an `scss` file. For interactions we will use plain `JavaScript`. For the interface, we will use `React`. For configuration we will use JSON, so it can be shared between the assets (`jsx`, `js` and `scss` files). This might leave us with a setup like this:
+As we are using Cell, our styles for the example module will be handled with an `scss` file. For the interface, we will use `React`. For configuration we will use JSON, so it can be shared between the assets (`jsx`, `js` and `scss` files). This might leave us with a setup like this:
 
 ```
 modules/
 |    |-- accordion/
-|    |    |-- accordion.js
 |    |    |-- accordion.json
 |    |    |-- accordion.jsx
 |    |    |-- accordion.scss
@@ -36,10 +30,9 @@ An alternative approach might be structuring the accordion files like so:
 modules/
 |    |-- accordion/
 |    |    |-- assets/
-|    |    |    |-- interactions.js
 |    |    |    |-- config.json
 |    |    |    |-- styles.scss
-|    |    |-- accordion.jsx
+|    |    |-- index.jsx
 ```
 
 ## Interface (React - JSX)
@@ -50,29 +43,28 @@ The interface in a Synergy module is the place where interactions and styles con
 
 > [Lucid](https://github.com/One-Nexus/Lucid) is a React library for rendering Synergy modules
 
-###### /modules/accordion/accordion.jsx
+###### /modules/accordion/index.jsx
 
 ```jsx
 // Import Lucid library
 import { Module, Component } from '@onenexus/lucid';
 
-// Import module assets
-import config from './assets/config.json';
-import interactions from './assets/interactions.js';
-import styles from './assets/styles.scss';
+// Import styles
+import './assets/styles.scss';
 
-const Accordion = ({ panels }) => (
-    <Module config={config}>
-        {panels.map(({title, content}) => (
-            <Component name='panel'>
-                <Component name='title' onClick={interactions.toggle}>
-                    {title}
-                </Component>
+const Accordion = ({ panels, ...props }) => (
+  <Module name='accordion' { ...props }>
+    {panels.map(({ heading, content }) => {
+      const [isOpen, toggle] = useState(true);
 
-                <Component name='content'>{content}</Component>
-            </Component>
-        ))}
-    </Module>
+      return (
+        <Component name='panel' open={isOpen}>
+          <Component name='heading' content={heading} onClick={() => toggle(!isOpen)} />
+          <Component name='content' content={content} />
+        </Component>
+      )
+    })}
+  </Module>
 );
 
 export default Accordion;
@@ -83,7 +75,7 @@ export default Accordion;
 From our interface we can identify the following components:
 
 * panel
-* title
+* heading
 * content
 
 ...which allows for the foundation of the Sass file:
@@ -94,17 +86,17 @@ From our interface we can identify the following components:
 // later we can remove passing the module name here as it will
 // automatically be taken from the configuration 
 @include module('accordion') {
-    @include component('panel') {
-        ...
-    }
+  @include component('panel') {
+    ...
+  }
 
-    @include component('title') {
-        ...
-    }
+  @include component('heading') {
+    ...
+  }
 
-    @include component('content') {
-        ...
-    }
+  @include component('content') {
+    ...
+  }
 }
 ```
 
@@ -120,17 +112,17 @@ From our interface we can identify the following components:
 @import 'config.json';
 
 @include module() {
-    @include component('panel') {
-        ...
-    }
+  @include component('panel') {
+    ...
+  }
 
-    @include component('title') {
-        ...
-    }
+  @include component('heading') {
+    ...
+  }
 
-    @include component('content') {
-        ...
-    }
+  @include component('content') {
+    ...
+  }
 }
 ```
 
@@ -147,7 +139,7 @@ So far we have used the [Module](https://github.com/One-Nexus/Cell/wiki/Module()
 
 One of the benefits of Synergy is the ability to isolate configurable styles from your module's source code. The idea is that if a CSS property exists only for cosmetic effect, then it does not need to be hard coded in the module. A general rule of thumb is that CSS properties which account for *continuous* data can be configurable (but don't have to be) and will typically be responsible for *cosmetic* properties; properties which account for *discrete data* cannot be configurable and will generally not be responsible for cosmetic properties.
 
-> [Learn more](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/CSS-at-Scale:-Cosmetic-vs-Layout-Properties) about  cosmetic vs layout CSS properties
+> [Learn more](https://levelup.gitconnected.com/css-at-scale-cosmetic-vs-layout-properties-a1c8acc875d7) about  cosmetic vs layout CSS properties
 
 Adding all the discrete data (fundamental/layout styles) to our Accordion `styles.scss` file might leave us with something like:
 
@@ -157,25 +149,25 @@ Adding all the discrete data (fundamental/layout styles) to our Accordion `style
 @import 'config.json';
 
 @include module {
-    @include component('panel') {
-        @include modifier('active') {
-            @include component('content') {
-                display: block;
-            }
-        }
+  @include component('panel') {
+    @include modifier('open') {
+      @include component('content') {
+        display: block;
+      }
     }
+  }
 
-    @include component('title') {
-        cursor: pointer;
-    }
+  @include component('heading') {
+    cursor: pointer;
+  }
 
-    @include component('content') {
-        display: none;
-    }
+  @include component('content') {
+    display: none;
+  }
 }
 ```
 
-* We have introduced the [`modifier`](https://github.com/One-Nexus/Cell/wiki/Modifier()) mixin to toggle visibility with the presence of an `active` modifier
+* We have introduced the [`modifier`](https://github.com/One-Nexus/Cell/wiki/Modifier()) mixin to toggle visibility with the presence of an `open` modifier
 
 For the continuous data, which will effectively be the accordion's *cosmetic* data, we will allow this to be configurable, so it will be added to the accordion's configuration.
 
@@ -226,44 +218,6 @@ This file is to be used to contain all configurable aspects of the module, regar
 
 > Want to use themes? Checkout the ]JavaScript Configuration page]((https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration#file-exports-a-function))
 
-## Interactions (JavaScript)
-
-> [Learn more](https://github.com/One-Nexus/Synergy/wiki/Interactions) about module interactions
-
-Earlier we saw in the module interface the importing of `interactions.js` and use of `interactions.toggle` on the `title` component - this file might look something like:
-
-###### modules/accordion/assets/interactions.js
-
-```js
-import config from './config.json';
-
-export default {
-    toggle
-}
-
-export function toggle(event) {
-    const toggleClassName = `${config.name}_panel-active`;
-    const toggleElement = event.target.closest(`.${config.name}_panel`);
-
-    toggleElement.classList.toggle(toggleClassName);
-}
-```
-
-###### Using Synergy framework or sQuery library
-
-> [Learn More](https://github.com/One-Nexus/Synergy) about Synergy
-> [Learn More](https://github.com/One-Nexus/sQuery) about sQuery
-
-```js
-export default {
-    toggle
-}
-
-export function toggle(event) {
-    event.target.parent('panel').toggleModifier('active');
-}
-```
-
 ## Demo
 
 It's now possible to render a complete working accordion using what we've created.
@@ -285,8 +239,8 @@ import Accordion from './modules/accordion/accordion.jsx';
 
 const Screen = () => (
     <Accordion panels={[
-        {title: 'foo', content: 'bar'},
-        {title: 'fizz', content: 'buzz'},
+        {heading: 'foo', content: 'bar'},
+        {heading: 'fizz', content: 'buzz'},
     ]} />
 )
 
@@ -298,19 +252,19 @@ ReactDOM.render(<Screen />, document.getElementById('demo'));
 The following CSS will be output by webpack into your app:
 
 ```css
-[class*="accordion_panel-"][class*="-active"] .accordion_content, 
-[class*="accordion_panel-"][class*="-active"] [class*="accordion_content-"] {
+[class*="accordion_panel-"][class*="-open"] .accordion_content, 
+[class*="accordion_panel-"][class*="-open"] [class*="accordion_content-"] {
   display: block;
 }
 
-[class*="accordion_panel-"][class*="-active"] .accordion_title, 
-[class*="accordion_panel-"][class*="-active"] [class*="accordion_title-"] {
+[class*="accordion_panel-"][class*="-open"] .accordion_heading, 
+[class*="accordion_panel-"][class*="-open"] [class*="accordion_heading-"] {
   background: #2E3882;
   border-color: #2E3882;
   color: white;
 }
 
-.accordion_title, [class*="accordion_title-"] {
+.accordion_heading, [class*="accordion_heading-"] {
   display: block;
   cursor: pointer;
   background: transparent;
@@ -320,7 +274,7 @@ The following CSS will be output by webpack into your app:
   transition: 0.4s;
 }
 
-.accordion_title:hover, [class*="accordion_title-"]:hover {
+.accordion_heading:hover, [class*="accordion_heading-"]:hover {
   background: #384BC9;
   border-color: #384BC9;
   color: white;
