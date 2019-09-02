@@ -12,7 +12,7 @@ The `module()` mixin is what generates the selectors for your module.
 
 ```scss
 @include module($modules) {
-    ...
+  ...
 };
 ```
 
@@ -28,23 +28,23 @@ The `module()` mixin is what generates the selectors for your module.
 ### `$modules`
 
 <table>
-    <tr>
-        <td><b>Type</b></td>
-        <td><code>string</code> | <code>list</code></td>
-    </tr>
-    <tr>
-        <td><b>Description</b></td>
-        <td>[optional] the name of your module(s)</td>
-    </tr>
-    <tr>
-        <td><b>Default</b></td>
-        <td><code>if(variable-exists('config'), (map-get($config, 'name')), '')</code></td>
-    </tr>
+  <tr>
+    <td><b>Type</b></td>
+    <td><code>string</code> | <code>list</code></td>
+  </tr>
+  <tr>
+    <td><b>Description</b></td>
+    <td>[optional] the name of your module(s)</td>
+  </tr>
+  <tr>
+    <td><b>Default</b></td>
+    <td><code>if(variable-exists('config'), (map-get($config, 'name')), '')</code></td>
+  </tr>
 </table>
 
 ```scss
 @include module('header') {
-    ...
+  ...
 }
 ```
 
@@ -52,45 +52,45 @@ If `$modules` is not defined, it will look for a `name` value in your module's c
 
 ```scss
 @mixin header($custom: ()) {
-    $header: config((
-        'name' : 'header'
-    ), $custom);
-    
-    @include module {
-        ...   
-    }   
+  $header: config((
+    'name' : 'header'
+  ), $custom);
+  
+  @include module {
+    ...   
+  }
 }
 ```
 
-`$modules` is usually a single value but can also be a list, eg. `('header', 'footer')`, should you wish to apply styles to more than one module. For such instances, an alias mixin of `modules()` is available:
+`$modules` is usually a single value (a string) but can also be a list, eg. `('header', 'footer')`, should you wish to apply styles to more than one module. For such instances, an alias mixin of `modules()` is available:
 
 ```scss
 @include modules(('header', 'footer')) {
-    ...
+  ...
 }
 ```
 
 ### `$content`
 
 <table>
-    <tr>
-        <td><b>Type</b></td>
-        <td><code>map</code></td>
-    </tr>
-    <tr>
-        <td><b>Description</b></td>
-        <td>[optional] pass a <a href="https://github.com/One-Nexus/Cell/wiki/Module-Configuration#pass-custom-css-to-modules">configuration map</a> from which to generate CSS for the module</td>
-    </tr>
-    <tr>
-        <td><b>Default</b></td>
-        <td><code>()</code></td>
-    </tr>
+  <tr>
+    <td><b>Type</b></td>
+    <td><code>map</code></td>
+  </tr>
+  <tr>
+    <td><b>Description</b></td>
+    <td>[optional] pass a <a href="https://github.com/One-Nexus/Cell/wiki/Module-Configuration#pass-custom-css-to-modules">configuration map</a> from which to generate CSS for the module</td>
+  </tr>
+  <tr>
+    <td><b>Default</b></td>
+    <td><code>()</code></td>
+  </tr>
 </table>
 
 ```scss
 @include module('header', (
-    'display': block,
-    ...
+  'display': block,
+  ...
 ));
 ```
 
@@ -100,12 +100,12 @@ The `module` mixin can still accept a `content` directive when passing the `cont
 
 ```scss
 @include module('header', (
-    'display': block,
-    ...
+  'display': block,
+  ...
 )) {
-    // this will take precedence
-    display: flex;
-    ...
+  // this will take precedence
+  display: flex;
+  ...
 }
 ```
 
@@ -115,23 +115,23 @@ The `module` mixin can still accept a `content` directive when passing the `cont
 
 ```sass
 @include module('accordion', (
-    'component(panel)': (
-        'modifier(active)': (
-            'component(content)': (
-                display: block,
-                ...
-            )
-        )
-    ),
-
-    'component(title)': (
+  'panel': (
+    'is-active': (
+      'content': (
+        display: block,
         ...
-    ),
-
-    'component(content)': (
-        display: none,
-        ...
+      )
     )
+  ),
+
+  'title': (
+    ...
+  ),
+
+  'content': (
+    display: none,
+    ...
+  )
 ));
 ```
 
@@ -141,17 +141,17 @@ It is possible to nest modules within one another:
 
 ```scss
 @include module('header') {
-    @include module('button') {
-        ...
-    }
+  @include module('button') {
+    ...
+  }
 }
 ```
 
 ###### CSS Output
 
 ```css
-.header .button, .header [class*='button-'],
-[class*='header-'] .button, [class*='header-'] [class*='button-'] {
-    ...
+.header .button, .header [class*='button--'],
+[class*='header--'] .button, [class*='header--'] [class*='button--'] {
+  ...
 }
 ```

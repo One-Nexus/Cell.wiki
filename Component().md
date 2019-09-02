@@ -4,7 +4,7 @@
 * [Parameters](#parameters)
 * [Nested Components](#nested-components)
 * [Add Modifiers](#add-modifiers)
-* [Global Component Styles](#global-component-styles)
+* [Style All Components](#style-all-components)
 
 ## Overview
 
@@ -14,25 +14,23 @@
 
 ```scss
 @include component($components, $content, $sub-component, $glue) {
-    ...    
+  ...    
 }
 ```
 
 ###### Example
 
 ```html
-<div class="header_wrapper">...</div>
+<div class="header__wrapper">...</div>
 ```
 
 ```scss
 @include module('header') {
-    
-    ...
+  ...
 
-    @include component('wrapper') {
-        ...    
-    }    
-    
+  @include component('wrapper') {
+    ...    
+  }    
 }
 ```
 
@@ -46,38 +44,36 @@
 ### `$components`
 
 <table>
-    <tr>
-        <td><b>Type</b></td>
-        <td><code>string</code> | <code>list</code></td>
-    </tr>
-    <tr>
-        <td><b>Description</b></td>
-        <td>[optional] the name of your component(s)</td>
-    </tr>
-    <tr>
-        <td><b>Default</b></td>
-        <td><code>null</code></td>
-    </tr>
+  <tr>
+    <td><b>Type</b></td>
+    <td>(<code>string</code> | <code>list</code>)</td>
+  </tr>
+  <tr>
+    <td><b>Description</b></td>
+    <td>[optional] the name of your component(s)</td>
+  </tr>
+  <tr>
+    <td><b>Default</b></td>
+    <td><code>null</code></td>
+  </tr>
 </table>
 
-`$components` is usually a single value but can also be a list, eg. `('header', 'footer')`, should you wish to apply styles to more than one component. For such instances, an alias mixin of `components()` is available:
+`$components` is usually a single value (a string) but can also be a list, eg. `('header', 'footer')`, should you wish to apply styles to more than one component. For such instances, an alias mixin of `components()` is available:
 
 ```scss
 @include module('footer') {
-
-    ...
-    
-    @include components(('nav', 'copyright')) {
-        ...    
-    }    
-    
+  ...
+  
+  @include components(('nav', 'copyright')) {
+    ...    
+  } 
 }
 ```
 
 ```html
 <div class="footer">
-    <div class="footer_nav">...</div>
-    <div class="footer_copyright">...</div>
+  <div class="footer__nav">...</div>
+  <div class="footer__copyright">...</div>
 </div>
 ```
 
@@ -85,37 +81,37 @@
 
 ```css
 .footer, [class*='footer-'] {
-    ...
+  ...
 }
-.footer_nav, [class*='footer_nav-'],
-.footer_copyright, [class*='footer_copyright-'] {
-    ...
+.footer__nav, [class*='footer__nav--'],
+.footer__copyright, [class*='footer__copyright--'] {
+  ...
 }
 ```
 
 ### `$content`
 
 <table>
-    <tr>
-        <td><b>Type</b></td>
-        <td><code>map</code></td>
-    </tr>
-    <tr>
-        <td><b>Description</b></td>
-        <td>[optional] used for passing styles to your component(s)</td>
-    </tr>
-    <tr>
-        <td><b>Default</b></td>
-        <td><code>()</code></td>
-    </tr>
+  <tr>
+    <td><b>Type</b></td>
+    <td><code>map</code></td>
+  </tr>
+  <tr>
+    <td><b>Description</b></td>
+    <td>[optional] used for passing styles to your component(s)</td>
+  </tr>
+  <tr>
+    <td><b>Default</b></td>
+    <td><code>()</code></td>
+  </tr>
 </table>
 
 Instead of passing content via the module's `@content` directive, you can optionally/additionally pass content via the `$content` parameter:
 
 ```scss
 @include component($modules: 'foo', $content: (
-    'color': red,
-    'border-radius': 4px
+  'color': red,
+  'border-radius': 4px
 ));
 ```
 
@@ -123,16 +119,16 @@ Instead of passing content via the module's `@content` directive, you can option
 
 ```sass
 @include component('foo', (
-    'color': red,
-    'border-radius': 4px
+  'color': red,
+  'border-radius': 4px
 ));
 ```
 Which is equivalent to:
 
 ```sass
 @include component('foo') {
-    color: red;
-    border-radius: 4px;
+  color: red;
+  border-radius: 4px;
 }
 ```
 
@@ -141,94 +137,93 @@ Doing this means the properties can be accessed and manipulated internally, for 
 ```scss
 // Properties will be duplicated in output
 @include component('foo') {
-    color: red;
-    color: blue;
+  color: red;
+  color: blue;
 }
 
 // Properties will not be duplicated in output
 @include component('foo', (
-    'color': red,
-    'color': blue
+  'color': red,
+  'color': blue
 ));
 ```
 
 ### `$sub-component`
 
 <table>
-    <tr>
-        <td><b>Type</b></td>
-        <td><code>boolean</code></td>
-    </tr>
-    <tr>
-        <td><b>Description</b></td>
-        <td>Used for creating <a href="#nested-components">sub-components</a></td>
-    </tr>
-    <tr>
-        <td><b>Default</b></td>
-        <td><code>false</code></td>
-    </tr>
+  <tr>
+    <td><b>Type</b></td>
+    <td><code>boolean</code></td>
+  </tr>
+  <tr>
+    <td><b>Description</b></td>
+    <td>Used for creating <a href="#nested-components">sub-components</a></td>
+  </tr>
+  <tr>
+    <td><b>Default</b></td>
+    <td><code>false</code></td>
+  </tr>
 </table>
 
 ### `$glue`
 
 <table>
-    <tr>
-        <td><b>Type</b></td>
-        <td><code>string</code></td>
-    </tr>
-    <tr>
-        <td><b>Description</b></td>
-        <td>The glue to chain components to modules</td>
-    </tr>
-    <tr>
-        <td><b>Default</b></td>
-        <td><code>_</code></td>
-    </tr>
+  <tr>
+    <td><b>Type</b></td>
+    <td><code>string</code></td>
+  </tr>
+  <tr>
+    <td><b>Description</b></td>
+    <td>The glue to chain components to modules</td>
+  </tr>
+  <tr>
+    <td><b>Default</b></td>
+    <td><code>_</code></td>
+  </tr>
 </table>
 
 If you want to use a different string to chain components to modules, you can pass the `$glue` parameter when including the module:
 
 ```scss
 @include module('header') {
-    @include component('wrapper', $glue: '__') {
-        ...    
-    }    
+  @include component('wrapper', $glue: '_') {
+    ...    
+  }    
 }
 ```
 
 ###### CSS Output
 
 ```css
-.header__wrapper, [class*='header__wrapper-'] {
-    ...
+.header_wrapper, [class*='header_wrapper-'] {
+  ...
 }
 ```
 
-To globally change the component glue, pass the `$componentGlue` variable with before importing Synergy.
+To globally change the component glue, pass the `$componentGlue` variable before importing Synergy:
 
 ```scss
 // Set custom component glue
-$componentGlue: '__';
+$componentGlue: '_';
 
 // Import Synergy
 @import "path/to/synergy";
 
 // Modules
 ...
-
 ```
 
 ## Nested Components
 
-It is possible to nest components within one another. In such cases, the nested component is considered to be a `sub-component`:
+Normally when you nest a component within another component, the nested component will be treated as a component of the parent module. Sometimes you may wish the component to be a *sub-component* of the parent component instead. The `component` mixin accepts a `$sub-component` parameter for such cases.
 
 ```scss
 @include module('header') {
-    @include component('user') {
-        @include component('profile', $sub-component: true) {
-            ...
-        }
+  @include component('user') {
+    @include component('profile', $sub-component: true) {
+      ...
     }
+  }
 }
 ```
 
@@ -236,18 +231,18 @@ It is possible to nest components within one another. In such cases, the nested 
 
 ```scss
 @include module('header') {
-    @include component('user') {
-        @include sub-component('profile') {
-            ...
-        }
+  @include component('user') {
+    @include sub-component('profile') {
+      ...
     }
+  }
 }
 ```
 
 ###### CSS Output
 
 ```css
-.header_user_profile, [class*='header_user_profile-'] {
+.header__user__profile, [class*='header__user__profile-'] {
     ...
 }
 ```
@@ -256,37 +251,37 @@ The below example demonstrates the differences between nesting the `component` a
 
 ```scss
 @include module('foo') {
-    @include component('bar') {
-        @include sub-component('fizz') {
-            content: '1';
-        }
-        @include modifier('alpha') {
-            @include sub-component('fizz') {
-                content: '2';
-            }
-            @include component('buzz') {
-                content: '3';
-            }
-        }
+  @include component('bar') {
+    @include sub-component('fizz') {
+      content: '1';
     }
+    @include modifier('alpha') {
+      @include sub-component('fizz') {
+        content: '2';
+      }
+      @include component('buzz') {
+        content: '3';
+      }
+    }
+  }
 }
 ```
 
 ###### Output
 
 ```css
-.foo_bar_fizz, 
-[class*="foo_bar_fizz-"] {
+.foo__bar__fizz, 
+[class*="foo__bar__fizz--"] {
   content: '1';
 }
 
-[class*="foo_bar-"][class*="-alpha"] .foo_bar_fizz, 
-[class*="foo_bar-"][class*="-alpha"] [class*="foo_bar_fizz-"] {
+[class*="foo__bar--"][class*="--alpha"] .foo__bar__fizz, 
+[class*="foo__bar--"][class*="--alpha"] [class*="foo__bar__fizz--"] {
   content: '2';
 }
 
-[class*="foo_bar-"][class*="-alpha"] .foo_buzz, 
-[class*="foo_bar-"][class*="-alpha"] [class*="foo_buzz-"] {
+[class*="foo__bar--"][class*="--alpha"] .foo__buzz, 
+[class*="foo__bar--"][class*="--alpha"] [class*="foo__buzz--"] {
   content: '3';
 }
 ```
@@ -297,78 +292,96 @@ Components work like regular modules, in the sense that you can add modifiers:
 
 ```scss
 @include module('header') {
-
+  ...
+  
+  @include component('wrapper') {
     ...
-    
-    @include component('wrapper') {
-        ...
-        @include modifier('fullscreen') {
-            ...
-        }
+
+    @include modifier('fullscreen') {
+      ...
     }
-        
+  }
 }
 ```
 
 ```html
-<div class="header_wrapper-fullscreen">...</div>
+<div class="header__wrapper--fullscreen">...</div>
 ```
 
 ###### CSS Output
 
 ```css
-.header, [class*='header-'] {
+.header, [class*='header--'] {
     ...
 }
-.header_wrapper, [class*='header_wrapper-'] {
+.header__wrapper, [class*='header__wrapper--'] {
     ...
 }
-[class*='header_wrapper-'][class*='-fullscreen'] {
+[class*='header__wrapper--'][class*='--fullscreen'] {
     ...
 }
 ```
 
-## Global Component Styles
+###### Using Alternative `is()` Mixin
+
+```scss
+@include module('header') {
+  ...
+  
+  @include component('wrapper') {
+    ...
+
+    @include is('fullscreen') {
+      ...
+    }
+  }
+}
+```
+
+## Style All Components
 
 By not passing a parameter to the `component()` mixin, you can apply styles to all components of the parent module:
 
 ```scss
 @include module('widget') {
-
-    @include component {
-        @include modifier('inline') {
-            display: inline;
-        }    
+  @include component {
+    @include modifier('inline') {
+      display: inline;
     }
-    
-    @include component('icon') {
-        color: red;
-    }
-    
-    @include component('header') {
-        color: blue;
-    }
-    
+  }
+  
+  @include component('icon') {
+    color: red;
+  }
+  
+  @include component('header') {
+    color: blue;
+  }
 }
 ```
 
 ```html
 <div class="widget">
-    <div class="widget_icon-inline">...</div>
-    <div class="widget_header-inline">...</div>
+  <div class="widget__icon">...</div>
+  <div class="widget__header">...</div>
+</div>
+
+<div class="widget">
+  <div class="widget__icon--inline">...</div>
+  <div class="widget__header--inline">...</div>
 </div>
 ```
 
 ###### CSS Output
 
 ```css
-[class*='widget_'][class*='-inline'] {
-    display: inline;
+[class*='widget__'][class*='--inline'] {
+  display: inline;
 }
-.widget_icon, [class*='widget_icon-'] {
-    color: red;
+.widget__icon, [class*='widget__icon--'] {
+  color: red;
 }
-.widget_header, [class*='widget_header-'] {
-    color: blue;
+.widget__header, [class*='widget__header--'] {
+  color: blue;
 }
 ```

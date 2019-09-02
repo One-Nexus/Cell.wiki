@@ -20,16 +20,16 @@ If you are not concerned with things like using [JavaScript/JSON for your module
 
 ```scss
 @mixin header($custom: ()) {
-    $config: config((
-        'bg-color': black,
-        'top-spacing': 50px
-    ), $custom);
+  $config: config((
+    'bg-color': black,
+    'top-spacing': 50px
+  ), $custom);
 
-    @include module('header') {
-        display: block;
-        background-color: this('bg-color');
-        margin-top: this('top-spacing');
-    }
+  @include module('header') {
+    display: block;
+    background-color: this('bg-color');
+    margin-top: this('top-spacing');
+  }
 }
 ```
 
@@ -37,8 +37,8 @@ If you are not concerned with things like using [JavaScript/JSON for your module
 
 ```sass
 @include header((
-    'bg-color': blue,
-    'top': 30px
+  'bg-color': blue,
+  'top': 30px
 ));
 ```
 
@@ -46,21 +46,21 @@ __Protip:__ as [cosmetic CSS can be applied through configuration properties](#p
 
 ```scss
 @mixin header($custom: ()) {
-    $config: config((
-        'background-color': black,
-        'margin-top': 50px
-    ), $custom);
+  $config: config((
+    'background-color': black,
+    'margin-top': 50px
+  ), $custom);
 
-    @include module('header') {
-        display: block;
-    }
+  @include module('header') {
+    display: block;
+  }
 }
 ```
 
 ```sass
 @include header((
-    'background-color': blue,
-    'margin-top': 30px
+  'background-color': blue,
+  'margin-top': 30px
 ));
 ```
 
@@ -78,17 +78,15 @@ CSS can be passed straight to modules and components through configuration, allo
 
 ###### How It Works
 
-Internally, Cell mixins look for a `$config` variable. By ensuring that the module's configuration Sass map is always attached to `$config`, then the following features will work. When importing JSON files into your module's Sass file, the top level keys will be exposed as variables ([learn more](https://github.com/One-Nexus/Cell/wiki/Module-Configuration#json)), so configuration in JSON should be attached under a `config` key.
+Internally, Cell mixins look for a `$config` variable. By ensuring that the module's configuration Sass map is always attached to `$config`, then the following features will work. This can be done manually, or if importing JSON files into your module's Sass file, the JSON object will be converted to a Sass map and assigned to a variable named after the name of the file that was imported (e.g importing `config.json` would create a `$config` variable - [learn more](https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration#json)), so configuration in JSON should existing within a `config.json` file.
 
 ###### config.json
 
 ```json
 {
-    "config": {
-        "name": "button",
-        "letter-spacing": "-1px",
-        "text-transform": "uppercase"
-    }
+  "name": "button",
+  "letter-spacing": "-1px",
+  "text-transform": "uppercase"
 }
 ```
 
@@ -105,27 +103,25 @@ Internally, Cell mixins look for a `$config` variable. By ensuring that the modu
 ###### CSS Output
 
 ```css
-.button, [class*="button-"] {
-    letter-spacing: -1px;
-    text-transform: uppercase;
+.button, [class*="button--"] {
+  letter-spacing: -1px;
+  text-transform: uppercase;
 }
 ```
 
 #### Pass Custom CSS to Components
 
-There are three ways to pass CSS to a component using configuration. The first way is by preprending the key of your property with the component glue (default is '_'):
+There are three ways to pass CSS to a component using configuration. The first way is by preprending the key of your property with the component glue (default is '__'):
 
 ###### config.json
 
 ```json
 {
-    "config": {
-        "name": "button",
-        "_wrapper": {
-            "overflow": "hidden",
-            "margin-bottom": "10px"
-        }
-    }
+  "name": "button",
+  "__wrapper": {
+    "overflow": "hidden",
+    "margin-bottom": "10px"
+  }
 }
 ```
 
@@ -142,87 +138,52 @@ There are three ways to pass CSS to a component using configuration. The first w
 ###### CSS Output
 
 ```css
-.button_wrapper, [class*="button_wrapper-"] {
-    overflow: hidden;
-    margin-bottom: 10px;
+.button__wrapper, [class*="button__wrapper--"] {
+  overflow: hidden;
+  margin-bottom: 10px;
 }
 ```
 
-The second way is similar to the first except instead of `_componentName` you would do `component(componentName)`:
+The second way is similar to the first except instead of `__componentName` you would do `component(componentName)`:
 
 ###### config.json
 
 ```json
 {
-    "config": {
-        "name": "button",
-        "component(wrapper)": {
-            "overflow": "hidden",
-            "margin-bottom": "10px"
-        }
-    }
+  "name": "button",
+  "component(wrapper)": {
+    "overflow": "hidden",
+    "margin-bottom": "10px"
+  }
 }
 ```
 
-The third and final way involves passing the same key (e.g. `_wrapper`) without the prepended glue, ensuring you include the `component` mixin within the module, passing the component name:
+The third and final way involves simply passing just the name of your component, which is safe so long as your component name doesn't conflict with any other key words in the same configuration:
 
 ###### config.json
 
 ```json
 {
-    "config": {
-        "name": "button",
-        "wrapper": {
-            "overflow": "hidden",
-            "margin-bottom": "10px"
-        }
-    }
-}
-```
-
-###### styles.scss
-
-```scss
-@import 'config.json';
-
-@include module {
-    @include component('wrapper');
-
-    // Or if you need to include additional `wrapper` styles:
-    @include component('wrapper') {
-        display: block;
-        ...
-    }
-};
-```
-
-###### CSS Output
-
-```css
-.button, [class*="button-"] {
-    ...
-}
-.button_wrapper, [class*="button_wrapper-"] {
-    display: block;
-    overflow: hidden;
-    margin-bottom: 10px;
+  "name": "button",
+  "wrapper": {
+    "overflow": "hidden",
+    "margin-bottom": "10px"
+  }
 }
 ```
 
 #### Pass Custom CSS to Modifiers
 
-Pass CSS to a modifier by prepending the key of the property with the modifier glue (default is '-'):
+Pass CSS to a modifier by prepending the key of the property with the modifier glue (default is '--'):
 
 ###### config.json
 
 ```json
 {
-    "config": {
-        "name": "button",
-        "-foo": {
-            "text-transform": "uppercase"
-        }
-    }
+  "name": "button",
+  "--foo": {
+    "text-transform": "uppercase"
+  }
 }
 ```
 
@@ -239,23 +200,34 @@ Pass CSS to a modifier by prepending the key of the property with the modifier g
 ###### CSS Output
 
 ```css
-[class*='button-'][class*='-foo'] {
-    text-transform: uppercase;
+[class*='button--'][class*='--foo'] {
+  text-transform: uppercase;
 }
 ```
 
-Alternatively instead of `-modifierName` you can do `modifier(modifierName)`:
+Alternatively instead of `--modifierName` you can do `modifier(modifierName)`:
 
 ###### config.json
 
 ```json
 {
-    "config": {
-        "name": "button",
-        "modifier(foo)": {
-            "text-transform": "uppercase"
-        }
-    }
+  "name": "button",
+  "modifier(foo)": {
+    "text-transform": "uppercase"
+  }
+}
+```
+
+Alternatively, you can instead use `is-{modifierName}`:
+
+###### config.json
+
+```json
+{
+  "name": "button",
+  "is-foo": {
+    "text-transform": "uppercase"
+  }
 }
 ```
 
@@ -265,21 +237,19 @@ You can target modules and components to an infinite depth:
 
 ```json
 {
-    "config": {
-        "name": "button",
-        "_foo": {
-            "content": "alpha",
-            "-bar": {
-                "content": "beta",
-                "-baz": {
-                    "content": "gamma",
-                    "_fizz": {
-                        "content": "delta"
-                    }
-                }
-            }
+  "name": "button",
+  "__foo": {
+    "content": "alpha",
+    "--bar": {
+      "content": "beta",
+      "--baz": {
+        "content": "gamma",
+        "__fizz": {
+          "content": "delta"
         }
+      }
     }
+  }
 }
 ```
 
@@ -289,28 +259,28 @@ You can target modules and components to an infinite depth:
 @import 'config.json';
 
 @include module {
-    ...
+  ...
 };
 ```
 
 ###### CSS Output
 
 ```css
-.button, [class*="button-"] {
-    ...
+.button, [class*="button--"] {
+  ...
 }
-.button_foo, [class*='button_foo-'] {
-    content: 'alpha';
+.button__foo, [class*='button__foo--'] {
+  content: 'alpha';
 }
-[class*='button_foo-'][class*='-bar'] {
-    content: 'beta';
+[class*='button__foo--'][class*='--bar'] {
+  content: 'beta';
 }
-[class*='button_foo-'][class*='-bar'][class*='-baz'] {
-    content: 'gamma';
+[class*='button__foo--'][class*='--bar'][class*='--baz'] {
+  content: 'gamma';
 }
-[class*='button_foo-'][class*='-bar'][class*='-baz'] .button_foo_fizz,
-[class*='button_foo-'][class*='-bar'][class*='-baz'] [class*='button_foo_fizz-'] {
-    content: 'delta';
+[class*='button__foo--'][class*='--bar'][class*='--baz'] .button__foo__fizz,
+[class*='button__foo--'][class*='--bar'][class*='--baz'] [class*='button__foo__fizz--'] {
+  content: 'delta';
 }
 ```
 
@@ -330,20 +300,28 @@ By passing a value to the `name` property, you do not need to pass a parameter t
 
 ```js
 {
-    "config": {
-        "name": "button",
-        ...
-    }
+  "name": "button",
+  ...
 }
 ```
 
 ###### styles.scss
 
+Before:
+
+```scss
+@include module('button') {
+    ...
+}
+```
+
+After:
+
 ```scss
 @import 'config.json';
 
 @include module {
-    ...
+  ...
 }
 ```
 
@@ -355,12 +333,10 @@ Apply CSS to the `hovered` state of a module/component by passing CSS keys and v
 
 ```json
 {
-    "config": {
-        "name": "button",
-        ":hover": {
-            "background": "blue"
-        }
-    }
+  "name": "button",
+  ":hover": {
+    "background": "blue"
+  }
 }
 ```
 
@@ -370,18 +346,18 @@ Apply CSS to the `hovered` state of a module/component by passing CSS keys and v
 @import 'config.json';
 
 @include module {
-    ...
+  ...
 }
 ```
 
 ###### CSS Output
 
 ```css
-.button, [class*="button-"] {
-    ...
+.button, [class*="button--"] {
+  ...
 }
-.button:hover, [class*="button-"]:hover {
-    background: blue;
+.button:hover, [class*="button--"]:hover {
+  background: blue;
 }
 ```
 
@@ -390,19 +366,17 @@ Apply CSS to the `hovered` state of a module/component by passing CSS keys and v
 Apply CSS to a module/component when a modifier of `active` is present:
 
 ```html
-<div class="button-active">Active Button</div>
+<div class="button--active">Active Button</div>
 ```
 
 ###### config.json
 
 ```json
 {
-    "config": {
-        "name": "button",
-        "active": {
-            "background": "blue"
-        }
-    }
+  "name": "button",
+  "active": {
+    "background": "blue"
+  }
 }
 ```
 
@@ -412,18 +386,18 @@ Apply CSS to a module/component when a modifier of `active` is present:
 @import 'config.json';
 
 @include module {
-    ...
+  ...
 }
 ```
 
 ###### CSS Output
 
 ```css
-.button, [class*="button-"] {
-    ...
+.button, [class*="button--"] {
+  ...
 }
-[class*="button-"][class*="-active"] {
-    background: blue;
+[class*="button--"][class*="--active"] {
+  background: blue;
 }
 ```
 
@@ -435,10 +409,8 @@ Naturally you can add any key:value pair you like and use it however you want in
 
 ```js
 {
-    "config": {
-        "myProp": "hello",
-        ...
-    }
+  "myProp": "hello",
+  ...
 }
 ```
 
@@ -448,8 +420,8 @@ Naturally you can add any key:value pair you like and use it however you want in
 @import 'config.json';
 
 @include module('button') {
-    @if this('myProp') == 'hello' {
-        // add some styles
-    }
+  @if this('myProp') == 'hello' {
+    // add some styles
+  }
 }
 ```

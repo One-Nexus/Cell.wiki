@@ -6,8 +6,6 @@
 
 > This is an opinionated guide to building a Synergy module using React and Cell for styles
 
-<p align="center"><img src="http://www.onenexus.io/synergy/module-illustration.png?v=1" width="600px" /></p>
-
 Cell was built to tackle the `styles` area of concern with regard to a Synergy module, using `Sass` as the technology. An alternative is [Lucud](https://github.com/One-Nexus/Lucid), which solves the same problem only using JavaScript/React as the technology.
 
 This guide will walk through how to create a Synergy module using Cell for styling. For the bigger picture, see the [Creating a Module](https://github.com/One-Nexus/Synergy/wiki/Creating-a-Module) page from the [Synergy](https://github.com/One-Nexus/Synergy) repository.
@@ -150,7 +148,7 @@ Adding all the discrete data (fundamental/layout styles) to our Accordion `style
 
 @include module {
   @include component('panel') {
-    @include modifier('open') {
+    @include is('open') {
       @include component('content') {
         display: block;
       }
@@ -167,7 +165,7 @@ Adding all the discrete data (fundamental/layout styles) to our Accordion `style
 }
 ```
 
-* We have introduced the [`modifier`](https://github.com/One-Nexus/Cell/wiki/Modifier()) mixin to toggle visibility with the presence of an `open` modifier
+* We have introduced the [`is`](https://github.com/One-Nexus/Cell/wiki/is()) mixin to toggle visibility with the presence of an `open` modifier
 
 For the continuous data, which will effectively be the accordion's *cosmetic* data, we will allow this to be configurable, so it will be added to the accordion's configuration.
 
@@ -175,7 +173,7 @@ For the continuous data, which will effectively be the accordion's *cosmetic* da
 
 > [Learn more](https://github.com/One-Nexus/Cell/wiki/Module-Configuration) about module configuration
 
-This file is to be used to contain all configurable aspects of the module, regardless of whether or not they relate to styles, interactions or rendering. As Cell is able to automagically match configuration property keys to CSS properties, this allows you to effectively make cosmetic changes to your module without touching any source code (by just modifying the `config` file).
+This file is to be used to contain all configurable aspects of the module, regardless of whether or not they relate to styles. As Cell is able to automagically match configuration property keys to CSS properties, this allows you to effectively make cosmetic changes to your module without touching any source code (by just modifying the module's `config`).
 
 > See the [JavaScript Configuration](https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration) page to get setup using JavaScript/JSON for configuration with Cell
 
@@ -183,36 +181,34 @@ This file is to be used to contain all configurable aspects of the module, regar
 
 ```js
 {
-    "accordion": {
-        "name": "accordion",
-        "panel": {
-            "modifier(active)": {
-                "component(title)": {
-                    "background": "#2E3882",
-                    "border-color": "#2E3882",
-                    "color": "white"
-                }
-            }
-        },
-        "title": {
-            "background": "transparent",
-            "color": "#444444",
-            "border": "1px solid rgba(black, 0.15)",
-            "padding": "1em",
-            "transition": "0.4s",
-            ":hover": {
-                "background": "#384BC9",
-                "border-color": "#384BC9",
-                "color": "white"
-            }
-        },
-        "content": {
-            "background": "white",
-            "color": "#444444",
-            "border": "1px solid rgba(black, 0.15)",
-            "padding": "1.5em"
-        }
+  'name': 'accordion',
+  'panel': {
+    'is-open': {
+      'title': {
+        'background': '#2E3882',
+        'border-color': '#2E3882',
+        'color': 'white'
+      }
     }
+  },
+  'title': {
+    'background': 'transparent',
+    'color': '#444444',
+    'border': '1px solid rgba(black, 0.15)',
+    'padding': '1em',
+    'transition': '0.4s',
+    ':hover': {
+      'background': '#384BC9',
+      'border-color': '#384BC9',
+      'color': 'white'
+    }
+  },
+  'content': {
+    'background': 'white',
+    'color': '#444444',
+    'border': '1px solid rgba(black, 0.15)',
+    'padding': '1.5em'
+  }
 }
 ```
 
@@ -229,8 +225,6 @@ It's now possible to render a complete working accordion using what we've create
 <div id="demo"></div>
 ```
 
-> Checkout [Polymorph](https://github.com/One-Nexus/Polymorph) to style your Synergy modules using JavaScript
-
 ```jsx
 import React from 'react';
 import ReactDOM from 'react-dom';
@@ -238,10 +232,10 @@ import ReactDOM from 'react-dom';
 import Accordion from './modules/accordion/accordion.jsx';
 
 const Screen = () => (
-    <Accordion panels={[
-        {heading: 'foo', content: 'bar'},
-        {heading: 'fizz', content: 'buzz'},
-    ]} />
+  <Accordion panels={[
+    {heading: 'foo', content: 'bar'},
+    {heading: 'fizz', content: 'buzz'},
+  ]} />
 )
 
 ReactDOM.render(<Screen />, document.getElementById('demo'));
@@ -252,19 +246,19 @@ ReactDOM.render(<Screen />, document.getElementById('demo'));
 The following CSS will be output by webpack into your app:
 
 ```css
-[class*="accordion_panel-"][class*="-open"] .accordion_content, 
-[class*="accordion_panel-"][class*="-open"] [class*="accordion_content-"] {
+[class*="accordion__panel--"][class*="--open"] .accordion_content, 
+[class*="accordion__panel--"][class*="--open"] [class*="accordion__content--"] {
   display: block;
 }
 
-[class*="accordion_panel-"][class*="-open"] .accordion_heading, 
-[class*="accordion_panel-"][class*="-open"] [class*="accordion_heading-"] {
+[class*="accordion__panel--"][class*="--open"] .accordion_heading, 
+[class*="accordion__panel--"][class*="--open"] [class*="accordion__heading--"] {
   background: #2E3882;
   border-color: #2E3882;
   color: white;
 }
 
-.accordion_heading, [class*="accordion_heading-"] {
+.accordion__heading, [class*="accordion__heading--"] {
   display: block;
   cursor: pointer;
   background: transparent;
@@ -274,13 +268,13 @@ The following CSS will be output by webpack into your app:
   transition: 0.4s;
 }
 
-.accordion_heading:hover, [class*="accordion_heading-"]:hover {
+.accordion__heading:hover, [class*="accordion__heading--"]:hover {
   background: #384BC9;
   border-color: #384BC9;
   color: white;
 }
 
-.accordion_content, [class*="accordion_content-"] {
+.accordion__content, [class*="accordion__content--"] {
   display: none;
   background: white;
   color: #444444;

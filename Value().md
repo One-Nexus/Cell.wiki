@@ -12,7 +12,7 @@
 
 ```scss
 @include value($value) {
-    ...    
+  ...    
 }
 ```
 
@@ -23,18 +23,18 @@
 ### `$value`
 
 <table>
-    <tr>
-        <td><b>Type</b></td>
-        <td><code>*</code></td>
-    </tr>
-    <tr>
-        <td><b>Description</b></td>
-        <td>The value on which to test to apply conditional styles</td>
-    </tr>
-    <tr>
-        <td><b>Default</b></td>
-        <td><code>undefined</code></td>
-    </tr>
+  <tr>
+    <td><b>Type</b></td>
+    <td><code>*</code></td>
+  </tr>
+  <tr>
+    <td><b>Description</b></td>
+    <td>The value on which to test to apply conditional styles</td>
+  </tr>
+  <tr>
+    <td><b>Default</b></td>
+    <td><code>undefined</code></td>
+  </tr>
 </table>
 
 ## Example
@@ -43,21 +43,21 @@ You may have a set of styles you wish to use conditionally, and you may wish for
 
 ```scss
 @mixin header($custom: ()) {
-    $header: config((
-        'side' : false // 'left' or 'right'
-    ), $custom);
-    
-    @include module('header') {
-        @include option('side') {
-            // core side header styles
-            @include value('left') {
-                // left side styles
-            }
-            @include value('right') {
-                // right side styles
-            }
-        } 
-    }   
+  $header: config((
+    'side' : false // 'left' or 'right'
+  ), $custom);
+  
+  @include module('header') {
+    @include option('side') {
+      // core side header styles
+      @include value('left') {
+        // left side styles
+      }
+      @include value('right') {
+        // right side styles
+      }
+    }
+  }
 }
 ```
 
@@ -68,14 +68,14 @@ You may have a set of styles you wish to use conditionally, and you may wish for
 ###### CSS Output
 
 ```css
-[class*='header-'][class*='-side'] {
-    ...
+[class*='header--'][class*='--side'] {
+  ...
 }
-[class*='header-'][class*='-side'][class*='-left'] {
-    ...
+[class*='header--'][class*='--side'][class*='--left'] {
+  ...
 }
-[class*='header-'][class*='-side'][class*='-right'] {
-    ...
+[class*='header--'][class*='--side'][class*='--right'] {
+  ...
 }
 ```
 
@@ -83,7 +83,7 @@ And setting the value to `left`:
 
 ```scss
 @include header((
-    'side': left
+  'side': left
 ));
 ```
 
@@ -91,14 +91,14 @@ And setting the value to `left`:
 
 ```css
 .header, [class*='header-'] {
-    ...
+  ...
 }
-.header, [class*='header-'],
-[class*='header-'][class*='-side'][class*='-left'] {
-    ...
+.header, [class*='header--'],
+[class*='header--'][class*='--side'][class*='--left'] {
+  ...
 }
-[class*='header-'][class*='-side'][class*='-right'] {
-    ...
+[class*='header--'][class*='--side'][class*='--right'] {
+  ...
 }
 ```
 
@@ -109,21 +109,21 @@ The above example inserts an optional set of styles if `side` is set to anything
 By default these options are extended as modifiers so you can use them regardless of the setting's value:
 
 ```html
-<div class="header-side-left">..</div>
+<div class="header--side--left">..</div>
 ```
 
 ```html
-<div class="header-side-right">..</div>
+<div class="header--side--right">..</div>
 ```
 
 Because of how modifiers work, the order does not matter:
 
 ```html
-<div class="header-left-side">..</div>
+<div class="header--left--side">..</div>
 ```
 
 ```html
-<div class="header-right-side">..</div>
+<div class="header--right--side">..</div>
 ```
 
 For clarity, with the `side` option set to either `left` or `right` in the above example, you don't need to pass any modifiers to the HTML:
@@ -138,19 +138,17 @@ In some circumstances, we can achieve the same thing without having to use the `
 
 ```scss
 @mixin header($custom: ()) {
-
-    $header: config((
-        'side' : left;
-    ), $custom);
-    
-    @include module('header') {
-        @include option('side') {
-            // Side-Header Styles
-            ...
-            #{this('side')}: 0; // left: 0;
-        }
+  $header: config((
+    'side' : left;
+  ), $custom);
+  
+  @include module('header') {
+    @include option('side') {
+      // Side-Header Styles
+      ...
+      #{this('side')}: 0; // left: 0;
     }
-    
+  }
 }
 ```
 
@@ -161,18 +159,18 @@ The above example is assuming we have a setup where the header's position is con
 
 ### Including Your Module
 
-Our module is now ready to be included; to include the module with the default settings you have created, all that's required is:
+The module is now ready to be included; to include the module with the default settings you have created, all that's required is:
 
 ```scss
 @include header;
 ```
 
-To include your header with customised options, this is done like so:
+To include the header with customised options, this is done like so:
 
 ```scss
 @include header((
-    'dark' : true,
-    'side' : left,
-    'top'  : 0
+  'dark' : true,
+  'side' : left,
+  'top'  : 0
 ));
 ```

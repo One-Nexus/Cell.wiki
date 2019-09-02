@@ -53,7 +53,7 @@ This can be styled with Cell like so:
   @include component('panel') {
     ...
 
-    @include modifier('active') {
+    @include is('active') {
       @include component('content') {
         display: block;
         ...

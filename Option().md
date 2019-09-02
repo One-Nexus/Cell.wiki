@@ -7,13 +7,13 @@
 
 ## Overview
 
-> Conditionally apply styles to a module if a defined option is `true`
+> Conditionally apply styles to a module if a defined option within the module's configuration is `true`
 
 * Must be used within a [configurable module](https://github.com/One-Nexus/Cell/wiki/Module-Configuration)
 
 ```scss
 @include option($option-path...) {
-    ...    
+  ...    
 }
 ```
 
@@ -21,22 +21,20 @@
 
 ```scss
 @mixin header($custom: ()) {
+  $header: config((
+    'dark' : false,
+    'top'  : 50px
+  ), $custom);
+  
+  // styles will be applied if 'dark' is set to 'true'
+  @include option('dark') {
+    ...   
+  }
 
-    $header: config((
-        'dark' : false,
-        'top'  : 50px
-    ), $custom);
-    
-    // styles will be applied if 'dark' is set to 'true'
-    @include option('dark') {
-        ...   
-    }
-
-    // this is the same as doing:
-    @if map-get($header, 'dark') {
-        ...
-    }
-        
+  // this is the same as doing:
+  @if map-get($header, 'dark') {
+    ...
+  }
 }
 ```
 
@@ -44,23 +42,21 @@ You can alternatively pass the bool value to your option like so:
 
 ```scss
 @mixin header($custom: ()) {
+  $header: config((
+    'dark':(
+      'enabled': false
+    ),
+    'side':(
+      'enabled': left,
+      'background': black
+    ),
+    'top': 50px
+  ), $custom);
 
-    $header: config((
-        'dark':(
-            'enabled': false
-        ),
-        'side':(
-            'enabled': left,
-            'background': black
-        ),
-        'top': 50px
-    ), $custom);
-
-    // styles will be applied if ('dark', 'enabled') is set to 'true'
-    @include option('dark') {
-        ...   
-    }
-        
+  // styles will be applied if ('dark', 'enabled') is set to 'true'
+  @include option('dark') {
+    ...   
+  }    
 }
 ```
 
@@ -73,18 +69,18 @@ This allows you to pass other options to the setting.
 ### `$option-path...`
 
 <table>
-    <tr>
-        <td><b>Type</b></td>
-        <td><code>arglist</code></td>
-    </tr>
-    <tr>
-        <td><b>Description</b></td>
-        <td>The nested path to your desired option</td>
-    </tr>
-    <tr>
-        <td><b>Default</b></td>
-        <td><code>undefined</code></td>
-    </tr>
+  <tr>
+    <td><b>Type</b></td>
+    <td><code>arglist</code></td>
+  </tr>
+  <tr>
+    <td><b>Description</b></td>
+    <td>The nested path to your desired option</td>
+  </tr>
+  <tr>
+    <td><b>Default</b></td>
+    <td><code>undefined</code></td>
+  </tr>
 </table>
 
 ## Nested Values
@@ -93,20 +89,18 @@ It's possible to use the `option` mixin on nested configuration values:
 
 ```scss
 @mixin header($custom: ()) {
-
-    $header: config((
-        'foo' : (
-            'bar': (
-                'qux': true
-            )
-        )
-    ), $custom);
-    
-    // styles will be applied if ('foo', 'bar', 'qux) is set to 'true'
-    @include option('foo', 'bar', 'qux') {
-        ...   
-    }
-
+  $header: config((
+    'foo' : (
+      'bar': (
+        'qux': true
+      )
+    )
+  ), $custom);
+  
+  // styles will be applied if foo.bar.qux is set to 'true'
+  @include option('foo', 'bar', 'qux') {
+    ...   
+  }
 }
 ```
 
@@ -115,8 +109,8 @@ It's possible to use the `option` mixin on nested configuration values:
 By default, using the `option` mixin will also create a modifier for the setting; so you can apply the styles by adding the modifier to your HTML tag, regardless of the setting's value:
 
 ```html
-<div class="header-dark">
-    ...
+<div class="header--dark">
+  ...
 </div>
 ```
 
@@ -126,15 +120,13 @@ If you are watching your CSS output, you may wish to remove these modifiers (and
 
 ```scss
 @mixin header($custom: ()) {
-
-    $header: config((
-        'extendOptions': false,
-        'dark' : false,
-        'top'  : 50px
-    ), $custom);
-    
-    ...
-        
+  $header: config((
+    'extendOptions': false,
+    'dark' : false,
+    'top'  : 50px
+  ), $custom);
+  
+  ...
 }
 ```
 

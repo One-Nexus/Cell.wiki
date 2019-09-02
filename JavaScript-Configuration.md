@@ -1,4 +1,4 @@
-If you are using Node.js, you can use JavaScript (or JSON) to handle the configuration for your Cell component using [`Synergy-Sass-Importer`](https://github.com/One-Nexus/Synergy-Sass-Importer). This essentially lets you import JavaScript/JSON files into your Sass file. The JavaScript file can either be a JSON file, a JavaScript file that export an object, or a JavaScript file that exports a function which returns an object. The object will be converted to a Sass map and assigned to a variable named after the name of the file that was imported (e.g importing `config.js` would create a `$config` variable), which will be exposed to Cell.
+If you are using Node.js, you can use JavaScript (or JSON) to handle the configuration for your Cell component using [`Synergy-Sass-Importer`](https://github.com/One-Nexus/Synergy-Sass-Importer). This essentially lets you import JavaScript/JSON files into your Sass files. The JavaScript file can either be a JSON file, a JavaScript file that export an object, or a JavaScript file that exports a function which returns an object. The object will be converted to a Sass map and assigned to a variable named after the name of the file that was imported (e.g importing `config.js` would create a `$config` variable), which will be exposed to Cell.
 
 * [Setup](#setup)
 * [Usage](#usage)
@@ -28,21 +28,21 @@ const SynergySassImporter = require('@onenexus/synergy-sass-importer');
 
 ```js
 {
-    test: /\.scss$/,
-    use: [
-        {
-            loader: 'sass-loader', 
-            options: {
-                importer: SynergySassImporter
-            }
-        }
-    ]
+  test: /\.scss$/,
+  use: [
+    {
+      loader: 'sass-loader', 
+      options: {
+        importer: SynergySassImporter
+      }
+    }
+  ]
 }
 ```
 
 ### CLI
 
-> In Node.js projects with Node-Sass and Cell installed, no setup is needed if you generate your CSS using the `node-sass` CLI command
+In Node.js projects with Node-Sass and Cell installed, no setup is needed if you generate your CSS using the `node-sass` CLI command:
 
 ```
 node-sass /PATH/TO/app.scss --importer=node_modules/@onenexus/synergy-sass-importer/dist/synergy-sass-importer.js
@@ -70,9 +70,9 @@ This is the most flexible way to handle module configuration. It allows you to u
 
 ```js
 export default (theme) => ({
-    'name': 'myModule',
-    'someProp': theme.colors.secondary,
-    ...
+  'name': 'myModule',
+  'someProp': theme.colors.secondary,
+  ...
 })
 ```
 
@@ -82,7 +82,7 @@ export default (theme) => ({
 @import 'config.js'; // `$config` will now be defined in Sass
 
 @include module {
-    color: this('someProps'); // returns value of `theme.colors.secondary`
+  color: this('someProps'); // returns value of `theme.colors.secondary`
 }
 ```
 
@@ -96,10 +96,10 @@ JSON files are useful for static configuration, but if you require themeing or a
 
 ```js
 {
-    "foo": "red",
-    "bar": {
-        "qux": "10px"
-    }
+  "foo": "red",
+  "bar": {
+    "qux": "10px"
+  }
 }
 ```
 
@@ -109,16 +109,16 @@ JSON files are useful for static configuration, but if you require themeing or a
 @import 'config.json';
 
 @include module('myModule') {
-    color: this('foo');
-    height: this('bar', 'qux');
+  color: this('foo');
+  height: this('bar', 'qux');
 }
 ```
 
 ###### Output
 
 ```css
-.myModule, [class*="myModule-"] {
-    color: red;
-    height: 10px;
+.myModule, [class*="myModule--"] {
+  color: red;
+  height: 10px;
 }
 ```
