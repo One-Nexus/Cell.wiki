@@ -1,6 +1,6 @@
 * [Overview](#overview)
 * [Parameters](#parameters)
-* [Contexts](#contexts)
+* [State Mixins](#state-mixins)
 
 ## Overview
 

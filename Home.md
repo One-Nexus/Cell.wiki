@@ -130,6 +130,8 @@ Cell comes with the following mixins to help create and structure your modules i
 * [Value](https://github.com/One-Nexus/Cell/wiki/Value())
 * [Extend](https://github.com/One-Nexus/Cell/wiki/Extend())
 * [Context](https://github.com/One-Nexus/Cell/wiki/Context())
+* [Pseudo-State](https://github.com/One-Nexus/Cell/wiki/Pseudo-State())
+* [Wrapper](https://github.com/One-Nexus/Cell/wiki/Wrapper())
 
 <img src="http://www.angelfire.com/anime/friezasdomain/animatedgifs/cell/cell6.gif" />
 
