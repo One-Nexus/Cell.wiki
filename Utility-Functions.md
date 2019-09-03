@@ -15,30 +15,30 @@ config($defaults, $custom, $parser)
 ```
 
 <table class="table">
-    <thead>
-        <tr>
-            <th>Param</th>
-            <th>Type</th>
-            <th>Info</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><code>$defaults</code></td>
-            <td><code>Map</td>
-            <td>The map which holds default configuration</td>
-        </tr>
-        <tr>
-            <td><code>$custom</code></td>
-            <td><code>Map</td>
-            <td>The map which holds custom values</td>
-        </tr>
-        <tr>
-            <td><a href="#parser"><code>$parser</code></a></td>
-            <td><code>String</td>
-            <td>Name of function to use as a custom parser for configuration</td>
-        </tr>
-    </tbody>
+  <thead>
+    <tr>
+      <th>Param</th>
+      <th>Type</th>
+      <th>Info</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>$defaults</code></td>
+      <td><code>Map</td>
+      <td>The map which holds default configuration</td>
+    </tr>
+    <tr>
+      <td><code>$custom</code></td>
+      <td><code>Map</td>
+      <td>The map which holds custom values</td>
+    </tr>
+    <tr>
+      <td><a href="#parser"><code>$parser</code></a></td>
+      <td><code>String</td>
+      <td>Name of function to use as a custom parser for configuration</td>
+    </tr>
+  </tbody>
 </table>
 
 ### $parser
@@ -55,45 +55,45 @@ This is useful to act as an effective `middleware` for your configuration, shoul
 
 ```scss
 @function config-middleware($config) {
-    @if type-of($config) == 'map' {
-        @each $key, $value in $config {
-            $config: map-set($config, $key, config-middleware($value));
-        }
+  @if type-of($config) == 'map' {
+    @each $key, $value in $config {
+      $config: map-set($config, $key, config-middleware($value));
     }
+  }
 
-    // convert all string values in $config to uppercase
-    @if (type-of($config) == 'string') {
-        $config: to-upper-case($config);
-    }
+  // convert all string values in $config to uppercase
+  @if (type-of($config) == 'string') {
+    $config: to-upper-case($config);
+  }
 
-    @return $config;
+  @return $config;
 }
 ```
 
 ```scss
 @mixin accordion($custom: ()) {
-    $accordion: config((
-        name: 'accordion',
-        color: red
-    ), $custom, 'config-middleware');
+  $accordion: config((
+    name: 'accordion',
+    color: red
+  ), $custom, 'config-middleware');
 
-    @include module {
-        ...
-    }
+  @include module {
+    ...
+  }
 }
 ```
 
 ```scss
 @include accordion((
-    name: 'collapsable'
-    color: #0083FF
+  name: 'collapsable'
+  color: #0083FF
 ));
 ```
 
 ###### Output
 
 ```css
-.COLLAPSABLE, [class*="COLLAPSABLE-"] {
+.COLLAPSABLE, [class*="COLLAPSABLE--"] {
     color: #0083FF
 }
 ```
@@ -110,55 +110,55 @@ The value will be determined to be enabled if:
 
 * The value evaluates to a `truthy` value - unless the value is a map which contains an `enabled` key that evaluates to a `falsey` value
 
-> This function will only work if [`config()`](#config) has been called within the module
+> This function will only work if [`config()`](#config) has been called within the module (or if you have manually created a local `$config` map)
 
 <table class="table">
-    <thead>
-        <tr>
-            <th>Param</th>
-            <th>Type</th>
-            <th>Info</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><code>$option</code></td>
-            <td><code>(String|List)</td>
-            <td>The option of interest</td>
-        </tr>
-        <tr>
-            <td><code>$true-value</code></td>
-            <td><code>*</td>
-            <td>The value to return if <code>$option</code> is determined to be <code>enabled</code></td>
-        </tr>
-        <tr>
-            <td><code>$false-value</code></td>
-            <td><code>*</td>
-            <td>The value to return if <code>$option</code> is not determined to be <code>enabled</code></td>
-        </tr>
-    </tbody>
+  <thead>
+    <tr>
+      <th>Param</th>
+      <th>Type</th>
+      <th>Info</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>$option</code></td>
+      <td><code>(String|List)</td>
+      <td>The option of interest</td>
+    </tr>
+    <tr>
+      <td><code>$true-value</code></td>
+      <td><code>*</td>
+      <td>The value to return if <code>$option</code> is determined to be <code>enabled</code></td>
+    </tr>
+    <tr>
+      <td><code>$false-value</code></td>
+      <td><code>*</td>
+      <td>The value to return if <code>$option</code> is not determined to be <code>enabled</code></td>
+    </tr>
+  </tbody>
 </table>
 
 ### Example
 
 ```scss
 @mixin accordion($custom: ()) {
-    $accordion: config((
-        name: 'accordion',
-        someOption: true,
-        foo: (
-            bar: (
-                enabled: true
-            )
-        )
-    ), $custom);
+  $accordion: config((
+    name: 'accordion',
+    someOption: true,
+    foo: (
+      bar: (
+        enabled: true
+      )
+    )
+  ), $custom);
 
-    @include module {
-        color: enabled('someOption', red, blue);
-        font-family: enabled(('foo', 'bar'), 'Comic Sans', 'Helvetica');        
+  @include module {
+    color: enabled('someOption', red, blue);
+    font-family: enabled(('foo', 'bar'), 'Comic Sans', 'Helvetica');        
 
-        ...
-    }
+    ...
+  }
 }
 ```
 
@@ -175,42 +175,42 @@ The value will be determined to be enabled if:
 * The value evaluates to a `truthy` value - unless the value is a map which contains an `enabled` key that evaluates to a `falsey` value
 
 <table class="table">
-    <thead>
-        <tr>
-            <th>Param</th>
-            <th>Type</th>
-            <th>Info</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><code>$value</code></td>
-            <td><code>*</td>
-            <td>The value to test for enablement</td>
-        </tr>
-    </tbody>
+  <thead>
+    <tr>
+      <th>Param</th>
+      <th>Type</th>
+      <th>Info</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td><code>$value</code></td>
+        <td><code>*</td>
+        <td>The value to test for enablement</td>
+      </tr>
+  </tbody>
 </table>
 
 ### Example
 
 ```scss
 @mixin accordion($custom: ()) {
-    $accordion: config((
-        name: 'accordion',
-        foo: (
-            bar: (
-                enabled: true
-            )
-        )
-    ), $custom);
+  $accordion: config((
+    name: 'accordion',
+    foo: (
+      bar: (
+        enabled: true
+      )
+    )
+  ), $custom);
 
-    @include module {
-        @if value-enabled(map-get-deep('foo', 'bar')) {
-            // add some styles
-        }       
+  @include module {
+    @if value-enabled(map-get-deep('foo', 'bar')) {
+      // add some styles
+    }       
 
-        ...
-    }
+    ...
+  }
 }
 ```
 
@@ -228,18 +228,18 @@ option($args...)
 
 ```scss
 @mixin accordion($custom: ()) {
-    $accordion: config((
-        name: 'accordion',
-        foo: 'bar'
-    ), $custom);
+  $accordion: config((
+    name: 'accordion',
+    foo: 'bar'
+  ), $custom);
 
-    @include module {
-        @if option($accordion, 'foo') {
-            // add some styles
-        }       
+  @include module {
+    @if option($accordion, 'foo') {
+      // add some styles
+    }       
 
-        ...
-    }
+    ...
+  }
 }
 ```
 
@@ -247,27 +247,27 @@ This is useful for retrieving config from other modules whose configuration is g
 
 ```scss
 @mixin header($custom: ()) {
-    $header: config((
-        name: 'header',
-        height: 50px
-    ), $custom) !global;
+  $header: config((
+    name: 'header',
+    height: 50px
+  ), $custom) !global;
 
-    @include module {    
-        ...
-    }
+  @include module {    
+    ...
+  }
 }
 ```
 
 ```scss
 @mixin billboard($custom: ()) {
-    $billboard: config((
-        name: 'billboard',
-        padding-top: option($header, 'height')
-    ), $custom) !global;
+  $billboard: config((
+    name: 'billboard',
+    padding-top: option($header, 'height')
+  ), $custom) !global;
 
-    @include module {    
-        ...
-    }
+  @include module {    
+    ...
+  }
 }
 ```
 
@@ -289,18 +289,18 @@ This is similar to the `option()` function except you don't need to pass the fir
 
 ```scss
 @mixin header($custom: ()) {
-    $header: config((
-        name: 'header',
-        colors: (
-            base-color: red
-        )
-    ), $custom);
+  $header: config((
+    name: 'header',
+    colors: (
+      base-color: red
+    )
+  ), $custom);
 
-    @include module {    
-        color: this('colors', 'base-color');
-        // this is the same as:
-        // color: option($header, 'colors', 'base-color');
-    }
+  @include module {    
+    color: this('colors', 'base-color');
+    // this is the same as:
+    // color: option($header, 'colors', 'base-color');
+  }
 }
 ```
 
@@ -322,10 +322,10 @@ This is similar to the `option()` function except you don't need to pass the fir
 @import 'config.js';
 
 @include module {
-    color: theme('primaryColor');
-    // this is equivalent to:
-    color: option($theme, 'primaryColor');
-    // which in turn is equivalent to:
-    color: map-get-deep($theme, 'primaryColor');
+  color: theme('primaryColor');
+  // this is equivalent to:
+  color: option($theme, 'primaryColor');
+  // which in turn is equivalent to:
+  color: map-get-deep($theme, 'primaryColor');
 }
 ```
