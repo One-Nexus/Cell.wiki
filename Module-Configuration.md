@@ -80,7 +80,7 @@ $config: (
 
 ### Style modules/components using configuration
 
-Internally Cell has a powerful utility mixin called [`get-css-from-map`](#TODO). This mixin can accept a Sass map and invoke standard Cell mixins like [`modifier()`](#TODO), [`component()`](#TODO), [`sub-component(`](#TODO), [`hover`](#TODO) and [`context`](#TODO), depending on the keys within the map.
+Internally Cell has a powerful utility mixin called [`get-css-from-map`](#TODO). This mixin can accept a Sass map and invoke standard Cell mixins like [`modifier()`](#TODO), [`component()`](#TODO), [`sub-component()`](#TODO), [`hover()`](#TODO) and [`context()`](#TODO), depending on the keys within the map.
 
 This mixin gets invoked internally whenever the `module()` mixin is invoked, like so:
 
