@@ -1,6 +1,4 @@
-One of the most powerful aspects of Cell is the ability to configure modules. Modules can be configured by either Sass, JavaScript or JSON.
-
-## Usage
+One of the most powerful aspects of Cell is the ability to configure the modules that you create. Modules can be configured by either Sass, JavaScript or JSON.
 
 * [Sass-Level Configuration](#sass-level-configuration)
 * [JavaScript/JSON Configuration](#javascriptjson-configuration)
@@ -12,7 +10,7 @@ One of the most powerful aspects of Cell is the ability to configure modules. Mo
 
 If you are not concerned with things like using [JavaScript/JSON for your module's configuration](https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration) or using fancy JavaScript frameworks like React, and just want to use Cell to generate a CSS stylesheet file for your project, you can still harness the power of configuration.
 
-* Wrap the `module()` inclusion in a mixin named after the module
+* Wrap the `module()` instance with a mixin named after the module
 * Pass a `$custom` argument with a default value of an empty Sass map (`()`)
 * Use the `config()` function to merge default config values with `$custom`
     * Assign the result to any variable, e.g `$config`
