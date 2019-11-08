@@ -1,425 +1,107 @@
 One of the most powerful aspects of Cell is the ability to configure the modules that you create. Modules can be configured by either Sass, JavaScript or JSON.
 
-* [Sass-Level Configuration](#sass-level-configuration)
-* [JavaScript/JSON Configuration](#javascriptjson-configuration)
-* [Pass Custom CSS to Modules/Components](#pass-custom-css-to-modulescomponents)
-* [Configuration Keywords](#configuration-keywords)
-* [Custom Property](#custom-property)
+Module configuration allows you to:
 
-### Sass-Level Configuration
+* Instantiate a module with different sets of configuration to give it a different look and feel
+* ...allowing you to share modules between different projects 
+* Directly modify a module's look and feel through [theming](#TODO)
+* Share properties with JavaScript
+* Automagically create CSS from configuration
+* Configure internal Cell dynamics for the module
 
-If you are not concerned with things like using [JavaScript/JSON for your module's configuration](https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration) or using fancy JavaScript frameworks like React, and just want to use Cell to generate a CSS stylesheet file for your project, you can still harness the power of configuration.
+## How Module Configuration Works
 
-* Wrap the `module()` instance with a mixin named after the module
-* Pass a `$custom` argument with a default value of an empty Sass map (`()`)
-* Use the `config()` function to merge default config values with `$custom`
-    * Assign the result to any variable, e.g `$config`
-* Use the `this()` function to retreive configuration values
+You can achieve basic configration of your Cell modules using vanilla Sass:
 
 ```scss
-@mixin header($custom: ()) {
-  $config: config((
-    'bg-color': black,
-    'top-spacing': 50px
-  ), $custom);
+$myModule: (
+  'size': 'large',
+  'color': 'red'
+) !default;
 
-  @include module('header') {
-    display: block;
-    background-color: this('bg-color');
-    margin-top: this('top-spacing');
-  }
+@include module('myModule') {
+  font-size: map-get($myModule, 'size');
+  color: map-get($myModule, 'color');
 }
 ```
 
-> Custom values are passed when including the module
-
-```sass
-@include header((
-  'bg-color': blue,
-  'top': 30px
-));
-```
-
-__Protip:__ as [cosmetic CSS can be applied through configuration properties](#pass-custom-css-to-modules), the result of the above code can also be achieved with:
+...but to take advantage of the benefits listed above, configuration for a module should exist under a `$config` variable as a Sass map (similar to above). If it exists, this map will be used by various internal mechanisms of Cell, as well as gaining all the natural benefits of the previous example:
 
 ```scss
-@mixin header($custom: ()) {
-  $config: config((
-    'background-color': black,
-    'margin-top': 50px
-  ), $custom);
-
-  @include module('header') {
-    display: block;
-  }
-}
-```
-
-```sass
-@include header((
-  'background-color': blue,
-  'margin-top': 30px
-));
-```
-
-### JavaScript/JSON Configuration
-
-Please see the [Javascript Configuration](https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration) page.
-
-### Pass Custom CSS to Modules/Components
-
-> For these examples [JSON will be used for configuration](https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration), but the features work however you are handling module configuration (Sass/JavaScript/JSON)
-
-#### Pass Custom CSS to Modules
-
-CSS can be passed straight to modules and components through configuration, allowing you to keep your module's source code free from any trivial CSS styles. Module configuration properties are tested against a [list of known CSS properties](https://github.com/One-Nexus/Cell/blob/master/src/utilities/_css-properties.scss), and if a match is found, the option is treated as a CSS property.
-
-###### How It Works
-
-Internally, Cell mixins look for a `$config` variable. By ensuring that the module's configuration Sass map is always attached to `$config`, then the following features will work. This can be done manually, or if importing JSON files into your module's Sass file, the JSON object will be converted to a Sass map and assigned to a variable named after the name of the file that was imported (e.g importing `config.json` would create a `$config` variable - [learn more](https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration#json)), so configuration in JSON should existing within a `config.json` file.
-
-###### config.json
-
-```json
-{
-  "name": "button",
-  "letter-spacing": "-1px",
-  "text-transform": "uppercase"
-}
-```
-
-###### styles.scss
-
-```scss
-@import 'config.json';
-
-// as we are demonstrating outputting CSS from configuration,
-// we won't pass anything to the `module` mixin
-@include module;
-```
-
-###### CSS Output
-
-```css
-.button, [class*="button--"] {
-  letter-spacing: -1px;
-  text-transform: uppercase;
-}
-```
-
-#### Pass Custom CSS to Components
-
-There are three ways to pass CSS to a component using configuration. The first way is by preprending the key of your property with the component glue (default is '__'):
-
-###### config.json
-
-```json
-{
-  "name": "button",
-  "__wrapper": {
-    "overflow": "hidden",
-    "margin-bottom": "10px"
-  }
-}
-```
-
-###### styles.scss
-
-```scss
-@import 'config.json';
-
-// as we are demonstrating outputting CSS from configuration,
-// we won't pass anything to the `module` mixin
-@include module;
-```
-
-###### CSS Output
-
-```css
-.button__wrapper, [class*="button__wrapper--"] {
-  overflow: hidden;
-  margin-bottom: 10px;
-}
-```
-
-The second way is similar to the first except instead of `__componentName` you would do `component(componentName)`:
-
-###### config.json
-
-```json
-{
-  "name": "button",
-  "component(wrapper)": {
-    "overflow": "hidden",
-    "margin-bottom": "10px"
-  }
-}
-```
-
-The third and final way involves simply passing just the name of your component, which is safe so long as your component name doesn't conflict with any other key words in the same configuration:
-
-###### config.json
-
-```json
-{
-  "name": "button",
-  "wrapper": {
-    "overflow": "hidden",
-    "margin-bottom": "10px"
-  }
-}
-```
-
-#### Pass Custom CSS to Modifiers
-
-Pass CSS to a modifier by prepending the key of the property with the modifier glue (default is '--'):
-
-###### config.json
-
-```json
-{
-  "name": "button",
-  "--foo": {
-    "text-transform": "uppercase"
-  }
-}
-```
-
-###### styles.scss
-
-```scss
-@import 'config.json';
-
-// as we are demonstrating outputting CSS from configuration,
-// we won't pass anything to the `module` mixin
-@include module;
-```
-
-###### CSS Output
-
-```css
-[class*='button--'][class*='--foo'] {
-  text-transform: uppercase;
-}
-```
-
-Alternatively instead of `--modifierName` you can do `modifier(modifierName)`:
-
-###### config.json
-
-```json
-{
-  "name": "button",
-  "modifier(foo)": {
-    "text-transform": "uppercase"
-  }
-}
-```
-
-Alternatively, you can instead use `is-{modifierName}`:
-
-###### config.json
-
-```json
-{
-  "name": "button",
-  "is-foo": {
-    "text-transform": "uppercase"
-  }
-}
-```
-
-You can target modules and components to an infinite depth:
-
-###### config.json
-
-```json
-{
-  "name": "button",
-  "__foo": {
-    "content": "alpha",
-    "--bar": {
-      "content": "beta",
-      "--baz": {
-        "content": "gamma",
-        "__fizz": {
-          "content": "delta"
-        }
-      }
-    }
-  }
-}
-```
-
-###### styles.scss
-
-```scss
-@import 'config.json';
-
-@include module {
+$config: (
   ...
-};
+);
 ```
 
-###### CSS Output
+This variable will be looked up every time the [`module()` mixin](#TODO) is invoked, so it's important that at the point of invoking `module()`, the `$config` variable has all the final values required by your module instance (this is good to keep in mind when using [theming](#TODO)).
 
-```css
-.button, [class*="button--"] {
-  ...
-}
-.button__foo, [class*='button__foo--'] {
-  content: 'alpha';
-}
-[class*='button__foo--'][class*='--bar'] {
-  content: 'beta';
-}
-[class*='button__foo--'][class*='--bar'][class*='--baz'] {
-  content: 'gamma';
-}
-[class*='button__foo--'][class*='--bar'][class*='--baz'] .button__foo__fizz,
-[class*='button__foo--'][class*='--bar'][class*='--baz'] [class*='button__foo__fizz--'] {
-  content: 'delta';
-}
-```
+## Creating a Module's Configuration
 
-### Configuration Keywords
+Depending on your workflow and how you intend to use Cell, the `$config` map can either be created manually or automatically. 
 
-Certain keywords unlock special behaviour for configuration. 
+If you want to [use JavaScript for configuration](#TODO), the `$config` variable will be created automatically using the values from your JavaScript. Otherwise, the variable can be created by calling the [`config()`](#TODO) utility function when creating a [Module Mixin](#TODO).
 
-* [Name](#name)
-* [Hover](#hover)
-* [Active](#active)
+For all other advanced scenarios, the variable can be created manually.
 
-#### Name
+## The Magic of Configuration
 
-By passing a value to the `name` property, you do not need to pass a parameter to the `module` mixin (the value set by `name` will be used instead) ([learn more](https://github.com/One-Nexus/Cell/wiki/Module()#modules)).
+Once the `$config` variable has been created with your desired properties, you can now learn how these properties can be used to your benefit. 
 
-###### config.json
+> Remember that the source of your configuration might be JavaScript/JSON, but in this case by the time it reaches Cell it will be converted to a Sass map under the `$config` variable. So whilst the below examples use Sass maps, **you** might be working with, say, a JSON object - but the magic is in the key names, which are common to both Sass Maps and JavaScript/JSON Objects.
 
-```js
-{
-  "name": "button",
-  ...
-}
-```
+* [Name your module using configuration](#TODO)
+* [Style modules/components using configuration](#TODO)
+* [Control internal Cell dynamics](#TODO)
+* [Theming](#TODO)
 
-###### styles.scss
+### Name your module using configutation
 
-Before:
+By passing a value to the `name` property of your module's configuration, you do not need to pass a parameter to the `module` mixin (the value set by `name` will be used instead) ([learn more](https://github.com/One-Nexus/Cell/wiki/Module()#modules)).
+
+###### Before
 
 ```scss
 @include module('button') {
-    ...
+  ...
 }
 ```
 
-After:
+###### After
 
 ```scss
-@import 'config.json';
+$config: (
+  'name': 'button'
+);
 
 @include module {
   ...
 }
 ```
 
-#### Hover
+### Style modules/components using configuration
 
-Apply CSS to the `hovered` state of a module/component by passing CSS keys and values to the `:hover` option:
+Internally Cell has a powerful utility mixin called [`get-css-from-map`](#TODO). This mixin can accept a Sass map and invoke standard Cell mixins like [`modifier()`](#TODO), [`component()`](#TODO), [`sub-component(`](#TODO), [`hover`](#TODO) and [`context`](#TODO), depending on the keys within the map.
 
-###### config.json
-
-```json
-{
-  "name": "button",
-  ":hover": {
-    "background": "blue"
-  }
-}
-```
-
-###### styles.scss
+This mixin gets invoked internally whenever the `module()` mixin is invoked, like so:
 
 ```scss
-@import 'config.json';
-
-@include module {
   ...
+
+  @include get-css-from-map($config);
+
+  // The internal `content` directive of the `module()` mixin
+  @content;
 }
 ```
 
-###### CSS Output
+This means if your configuration contains keys which Cell can infer behaviour from, and the corresponding value of each key is a map that contains either more keywords and/or CSS property names, then an appropriate Cell mixin will be invoked, writing new styles to the output.
 
-```css
-.button, [class*="button--"] {
-  ...
-}
-.button:hover, [class*="button--"]:hover {
-  background: blue;
-}
-```
+To learn more about which mixins can be invoked and how to invoke them using keywords, see the [TODO](#TODO) page.
 
-#### Active
+### Control internal Cell dynamics
 
-Apply CSS to a module/component when a modifier of `active` is present:
+@TODO
 
-```html
-<div class="button--active">Active Button</div>
-```
+### Theming
 
-###### config.json
-
-```json
-{
-  "name": "button",
-  "active": {
-    "background": "blue"
-  }
-}
-```
-
-###### styles.scss
-
-```scss
-@import 'config.json';
-
-@include module {
-  ...
-}
-```
-
-###### CSS Output
-
-```css
-.button, [class*="button--"] {
-  ...
-}
-[class*="button--"][class*="--active"] {
-  background: blue;
-}
-```
-
-### Custom Property
-
-Naturally you can add any key:value pair you like and use it however you want in your module.
-
-###### config.json
-
-```js
-{
-  "myProp": "hello",
-  ...
-}
-```
-
-###### style.scss
-
-```scss
-@import 'config.json';
-
-@include module('button') {
-  @if this('myProp') == 'hello' {
-    // add some styles
-  }
-}
-```
+Please see the [theming](#TODO) page.

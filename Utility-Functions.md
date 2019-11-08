@@ -94,7 +94,7 @@ This is useful to act as an effective `middleware` for your configuration, shoul
 
 ```css
 .COLLAPSABLE, [class*="COLLAPSABLE--"] {
-    color: #0083FF
+  color: #0083FF
 }
 ```
 
