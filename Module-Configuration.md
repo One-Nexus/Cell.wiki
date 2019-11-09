@@ -113,7 +113,7 @@ By passing an option of `disable-output` (with a value of `true`), you can preve
 
 ```scss
 $config: (
-  'disable-output': 'true'
+  'disable-output': true
 );
 
 @include module('myModule') {
