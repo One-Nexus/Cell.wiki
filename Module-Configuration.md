@@ -4,10 +4,10 @@ Module configuration allows you to:
 
 * Instantiate a module with different sets of configuration to give it a different look and feel
 * ...allowing you to share modules between different projects 
-* Directly modify a module's look and feel through [theming](#TODO)
-* Share properties with JavaScript
-* Automagically create CSS from configuration
-* Configure internal Cell dynamics for the module
+* Directly modify a module's look and feel through [theming](https://github.com/One-Nexus/Cell/wiki/Theming)
+* [Share properties with JavaScript](https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration)
+* [Automagically create CSS from configuration](#style-modulescomponents-using-configuration)
+* [Configure internal Cell dynamics for the module](#configure-internal-cell-dynamics)
 
 ## How Module Configuration Works
 
@@ -33,13 +33,13 @@ $config: (
 );
 ```
 
-This variable will be looked up every time the [`module()` mixin](#TODO) is invoked, so it's important that at the point of invoking `module()`, the `$config` variable has all the final values required by your module instance (this is good to keep in mind when using [theming](#TODO)).
+This variable will be looked up every time the [`module()` mixin](https://github.com/One-Nexus/Cell/wiki/Module()) is invoked, so it's important that at the point of invoking `module()`, the `$config` variable has all the final values required by your module instance (this is good to keep in mind when using [theming](https://github.com/One-Nexus/Cell/wiki/Theming)).
 
 ## Creating a Module's Configuration
 
 Depending on your workflow and how you intend to use Cell, the `$config` map can either be created manually or automatically. 
 
-If you want to [use JavaScript for configuration](#TODO), the `$config` variable will be created automatically using the values from your JavaScript. Otherwise, the variable can be created by calling the [`config()`](#TODO) utility function when creating a [Module Mixin](#TODO).
+If you want to [use JavaScript for configuration](https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration), the `$config` variable will be created automatically using the values from your JavaScript. Otherwise, the variable can be created by calling the [`config()` utility function](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#config) when creating a [Module Mixin](#TODO).
 
 For all other advanced scenarios, the variable can be created manually.
 
@@ -49,10 +49,10 @@ Once the `$config` variable has been created with your desired properties, you c
 
 > Remember that the source of your configuration might be JavaScript/JSON, but in this case by the time it reaches Cell it will be converted to a Sass map under the `$config` variable. So whilst the below examples use Sass maps, **you** might be working with, say, a JSON object - but the magic is in the key names, which are common to both Sass Maps and JavaScript/JSON Objects.
 
-* [Name your module using configuration](#TODO)
-* [Style modules/components using configuration](#TODO)
-* [Control internal Cell dynamics](#TODO)
-* [Theming](#TODO)
+* [Name your module using configuration](#name-your-module-using-configutation)
+* [Style modules/components using configuration](#style-modulescomponents-using-configuration)
+* [Control internal Cell dynamics](#control-internal-cell-dynamics)
+* [Theming](#theming)
 
 ### Name your module using configutation
 
@@ -80,9 +80,9 @@ $config: (
 
 ### Style modules/components using configuration
 
-Internally Cell has a powerful utility mixin called [`get-css-from-map`](#TODO). This mixin can accept a Sass map and invoke standard Cell mixins like [`modifier()`](#TODO), [`component()`](#TODO), [`sub-component()`](#TODO), [`hover()`](#TODO) and [`context()`](#TODO), depending on the keys within the map.
+Internally Cell has a powerful utility mixin called [`get-css-from-map`](#TODO). This mixin can accept a Sass map and invoke standard Cell mixins like [`modifier()`](https://github.com/One-Nexus/Cell/wiki/Modifier()), [`component()`](https://github.com/One-Nexus/Cell/wiki/Component()), [`sub-component()`](https://github.com/One-Nexus/Cell/wiki/Component()#nested-components), [`hover()`](https://github.com/One-Nexus/Cell/wiki/Pseudo-State()#hover) and [`context()`](https://github.com/One-Nexus/Cell/wiki/Context()), depending on the keys within the map.
 
-This mixin gets invoked internally whenever the `module()` mixin is invoked, like so:
+This mixin gets invoked internally whenever the `module()` mixin is invoked, just before the `@content` directive is called, like so:
 
 ```scss
   ...
@@ -96,12 +96,17 @@ This mixin gets invoked internally whenever the `module()` mixin is invoked, lik
 
 This means if your configuration contains keys which Cell can infer behaviour from, and the corresponding value of each key is a map that contains either more keywords and/or CSS property names, then an appropriate Cell mixin will be invoked, writing new styles to the output.
 
-To learn more about which mixins can be invoked and how to invoke them using keywords, see the [TODO](#TODO) page.
+To learn more about which mixins can be invoked and how to invoke them using keywords, see the [Cell Query Draft](#TODO) page.
 
-### Control internal Cell dynamics
+### Configure internal Cell dynamics
 
-@TODO
+* [Set module name](#set-module-name)
+* [Disable any CSS output](#disable-any-css-output)
 
-### Theming
+#### Set module name
 
-Please see the [theming](#TODO) page.
+Please see the [Name your module using configutation](#name-your-module-using-configutation) section.
+
+#### Disable any CSS output
+
+By passing an option of `disable-output` (with a value of `true`), you can prevent the module instance from outputting any CSS.
