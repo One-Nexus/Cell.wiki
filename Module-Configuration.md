@@ -117,7 +117,7 @@ This mixin gets invoked internally whenever the `module()` mixin is invoked, jus
 
 This means if your configuration contains keys which Cell can infer behaviour from, and the corresponding value of each key is a map that contains either more keywords and/or CSS property names, then an appropriate Cell mixin will be invoked, writing new styles to the output.
 
-To learn more about which mixins can be invoked and how to invoke them using keywords, see the [Cell Query Draft](#TODO) page.
+> To learn more about which mixins can be invoked and how to invoke them using keywords, see the [Cell Query Draft](#TODO) page
 
 ### Configure internal Cell dynamics
 
