@@ -1,9 +1,10 @@
-If you are using Node.js, you can use JavaScript (or JSON) to handle the configuration for your Cell component using [`Synergy-Sass-Importer`](https://github.com/One-Nexus/Synergy-Sass-Importer). This essentially lets you import JavaScript/JSON files into your Sass files. The JavaScript file can either be a JSON file, a JavaScript file that export an object, or a JavaScript file that exports a function which returns an object. The object will be converted to a Sass map and assigned to a variable named after the name of the file that was imported (e.g importing `config.js` would create a `$config` variable), which will be exposed to Cell.
+> Make sure you have read the [Module Configuration page](TODO) so that you have full context for this page
 
-* [Setup](#setup)
-* [Usage](#usage)
+If you are using Node.js, You can use JavaScript or JSON for your module's configuration, which is useful for sharing properties between your module's JavaScript and Sass assets, and plays nicer with [theming](TODO).
 
 ## Setup
+
+Before you get started using Cell in conjunction with JavaScript, you must first setup your Sass compiler to use [`@onenexus/synergy-sass-importer`](#TODO) as an importer.
 
 > Cell comes with `@onenexus/synergy-sass-importer` as a dependency so does not need to be manually installed
 
@@ -54,71 +55,35 @@ Once your Sass compiler has been setup to use `Synergy-Sass-Importer`, you can b
 
 > See the [Synergy-Sass-Importer Wiki](https://github.com/One-Nexus/Synergy-Sass-Importer/wiki) for full documentation
 
-### JavaScript
+Any of the following are valid imports into `.scss` files:
 
-Using JavaScript to handle your module's configuration is the most flexible means to do it. It allows you to easily use framework-agnostic JavaScript-based themes within your project as well as allows for logic within your module's configuration.
+* Any valid `.json`/`.json5` file
+* Any `.js` file that exports an object
+* Any `.js` file that exports a function which returns an object
 
-#### File Exports an Object
-
-If your JavaScript configuration file exports a plain JavaScript object, please see the [`JSON`](#json) section for static configuration where the same rules apply. If you require themeing or any sort of logic, consider [exporting a function](#file-exports-a-function) instead.
-
-#### File Exports a Function
-
-This is the most flexible way to handle module configuration. It allows you to use themes and easily share properties accross modules. Simply export a function that takes an optional single parameter as the input. The parameter will expose the project's theme ([learn more](https://github.com/One-Nexus/Synergy-Sass-Importer/wiki#themes)). The function should return an object. The object will be converted to a Sass map and attached to a variable named after the file which is imported (e.g `$config` from a `config.js` file) and then made available to Sass. Under the hood, various cell tools (such as [`this()`](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#this)) [look for a `$config` variable](https://github.com/One-Nexus/Cell/wiki/Module-Configuration#how-it-works), so it's recommended to import your config files as `config.js`.
-
-###### config.js
-
-```js
-export default (theme) => ({
-  'name': 'myModule',
-  'someProp': theme.colors.secondary,
-  ...
-})
-```
-
-###### styles.scss
+The resultant object of the import will be converted to a Sass map and exposed to your Sass under a variable named after the name of the file that was imported. As Cell [looks for a `$config` variable](#TODO), the easist thing is to name your JavaScript/JSON import `config.{js|json}`. 
 
 ```scss
-@import 'config.js'; // `$config` will now be defined in Sass
+@import 'config.js'; // `$config` is now exposed to Cell
 
 @include module {
-  color: this('someProps'); // returns value of `theme.colors.secondary`
+  ...
 }
 ```
 
-> Make sure to read the [`Synergy-Sass-Importer`](https://github.com/One-Nexus/Synergy-Sass-Importer/wiki) docs for full setup and usage instructions; including how to use themes and setting up a local development environment with hot reloading (if using React/Webpack)
-
-### JSON
-
-JSON files are useful for static configuration, but if you require themeing or any sort of logic, consider using [JavaScript](#javascript) instead. The JSON object will be converted to a Sass map and attached to a variable named after the file which is imported (e.g `$config` from a `config.json` file) and then made available to Sass. Under the hood, various cell tools (such as [`this()`](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#this)) [look for a `$config` variable](https://github.com/One-Nexus/Cell/wiki/Module-Configuration#how-it-works), so it's recommended to import your config files as `config.json`.
-
-###### /config.json
-
-```js
-{
-  "foo": "red",
-  "bar": {
-    "qux": "10px"
-  }
-}
-```
-
-###### /styles.scss
+If you need to name the file something else, you can assign the imported map to a `$config` variable manually:
 
 ```scss
-@import 'config.json';
+@import '../../../somethingElse.json'; // `$somethingElse` is now exposed
+$config: $somethingElse; // assign the imported map to a `$config` variable
 
-@include module('myModule') {
-  color: this('foo');
-  height: this('bar', 'qux');
+@include module {
+  ...
 }
 ```
 
-###### Output
+> See the [Module Configuration page](TODO) for more information
 
-```css
-.myModule, [class*="myModule--"] {
-  color: red;
-  height: 10px;
-}
-```
+### Theming
+
+Please see the [Theming page](TODO).

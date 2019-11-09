@@ -15,8 +15,8 @@ You can achieve basic configration of your Cell modules using vanilla Sass:
 
 ```scss
 $myModule: (
-  'size': 'large',
-  'color': 'red'
+  'size': 14px,
+  'color': red
 ) !default;
 
 @include module('myModule') {
@@ -31,9 +31,30 @@ $myModule: (
 $config: (
   ...
 );
+
+@include module('myModule') {
+  ...
+}
 ```
 
-This variable will be looked up every time the [`module()` mixin](https://github.com/One-Nexus/Cell/wiki/Module()) is invoked, so it's important that at the point of invoking `module()`, the `$config` variable has all the final values required by your module instance (this is good to keep in mind when using [theming](https://github.com/One-Nexus/Cell/wiki/Theming)).
+This variable will be looked up every time the [`module()` mixin](https://github.com/One-Nexus/Cell/wiki/Module()) is invoked/included, so it's important that at the point of invoking `module()`, the `$config` variable has all the final values required by your module instance. This is good to keep in mind when using [theming](https://github.com/One-Nexus/Cell/wiki/Theming), where you may need to merge values from your theme/some other source:
+
+> If you are using [JavaScript/JSON for configuration](#TODO) and [theming](#TODO), this would be handled automatically
+
+```scss
+$anotherSource: (
+  'color': green
+);
+
+$config: map-merge-deep(
+  'size': 14px,
+  'color': red
+), $anotherSource;
+
+@include module('myModule') {
+  ...
+}
+``` 
 
 ## Creating a Module's Configuration
 
