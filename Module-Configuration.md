@@ -25,7 +25,7 @@ $myModule: (
 }
 ```
 
-...but to take advantage of the benefits listed above, configuration for a module should exist under a `$config` variable as a Sass map (similar to above). If it exists, this map will be used by various internal mechanisms of Cell, as well as gaining all the natural benefits of the previous example:
+...but to take advantage of the benefits listed above, configuration for a module should exist under a `$config` variable as a Sass map (similar to the above example). If it exists, this map will be used by various internal mechanisms of Cell, as well as gaining all the natural benefits of the above example:
 
 ```scss
 $config: (
@@ -39,7 +39,7 @@ This variable will be looked up every time the [`module()` mixin](https://github
 
 Depending on your workflow and how you intend to use Cell, the `$config` map can either be created manually or automatically. 
 
-If you want to [use JavaScript for configuration](https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration), the `$config` variable will be created automatically using the values from your JavaScript. Otherwise, the variable can be created by calling the [`config()` utility function](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#config) when creating a [Module Mixin](#TODO).
+If you want to [use JavaScript/JSON for configuration](https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration), the `$config` variable will be created automatically using the values from your JavaScript/JSON. Otherwise, the variable can be created by calling the [`config()` utility function](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#config) when creating a [Module Mixin](#TODO).
 
 For all other advanced scenarios, the variable can be created manually.
 
@@ -110,3 +110,19 @@ Please see the [Name your module using configutation](#name-your-module-using-co
 #### Disable any CSS output
 
 By passing an option of `disable-output` (with a value of `true`), you can prevent the module instance from outputting any CSS.
+
+```scss
+$config: (
+  'disable-output': 'true'
+);
+
+@include module('myModule') {
+  display: block;
+  color: red;
+}
+```
+
+###### CSS Output
+
+```
+```
