@@ -13,7 +13,6 @@
 * [Mixins](#mixins)
 * [Utility Functions](#utility-functions)
 
-
 ## Overview
 
 Cell is used for styling DOM elements that follow the [Synergy naming convention](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Synergy-Values#synergy-naming-convention) (which is practically identical to [BEM](http://getbem.com/)).

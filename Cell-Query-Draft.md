@@ -1,0 +1,66 @@
+## Introduction
+
+The Cell Query Draft (CQD) is an abstraction of Cell's mixins' behaviour in the form of plain keys and values, allowing them to be authorable in most programming languages as objects (or "maps" in Sass). 
+
+This makes the CQD abstraction ideal to store in your [module's configuration](#TODO), where Cell can read the configuration and subsequently parse any CQD as CSS.
+
+This gives you more flexibility and hence control over authoring the styles for your modules. The purpose **isn't** to simply allow you to author all of your styles in JavaScript/JSON, but to [allow you to abstract configurable CSS properties from your source code](#TODO). In short, if a CSS property is prone to changing for cosmetic purposes, it can be considered "configurable" and can be kept as CQD inside the module's configuration, instead of within the module's source code.
+
+Consider the following example of a hypothetical `header` module:
+
+```scss
+@include module('header') {
+  display: 'block';
+  position: 'absolute';
+  top: 0;
+  width: 100%;
+  background-color: #444444;
+  height: 100px;
+}
+```
+
+If we wanted to make the `background-color` and `height` properties configurable, we might think to do something like this:
+
+```scss
+$config: (
+  'background-color': #444444,
+  'height': 100px
+);
+
+@include module('header') {
+  display: 'block';
+  position: 'absolute';
+  top: 0;
+  width: 100%;
+  background-color: this('background-color');
+  height: this('height');
+}
+```
+
+...i.e extract the *values* away from the source code and into configuration. This is good as it keeps all configurable values in one place. Cell takes this concept one step further; if a configuration key (e.g. `background-color`) just so happens to correspond to a valid CSS property, Cell will save you the trouble of having to hard-code that property into your souce code, leaving us with:
+
+```scss
+$config: (
+  'background-color': #444444,
+  'height': 100px
+);
+
+@include module('header') {
+  display: 'block';
+  position: 'absolute';
+  top: 0;
+  width: 100%;
+}
+```
+
+This keeps the source code of your modules cleaner by housing only fundamental CSS properties that control the module's structure and functionality, abstracting any cosmetic CSS properties into configuration. The theory is that without a module's configuration you would still be left with a functioning interactive module that didn't "break" anything (i.e. no side effects). 
+
+One of the biggest risks when changing a CSS codebase is unknown side effects, and when you're changing properties like `display` and `position`, it's much easier to break things, which is why it makes sense to separate such properties.
+
+> Check out the [CSS is Data](#TODO) article for more information on this concept
+
+Combined with the CQD API, this allows you to style your modules like a superhero.
+
+## The CQD API
+
+@TODO
