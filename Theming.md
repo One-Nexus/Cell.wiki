@@ -4,11 +4,33 @@ Theming is a generalised concept in web development. When using Cell, we might c
 * Change entire project look and feel on the fly by switching themes
 * Style individual modules
 
-Cell doesn't like to make too many assumptions about how your theme may ultimately exist; for example whether you are using React awith a theme provider, or whether you simply have a static JSON file, Cell's goal is to let you use your existing theme(s) to style your Cell modules.
+## How Theming Works
+
+Cell doesn't like to make too many assumptions about how your theme may ultimately exist; for example whether you are using React with a theme provider, or whether you simply have a static JSON file, Cell's goal is to let you use your existing theme(s) to style your Cell modules. You can of course also use plain Sass for your themes.
+
+If you use JavaScript for theming, Cell will ultimately convert your theme to a Sass map and expose it to your Sass under the `$theme` variable ([learn more](#TODO)). This variable is never looked up internally by Cell, but it can be accessed by your custom Cell modules.
+
+### Access Theme From Inside Modules
+
+Cell provides the [`theme()`](#TODO) utility function which is used for retreiving values from the theme. You can also use the `map-get()` or `map-get-deep()` functions to rereive a value from `$theme`:
+
+###### Inside Your Module
+
+```scss
+font-size: theme('colors', 'primary')
+```
+
+###### Equivalent To
+
+```scss
+font-size: map-get-deep($theme, 'colors', 'primary')
+```
 
 ## Style individual modules
 
 Thanks to the [Cell Query Draft (CQD)](#TODO), you can write to CSS from configuration. This means we can store CQD configuration within a theme, and [merge it into a module's configuration later](#TODO).
+
+> It's important to only include [cosmetic CSS properties](#TODO) in themes; manipulating layout properties with themes breaks theme semantics
 
 In order to do this, your theme should have a `modules` property which stores your modules' _CQD_ configuration (as well as any normal configuration for your module(s)):
 
@@ -57,7 +79,7 @@ Thanks to the [Cell Query Draft (CQD)](#TODO), when the above theme is applied i
 }
 ```
 
-> It's important to only include [cosmetic CSS properties](#TODO) in themes; manipulating layout properties with themes breaks theme semantics
+> Note that including CQD configuration within a theme alone does not write to CSS, it must be merged into the [module's configuration](#TODO)
 
 ## Sass Themes
 
@@ -77,8 +99,8 @@ $theme: (
     'small': 12px,
     'large': 21px
   ),
-  'modules': {
-    'myModule': {
+  'modules': (
+    'myModule': (
       'font-family': 'Comic Sans MS'
     }
   }
@@ -91,7 +113,8 @@ $theme: (
 // Default module configuration
 $default: (
   'name': 'myModule',
-  'color': theme('colors', 'primary') // `theme()` utility is used to get theme values
+   // `theme()` utility is used to get theme values
+  'color': theme('colors', 'primary')
   ...
 );
 
@@ -161,4 +184,51 @@ When the above `myModule` map is inevitably [passed to the `config()` utility](#
 
 ## JavaScript/JSON Themes
 
-@TODO
+> Make sure to read the [JavaScript configuration page](#TODO) for full context and setup instructions
+
+> [Learn how to integrate Cell with React](#TODO)
+
+If using JavaScript/JSON for your theme, in order to be exposed to Cell it should exist as one of the following:
+
+* Any valid `.json`/`.json5` file
+* Any `.js` file that exports an object
+* Any `.js` file that exports a function which returns an object
+
+### Importing Theme Into Sass
+
+> For Cell to know that an imported file is intended to be a theme, it must either be called `theme.{js|json}` or have a direct parent/grand-parent directory called `themes`
+
+```scss
+@import 'themes/myTheme.js'; // `$theme` is now defined
+```
+
+> You should ensure you import your theme into your Sass before importing your modules (you can also import your theme into each module individually)
+
+Importing a theme into your Sass does a few things:
+
+* It converts the resultant object of your import into a Sass map and exposes it to your Sass under the `$theme` variable
+* It attaches the theme to your environment's global object under `global.Synergy.THEME`
+* ...where it can be read by subsequent JavaScript imports (namely your modules' `config.js` files)
+
+### Passing CQD Configuration
+
+[CQD configuration](#TODO) for your module is merged automatically from your theme into your module's configuration by Cell during compilation (provided you have imported a JavaScript/JSON config file into your module's Sass).
+
+### Accessing Theme From Configuration
+
+To access your project's theme within a module's configuration, your configuration should:
+
+* Exist as a function that returns an object
+* The function should accept a `theme` argument as the first argument
+
+###### config.js
+
+```js
+export default (theme) => ({
+  name: 'myModule',
+  color: theme.colors.primary,
+  ...
+});
+```
+
+When this function is executed by Cell, if you have previously [imported a theme file](#TODO) into your Sass, then the evaluated theme will be supplied as the argument. The object returned from executing this function will be converted to a Sass map and made available to your Sass under the `$config` variable ([learn more](#TODO)).

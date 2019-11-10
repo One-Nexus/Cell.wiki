@@ -56,6 +56,22 @@ $config: map-merge-deep(
 }
 ``` 
 
+### Accessing Configuration From Inside Modules
+
+Cell provides the [`this()`](#TODO) utility function which is used for retreiving values from configuration. You can also use the `map-get()` or `map-get-deep()` functions to retreive a value from `$config`:
+
+###### Inside Your Module
+
+```scss
+font-size: map-get($config, 'size')
+```
+
+###### Equivalent To
+
+```scss
+font-size: this('size')
+```
+
 ## Creating a Module's Configuration
 
 Depending on your workflow and how you intend to use Cell, the `$config` map can either be created manually or automatically. 

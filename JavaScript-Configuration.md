@@ -64,7 +64,7 @@ Any of the following are valid imports into `.scss` files:
 The resultant object of the import will be converted to a Sass map and exposed to your Sass under a variable named after the name of the file that was imported. As Cell [looks for a `$config` variable](#TODO), the easist thing is to name your JavaScript/JSON import `config.{js|json}`. 
 
 ```scss
-@import 'config.js'; // `$config` is now exposed to Cell
+@import 'config.js'; // `$config` is now defined
 
 @include module {
   ...
@@ -86,4 +86,4 @@ $config: $somethingElse; // assign the imported map to a `$config` variable
 
 ### Theming
 
-Please see the [Theming page](TODO).
+To learn how to expose your project's theme to your module's configuration, see the [Theming page](TODO).
