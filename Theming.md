@@ -210,6 +210,38 @@ Importing a theme into your Sass does a few things:
 * It attaches the theme to your environment's global object under `global.Synergy.THEME`
 * ...where it can be read by subsequent JavaScript imports (namely your modules' `config.js` files)
 
+#### Example JavaScript/JSON Theme to Sass Map
+
+Given the following `theme.js` file imported into your Sass file:
+
+```js
+export default {
+  colors: {
+    primary: '#ff0000',
+    secondary: '#0099ff' 
+  },
+  sizes: {
+    small: '12px',
+    large: '21px
+  }
+}
+```
+
+...it would effectively add the following code to your Sass:
+
+```scss
+$theme: (
+  'colors'; (
+    'primary': #ff0000,
+    'secondary': #0099ff 
+  ),
+  'sizes': (
+    'small': 12px,
+    'large': 21px
+  )
+);
+```
+
 ### Passing CQD Configuration
 
 [CQD configuration](#TODO) for your module is merged automatically from your theme into your module's configuration by Cell during compilation (provided you have also imported a JavaScript/JSON config file into your module's Sass).
@@ -235,9 +267,7 @@ When this function is executed by Cell, if you have previously [imported a theme
 
 ### Accessing Theme Values From Within Theme
 
-Sometimes you may wish to access theme values within the theme itself, as in the below example:
-
-> Note: This will **not** work
+Sometimes you may wish to access theme values from within the theme itself. This can be achieved by ensuring that values requiring access to `theme` exist as a function, passing a `theme` parameter:
 
 ```js
 export default {
@@ -247,23 +277,7 @@ export default {
   },
   'modules': {
     'myModule': {
-      'color': theme.colors.secondary // trying to get 'blue'
-    }
-  }
-}
-```
-
-This will unfortunatly error as `Uncaught ReferenceError: theme is not defined`. The desired behaviour can be achieved by ensuring that values requiring access to `theme` should exist as a function, passing a `theme` parameter:
-
-```js
-export default {
-  'colors': {
-    'primary': 'red',
-    'secondary': 'blue'
-  },
-  'modules': {
-    'myModule': {
-      'color': theme => theme.colors.secondary
+      'color': theme => theme.colors.secondary // 'blue'
     }
   }
 }

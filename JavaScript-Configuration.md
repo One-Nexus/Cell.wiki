@@ -84,6 +84,36 @@ $config: $somethingElse; // assign the imported map to a `$config` variable
 
 > See the [Module Configuration page](TODO) for more information
 
+### Example JavaScript/JSON Config to Sass Map
+
+Given the following `config.js` file imported into your Sass file:
+
+```js
+export default {
+  name: 'myModule',
+  colors: ['#0099ff', '#54ff00', '#ff006a'],
+
+  someComponent: {
+    background: '#c1c1c1',
+    gutter: '1em'
+  }
+}
+```
+
+...it would effectively add the following code to your Sass:
+
+```scss
+$config: (
+  'name': 'myModule',
+  'colors': (#0099ff, #54ff00, #ff006a),
+  
+  'someComponent': (
+    'background': #c1c1c1,
+    'gutter': 1em
+  )
+);
+```
+
 ### Theming
 
 To learn how to expose your project's theme to your module's configuration, see the [Theming page](TODO).

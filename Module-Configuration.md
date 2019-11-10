@@ -6,7 +6,7 @@ Module configuration allows you to:
 * ...allowing you to share modules between different projects 
 * Directly modify a module's look and feel through [theming](https://github.com/One-Nexus/Cell/wiki/Theming)
 * [Share properties with JavaScript](https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration)
-* [Automagically create CSS from configuration](#style-modulescomponents-using-configuration)
+* [Automagically write to CSS from configuration](#style-modulescomponents-using-configuration)
 * [Configure internal Cell dynamics for the module](#configure-internal-cell-dynamics)
 
 ## How Module Configuration Works
@@ -37,9 +37,7 @@ $config: (
 }
 ```
 
-This variable will be looked up every time the [`module()` mixin](https://github.com/One-Nexus/Cell/wiki/Module()) is invoked/included, so it's important that at the point of invoking `module()`, the `$config` variable has all the final values required by your module instance. This is good to keep in mind when using [theming](https://github.com/One-Nexus/Cell/wiki/Theming), where you may need to merge values from your theme/some other source:
-
-> If you are using [JavaScript/JSON for configuration](#TODO) and [theming](#TODO), this would be handled automatically
+This variable will be looked up every time the [`module()` mixin](https://github.com/One-Nexus/Cell/wiki/Module()) is invoked/included, so it's important that at the point of invoking `module()`, the `$config` variable has all the final values required by your module instance. This is good to keep in mind when using [theming](https://github.com/One-Nexus/Cell/wiki/Theming), where you may need to merge values from your theme/some other source (if you were using [JavaScript/JSON for configuration](#TODO) and [theming](#TODO), this would be handled automatically):
 
 ```scss
 $anotherSource: (
