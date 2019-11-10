@@ -4,7 +4,7 @@ The Cell Query Draft (CQD) is an abstraction of Cell's mixins' behaviour in the 
 
 This makes the CQD abstraction ideal to store in your [module's configuration](#TODO), where Cell can read the configuration and subsequently parse any CQD as CSS.
 
-This gives you more flexibility and hence control over authoring the styles for your modules. The purpose **isn't** to simply allow you to author all of your styles in JavaScript/JSON, but to [allow you to abstract configurable CSS properties from your source code](#TODO). In short, if a CSS property is prone to changing for cosmetic purposes, it can be considered "configurable" and can be kept as CQD inside the module's configuration, instead of within the module's source code.
+This gives you more flexibility and hence control over authoring the styles for your modules. The purpose **isn't** to simply allow you to author all of your styles in JavaScript/JSON, but to [allow you to abstract configurable CSS properties from your source code](#TODO). In short, if a CSS property is prone to changing for cosmetic purposes, it can be considered "configurable" and can be kept inside the module's configuration, instead of within the module's source code.
 
 Consider the following example of a hypothetical `header` module:
 
@@ -53,9 +53,11 @@ $config: (
 }
 ```
 
-This keeps the source code of your modules cleaner by housing only fundamental CSS properties that control the module's structure and functionality, abstracting any cosmetic CSS properties into configuration. The theory is that without a module's configuration you would still be left with a functioning interactive module that didn't "break" anything (i.e. no side effects). 
+This keeps the source code of your modules cleaner by housing only fundamental CSS properties that control the module's structure and functionality, abstracting any cosmetic CSS properties into configuration. The theory is that without a module's configuration you would still be left with a functioning interactive module that didn't "break" anything (i.e. no unwanted side effects). 
 
-One of the biggest risks when changing a CSS codebase is unknown side effects, and when you're changing properties like `display` and `position`, it's much easier to break things, which is why it makes sense to separate such properties.
+One of the biggest risks when changing a CSS codebase is unknown or unwanted side effects, and when you're changing properties like `display` and `position` (i.e _structural_/_layout_ properties), it's much easier to break things, which is why it makes sense to separate such properties.
+
+Distinguising between CSS properties in these terms grants the power of changing the cosmetic look and feel of your project without writing any code, and with little to no risk of unwanted side effects.
 
 > Check out the [CSS is Data](#TODO) article for more information on this concept
 
