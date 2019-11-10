@@ -253,22 +253,18 @@ export default {
 }
 ```
 
-This will unfortunatly error as `Uncaught ReferenceError: theme is not defined`. The desired behaviour can be achieved by ensuring that:
-
-* Your theme exists as a function that returns an object
-* The function should accept a `theme` argument as the first argument
-* Values requiring access to `theme` should exist as a function that returns the desired theme value
+This will unfortunatly error as `Uncaught ReferenceError: theme is not defined`. The desired behaviour can be achieved by ensuring that values requiring access to `theme` should exist as a function, passing a `theme` parameter:
 
 ```js
-export default (theme) => ({
+export default {
   'colors': {
     'primary': 'red',
     'secondary': 'blue'
   },
   'modules': {
     'myModule': {
-      'color': () => theme.colors.secondary
+      'color': theme => theme.colors.secondary
     }
   }
-});
+}
 ```
