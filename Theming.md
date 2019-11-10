@@ -17,13 +17,13 @@ Cell provides the [`theme()`](#TODO) utility function which is used for retreivi
 ###### Inside Your Module
 
 ```scss
-font-size: theme('colors', 'primary')
+font-size: theme('colors', 'primary');
 ```
 
 ###### Equivalent To
 
 ```scss
-font-size: map-get-deep($theme, 'colors', 'primary')
+font-size: map-get-deep($theme, 'colors', 'primary');
 ```
 
 ## Style individual modules
@@ -55,7 +55,7 @@ $theme: (
 ###### JavaScript Theme
 
 ```js
-export default (theme) => ({
+export default {
   'modules': {
     'myModule': {
       'someProperty': true,
@@ -67,7 +67,7 @@ export default (theme) => ({
       ...
     }
   }
-})
+}
 ```
 
 Thanks to the [Cell Query Draft (CQD)](#TODO), when the above theme is applied it would write the following to CSS:
@@ -79,7 +79,7 @@ Thanks to the [Cell Query Draft (CQD)](#TODO), when the above theme is applied i
 }
 ```
 
-> Note that including CQD configuration within a theme alone does not write to CSS, it must be merged into the [module's configuration](#TODO)
+> Note that including CQD configuration within a theme alone does not write to CSS, it must be merged into the [module's configuration](#TODO) (which is done automatically if using JavaScript themes and configuration)
 
 ## Sass Themes
 
@@ -164,7 +164,7 @@ $theme: (
   ),
   'modules': (
     'myModule': (
-      'color': ('theme', ('colors', 'secondary'))
+      'color': ('theme', ('colors', 'secondary')) // trying to get 'blue'
     )
   )
 );
@@ -212,7 +212,7 @@ Importing a theme into your Sass does a few things:
 
 ### Passing CQD Configuration
 
-[CQD configuration](#TODO) for your module is merged automatically from your theme into your module's configuration by Cell during compilation (provided you have imported a JavaScript/JSON config file into your module's Sass).
+[CQD configuration](#TODO) for your module is merged automatically from your theme into your module's configuration by Cell during compilation (provided you have also imported a JavaScript/JSON config file into your module's Sass).
 
 ### Accessing Theme From Configuration
 
@@ -232,3 +232,43 @@ export default (theme) => ({
 ```
 
 When this function is executed by Cell, if you have previously [imported a theme file](#TODO) into your Sass, then the evaluated theme will be supplied as the argument. The object returned from executing this function will be converted to a Sass map and made available to your Sass under the `$config` variable ([learn more](#TODO)).
+
+### Dynamically Evaluating Properties/Accessing Theme Values From Within Theme
+
+Sometimes you may wish to access theme values within the theme itself, as in the below example:
+
+> Note: This will **not** work
+
+```js
+export default {
+  'colors': {
+    'primary': 'red',
+    'secondary': 'blue'
+  },
+  'modules': {
+    'myModule': {
+      'color': theme.colors.secondary // trying to get 'blue'
+    }
+  }
+}
+```
+
+This will unfortunatly error as `Uncaught ReferenceError: theme is not defined`. The desired behaviour can be achieved by ensuring that:
+
+* Your theme exists as a function that returns an object
+* The function should accept a `theme` argument as the first argument
+* Values requiring access to `theme` should exist as a function that returns the desired theme value
+
+```js
+export default (theme) => ({
+  'colors': {
+    'primary': 'red',
+    'secondary': 'blue'
+  },
+  'modules': {
+    'myModule': {
+      'color': () => theme.colors.secondary
+    }
+  }
+});
+```
