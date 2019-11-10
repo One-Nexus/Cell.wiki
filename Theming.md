@@ -233,7 +233,7 @@ export default (theme) => ({
 
 When this function is executed by Cell, if you have previously [imported a theme file](#TODO) into your Sass, then the evaluated theme will be supplied as the argument. The object returned from executing this function will be converted to a Sass map and made available to your Sass under the `$config` variable ([learn more](#TODO)).
 
-### Dynamically Evaluating Properties/Accessing Theme Values From Within Theme
+### Accessing Theme Values From Within Theme
 
 Sometimes you may wish to access theme values within the theme itself, as in the below example:
 
