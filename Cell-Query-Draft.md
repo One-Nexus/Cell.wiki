@@ -109,7 +109,7 @@ The Component mixin is represented in CQD as:
 }
 ```
 
-##### Example
+#### Example
 
 ```scss
 $config: (
