@@ -68,10 +68,11 @@ Combined with the CQD API, this allows you to style your modules like a superher
 See the following sections to learn how each Cell mixin can be represented as CQD:
 
 * [Component Mixin](#TODO)
-* [Modifier Mixin](#TODO)
-* [Sub-Component Mixin](#TODO)
+* [Is/Modifier Mixin](#TODO)
 * [Context Mixin](#TODO)
 * [Hover Mixin](#TODO)
+* [Sub-Component Mixin](#TODO)
+* [Complex Example](#TODO)
 
 ### Component Mixin
 
@@ -169,16 +170,45 @@ The Modifier mixin is represented in CQD as:
 ###### Equivalent Sass
 
 ```scss
-@include modifier(#{MODIFIER}) {
+@include is(#{MODIFIER}) {
   ...
 }
 ```
 
-### Sub-Component Mixin
+#### Example
 
-> See the [`Component()`](#TODO) page for more information on this mixin
+```scss
+$config: (
+  'name': 'myModule',
+  'is-active': (
+    'background': red
+  )
+);
 
-@TODO
+@include module {
+  display: none;
+
+  @include is('active') {
+    display: block;
+  }
+}
+```
+
+###### CSS Output
+
+```css
+.myModule, [class*="myModule--"] {
+  display: none;
+}
+
+[class*="myModule--"][class*="--active"] {
+  background: red;
+}
+
+[class*="myModule--"][class*="--active"] {
+  display: block;
+}
+```
 
 ### Context Mixin
 
@@ -189,5 +219,15 @@ The Modifier mixin is represented in CQD as:
 ### Hover Mixin
 
 > See the [`Pseudo-State()`](#TODO) page for more information on this mixin
+
+@TODO
+
+### Sub-Component Mixin
+
+> See the [`Component()`](#TODO) page for more information on this mixin
+
+@TODO
+
+### Complex Example
 
 @TODO
