@@ -103,7 +103,7 @@ The Component mixin is represented in CQD as:
 
 ###### Equivalent Sass
 
-```scss
+```js
 @include component({COMPONENT}) {
   ...
 }
