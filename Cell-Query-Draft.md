@@ -139,7 +139,7 @@ $config: (
 }
 ```
 
-### Modifier Mixin
+### Is/Modifier Mixin
 
 > See the [`Modifier()`](#TODO) page for more information on this mixin
 
@@ -180,16 +180,17 @@ The Modifier mixin is represented in CQD as:
 ```scss
 $config: (
   'name': 'myModule',
+  'scale-amount': 0.75,
   'is-active': (
     'background': red
   )
 );
 
 @include module {
-  display: none;
+  transform: scale(this('scale-amount'));
 
   @include is('active') {
-    display: block;
+    transform: scale(1);
   }
 }
 ```
@@ -198,7 +199,7 @@ $config: (
 
 ```css
 .myModule, [class*="myModule--"] {
-  display: none;
+  transform: scale(0.75);
 }
 
 [class*="myModule--"][class*="--active"] {
@@ -206,7 +207,7 @@ $config: (
 }
 
 [class*="myModule--"][class*="--active"] {
-  display: block;
+  transform: scale(1);
 }
 ```
 
