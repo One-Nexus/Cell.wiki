@@ -103,8 +103,8 @@ The Component mixin is represented in CQD as:
 
 ###### Equivalent Sass
 
-```js
-@include component({COMPONENT}) {
+```scss
+@include component(#{COMPONENT}) {
   ...
 }
 ```
@@ -169,7 +169,7 @@ The Modifier mixin is represented in CQD as:
 ###### Equivalent Sass
 
 ```scss
-@include modifier({MODIFIER}) {
+@include modifier(#{MODIFIER}) {
   ...
 }
 ```
