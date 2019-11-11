@@ -65,4 +65,129 @@ Combined with the CQD API, this allows you to style your modules like a superher
 
 ## The CQD API
 
+See the following sections to learn how each Cell mixin can be represented as CQD:
+
+* [Component Mixin](#TODO)
+* [Modifier Mixin](#TODO)
+* [Sub-Component Mixin](#TODO)
+* [Context Mixin](#TODO)
+* [Hover Mixin](#TODO)
+
+### Component Mixin
+
+> See the [`Component()`](#TODO) page for more information on this mixin
+
+The Component mixin is represented in CQD as:
+
+```js
+'{COMPONENT}': {
+  ...
+}
+```
+
+###### Alternatively
+
+```js
+'__{COMPONENT}': {
+  ...
+}
+```
+
+###### Alternatively
+
+```js
+'component({COMPONENT})': {
+  ...
+}
+```
+
+###### Equivalent Sass
+
+```scss
+@include component({COMPONENT}) {
+  ...
+}
+```
+
+##### Example
+
+```scss
+$config: (
+  'name': 'myModule',
+  'myComponent': (
+    'color': red
+  )
+);
+
+@include module {
+  @include component('myComponent') {
+    display: block;
+  }
+}
+```
+
+###### CSS Output
+
+```css
+.myModule__myComponent, [class*="myModule__myComponent--"] {
+  color: red;
+}
+
+.myModule__myComponent, [class*="myModule__myComponent--"] {
+  display: block;
+}
+```
+
+### Modifier Mixin
+
+> See the [`Modifier()`](#TODO) page for more information on this mixin
+
+The Modifier mixin is represented in CQD as:
+
+```js
+'is-{MODIFIER}': {
+  ...
+}
+```
+
+###### Alternatively
+
+```js
+'--{MODIFIER}': {
+  ...
+}
+```
+
+###### Alternatively
+
+```js
+'modifier({MODIFIER})': {
+  ...
+}
+```
+
+###### Equivalent Sass
+
+```scss
+@include modifier({MODIFIER}) {
+  ...
+}
+```
+
+### Sub-Component Mixin
+
+> See the [`Component()`](#TODO) page for more information on this mixin
+
+@TODO
+
+### Context Mixin
+
+> See the [`Context()`](#TODO) page for more information on this mixin
+
+@TODO
+
+### Hover Mixin
+
+> See the [`Pseudo-State()`](#TODO) page for more information on this mixin
+
 @TODO
