@@ -4,7 +4,7 @@ The Cell Query Draft (CQD) is an abstraction of Cell's mixins' behaviour in the 
 
 This makes the CQD abstraction ideal to store in your [module's configuration](#TODO), where Cell can read the configuration and subsequently parse any CQD as CSS.
 
-This gives you more flexibility and hence control over authoring the styles for your modules. The purpose **isn't** to simply allow you to author all of your styles in JavaScript/JSON, but to [allow you to abstract configurable CSS properties from your source code](#TODO). In short, if a CSS property is prone to changing for cosmetic purposes, it can be considered "configurable" and can be kept inside the module's configuration, instead of within the module's source code.
+This gives you more flexibility and hence control over authoring the styles for your modules. The purpose **isn't** to simply allow you to author all of your styles as objects (such as JSON), as possible as it may be, but is rather to [allow you to abstract configurable CSS properties from your source code](#TODO). In short, if a CSS property is prone to changing for cosmetic purposes, it can be considered "configurable" and can be kept inside the module's configuration, instead of within the module's source code.
 
 Consider the following example of a hypothetical `header` module:
 
@@ -19,7 +19,23 @@ Consider the following example of a hypothetical `header` module:
 }
 ```
 
-If we wanted to make the `background-color` and `height` properties configurable, we might think to do something like this:
+If we wanted to make the `background-color` and `height` properties configurable, we might think to do something like this, like many other UI frameworks:
+
+```scss
+$header-background: #444444 !default;
+$header-height: 100px !default;
+
+@include module('header') {
+  display: 'block';
+  position: 'absolute';
+  top: 0;
+  width: 100%;
+  background-color: $header-background;
+  height: $header-height;
+}
+```
+
+...i.e extract the *values* away from the source code and into variables. This is good as it allows you to keep all configurable values in one place. Using [Cell's utilities](#TODO), the same thing could be achieved in a slightly different flavour:
 
 ```scss
 $config: (
@@ -37,7 +53,7 @@ $config: (
 }
 ```
 
-...i.e extract the *values* away from the source code and into configuration. This is good as it keeps all configurable values in one place. Cell takes this concept one step further; if a configuration key (e.g. `background-color`) just so happens to correspond to a valid CSS property, Cell will save you the trouble of having to hard-code that property into your souce code, leaving us with:
+Cell can take this concept one step further; if a configuration key (e.g. `background-color`) just so happens to correspond to a valid CSS property, Cell will save you the trouble of having to hard-code that property into your souce code, leaving us with:
 
 ```scss
 $config: (
