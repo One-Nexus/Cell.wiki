@@ -86,8 +86,8 @@ See the following sections to learn how each Cell mixin can be represented as CQ
 * [Component Mixin](#TODO)
 * [Is/Modifier Mixin](#TODO)
 * [Context Mixin](#TODO)
-* [Hover Mixin](#TODO)
 * [Sub-Component Mixin](#TODO)
+* [Pseudo-State/Pseudo-Element Mixin](#TODO)
 * [Complex Example](#TODO)
 
 ### Component Mixin
@@ -231,7 +231,7 @@ $config: (
 
 > See the [`Context()`](#TODO) page for more information on this mixin
 
-The Context mixin can be represented in several ways depending on the desired behaviour.
+The Context mixin can be represented in CQD in several ways depending on the desired behaviour.
 
 #### Style element when it is within the specified module
 
@@ -403,18 +403,225 @@ $config: (
 }
 ```
 
-### Hover Mixin
-
-> See the [`Pseudo-State()`](#TODO) page for more information on this mixin
-
-@TODO
-
 ### Sub-Component Mixin
 
 > See the [`Component()`](#TODO) page for more information on this mixin
 
-@TODO
+The Sub-Component mixin is represented in CQD as:
+
+```js
+'{COMPONENT}': {
+  '{SUB-COMPONENT}': {
+    ...
+  }
+}
+```
+
+###### Equivalent Sass
+
+```scss
+@include component(#{COMPONENT}) {
+  @include sub-component(#{SUB-COMPONENT}) {
+    ...
+  }
+}
+```
+
+#### Example
+
+```scss
+$config: (
+  'name': 'header',
+  'navigation': (
+    'item': (
+      padding: 1em
+    )
+  )
+);
+
+@include module {
+  @include component('navigation') {
+    @include sub-component('item') {
+      display: inline-block;
+    }
+  }
+}
+```
+
+###### CSS Output
+
+```css
+.header__navigation__item, 
+[class*="header__navigation__item--"] {
+  padding: 1em;
+}
+
+.header__navigation__item, 
+[class*="header__navigation__item--"] {
+  display: inline-block;
+}
+```
+
+### Pseudo-State/Pseudo-Elements
+
+> See the [`Pseudo-State()`](#TODO) page for more information on this mixin
+
+The Pseudo-State mixin is represented in CQD as:
+
+```js
+':{PSEUDO-STATE}': {
+  ...
+}
+```
+
+###### Equivalent Sass
+
+```scss
+@include pseudo-state(#{PSEUDO-STATE}) {
+  ...
+}
+```
+
+###### Equivalent To
+
+```scss
+&:#{PSEUDO-STATE} {
+  ...
+}
+```
+
+#### Example
+
+```scss
+$config: (
+  'name': 'myModule',
+  ':hover': (
+    'background': #0155a0
+  )
+);
+
+@include module {
+  display: block;
+}
+```
+
+###### CSS Output
+
+```css
+.myModule, 
+[class*="myModule--"] {
+  display: block;
+}
+
+.myModule:hover, 
+[class*="myModule--"]:hover {
+  background: #0155a0;
+}
+```
 
 ### Complex Example
 
-@TODO
+The below example shows how Cell can be used to style a UI accordion, keeping all configurable cosmetic properties separate from the functional/layout properties, allowing them to be easily overridden with different themes etc.
+
+```scss
+$config: (
+  'name': 'accordion',
+
+  'title': (
+    'padding': 1em,
+    'color': #ffffff
+    'background': #0155a0,
+
+    ':hover': (
+      'background': #1cb1db
+    ),
+
+    'panel-is-active': (
+      'background': #f21550
+    )
+  )
+);
+
+@include module {
+  @include component('panel') {
+    display: block;
+  }
+
+  @include component('title') {
+    cursor: pointer;
+  }
+
+  @include component('content') {
+    display: none;
+
+    @include context(($this, 'panel'), 'active') {
+      display: block;
+    }
+  }
+}
+```
+
+###### CSS Output
+
+```css
+.accordion__title, 
+[class*="accordion__title--"] {
+  padding: 1em;
+  color: #ffffff;
+  background: #0155a0;
+}
+
+.accordion__title:hover, 
+[class*="accordion__title--"]:hover {
+  background: #1cb1db;
+}
+
+[class*="accordion__panel--"][class*="--active"] .accordion__title, 
+[class*="accordion__panel--"][class*="--active"] [class*="accordion__title--"] {
+  background: #f21550;
+}
+
+.accordion__content, 
+[class*="accordion__content--"] {
+  background: #ffffff;
+}
+
+.accordion__panel, 
+[class*="accordion__panel--"] {
+  display: block;
+}
+
+.accordion__title, 
+[class*="accordion__title--"] {
+  cursor: pointer;
+}
+
+.accordion__content, 
+[class*="accordion__content--"] {
+  display: none;
+}
+
+[class*="accordion__panel--"][class*="--active"] .accordion__content, 
+[class*="accordion__panel--"][class*="--active"] [class*="accordion__content--"] {
+  display: block;
+}
+```
+
+###### Corresponding Markup
+
+```html
+<div class="accordion">
+  <div class="accordion__panel">
+    <div class="accordion__title">Accordion title 1</div>
+    <div class="accordion__content">
+      ...
+    </div>
+  </div>
+  <div class="accordion__panel--active">
+    <div class="accordion__title">Accordion title 2</div>
+    <div class="accordion__content">
+      ...
+    </div>
+  </div>
+</div>
+```
