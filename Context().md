@@ -1,6 +1,8 @@
 * [Overview](#overview)
 * [Parameters](#parameters)
 
+> This mixin is part of the [Cell Query Draft](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft#context-mixin)
+
 ## Overview
 
 This mixin allows you generate styles when the target element is within a parent module or component, optionally filtered by one or more modifier(s)/pseudo-state(s).

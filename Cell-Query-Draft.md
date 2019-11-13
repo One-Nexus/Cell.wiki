@@ -231,7 +231,177 @@ $config: (
 
 > See the [`Context()`](#TODO) page for more information on this mixin
 
-@TODO
+The Context mixin can be represented in several ways depending on the desired behaviour.
+
+#### Style element when it is within the specified module
+
+```js
+'within-{MODULE}': {
+  ...
+}
+```
+
+###### Equivalent Sass
+
+```scss
+@include context(#{MODULE}) {
+  ...
+}
+```
+
+##### Example
+
+```scss
+$config: (
+  'name': 'icon',
+  'within-button': (
+    'margin-right': 1em
+  )
+);
+
+@include module {
+  display: inline-block;
+}
+```
+
+###### CSS Output
+
+```css
+.icon, 
+[class*="icon--"] {
+  display: inline-block;
+}
+
+.button .icon, 
+.button [class*="icon--"] {
+  margin-right: 1em;
+}
+
+[class*="button--"] .icon, 
+[class*="button--"] [class*="icon--"] {
+  margin-right: 1em;
+}
+```
+
+#### Style component when parent module has specified modifier/pseudo-state
+
+```js
+'with-{CONTEXT}': {
+  ...
+}
+```
+
+###### Equivalent Sass
+
+```scss
+@include context($this, #{CONTEXT}) {
+  ...
+}
+```
+
+##### Example
+
+```scss
+$config: (
+  'name': 'myModule',
+  'myComponent': (
+    'with-highlight': (
+      'background': limegreen
+    ),
+    'with-:hover': (
+      'background': dodgerblue
+    )
+  )
+);
+
+@include module {
+  display: block;
+}
+```
+
+###### CSS Output
+
+```css
+.myModule, 
+[class*="myModule--"] {
+  display: block;
+}
+
+[class*="myModule--"][class*="--highlight"] .myModule__myComponent, 
+[class*="myModule--"][class*="--highlight"] [class*="myModule__myComponent--"] {
+  background: limegreen;
+}
+
+.myModule:hover .myModule__myComponent, 
+.myModule:hover [class*="myModule__myComponent--"] {
+  background: dodgerblue;
+}
+
+[class*="myModule--"]:hover .myModule__myComponent, 
+[class*="myModule--"]:hover [class*="myModule__myComponent--"] {
+  background: dodgerblue;
+}
+```
+
+#### Style component when specified parent component has specified modifier/pseudo-state
+
+```js
+'{COMPONENT}-is-{CONTEXT}': {
+  ...
+}
+```
+
+###### Equivalent Sass
+
+```scss
+@include context(#{COMPONENT}, #{CONTEXT}) {
+  ...
+}
+```
+
+##### Example
+
+```scss
+$config: (
+  'name': 'myModule',
+  'title': (
+    'panel-is-active': (
+      'background': limegreen
+    ),
+    'panel-is-:hover': (
+      'background': dodgerblue
+    )
+  )
+);
+
+@include module {
+  display: block;
+}
+```
+
+###### CSS Output
+
+```css
+.myModule, 
+[class*="myModule--"] {
+  display: block;
+}
+
+[class*="myModule__panel--"][class*="--active"] .myModule__title, 
+[class*="myModule__panel--"][class*="--active"] [class*="myModule__title--"] {
+  background: limegreen;
+}
+
+.myModule__panel:hover .myModule__title, 
+.myModule__panel:hover [class*="myModule__title--"] {
+  background: dodgerblue;
+}
+
+[class*="myModule__panel--"]:hover .myModule__title, 
+[class*="myModule__panel--"]:hover [class*="myModule__title--"] {
+  background: dodgerblue;
+}
+```
 
 ### Hover Mixin
 
