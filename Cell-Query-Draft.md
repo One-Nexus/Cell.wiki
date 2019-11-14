@@ -75,7 +75,7 @@ One of the biggest risks when changing a CSS codebase is unknown or unwanted sid
 
 Distinguising between CSS properties in these terms grants the power of changing the cosmetic look and feel of your project without writing any code, and with little to no risk of unwanted side effects.
 
-> Check out the [CSS is Data](#TODO) article for more information on this concept
+> Check out the [CSS at Scale: Cosmetic vs Layout Properties](#TODO) article for more information on this concept
 
 Combined with the CQD API, this allows you to style your modules like a superhero.
 
@@ -88,7 +88,7 @@ See the following sections to learn how each Cell mixin can be represented as CQ
 * [Context Mixin](#TODO)
 * [Sub-Component Mixin](#TODO)
 * [Pseudo-State/Pseudo-Element Mixin](#TODO)
-* [Complex Example](#TODO)
+* [Complete Example](#TODO)
 
 ### Component Mixin
 
@@ -519,9 +519,30 @@ $config: (
 }
 ```
 
-### Complex Example
+### Complete Example
 
 The below example shows how Cell can be used to style a UI accordion, keeping all configurable cosmetic properties separate from the functional/layout properties, allowing them to be easily overridden with different themes etc.
+
+###### Accordion Markup
+
+```html
+<div class="accordion">
+  <div class="accordion__panel">
+    <div class="accordion__title">Accordion title 1</div>
+    <div class="accordion__content">
+      ...
+    </div>
+  </div>
+  <div class="accordion__panel--active">
+    <div class="accordion__title">Accordion title 2</div>
+    <div class="accordion__content">
+      ...
+    </div>
+  </div>
+</div>
+```
+
+###### Accordion Styles
 
 ```scss
 $config: (
@@ -605,23 +626,4 @@ $config: (
 [class*="accordion__panel--"][class*="--active"] [class*="accordion__content--"] {
   display: block;
 }
-```
-
-###### Corresponding Markup
-
-```html
-<div class="accordion">
-  <div class="accordion__panel">
-    <div class="accordion__title">Accordion title 1</div>
-    <div class="accordion__content">
-      ...
-    </div>
-  </div>
-  <div class="accordion__panel--active">
-    <div class="accordion__title">Accordion title 2</div>
-    <div class="accordion__content">
-      ...
-    </div>
-  </div>
-</div>
 ```

@@ -1,12 +1,11 @@
-Theming is a generalised concept in web development. When using Cell, we might consider using a theme if we need to:
+Theming is a generalised concept in web design/development. When using Cell, we might consider using a theme if we need to:
 
 * Share common properties between different modules
 * Change entire project look and feel on the fly by switching themes
-* Style individual modules
 
 ## How Theming Works
 
-Cell doesn't like to make too many assumptions about how your theme may ultimately exist; for example whether you are using React with a theme provider, or whether you simply have a static JSON file, Cell's goal is to let you use your existing theme(s) to style your Cell modules. You can of course also use plain Sass for your themes.
+Cell doesn't like to make too many assumptions about how your theme may ultimately exist. Cell's goal is to let you use your existing theme(s) to style your Cell modules. You can of course also use plain Sass for your themes.
 
 If you use JavaScript for theming, Cell will ultimately convert your theme to a Sass map and expose it to your Sass under the `$theme` variable ([learn more](#TODO)). This variable is never looked up internally by Cell, but it can be accessed by your custom Cell modules.
 
@@ -206,7 +205,7 @@ If using JavaScript/JSON for your theme, in order to be exposed to Cell it shoul
 
 Importing a theme into your Sass does a few things:
 
-* It converts the resultant object of your import into a Sass map and exposes it to your Sass under the `$theme` variable
+* It converts the resultant object of your import into a Sass map and exposes it to Sass under the `$theme` variable
 * It attaches the theme to your environment's global object under `global.Synergy.THEME`
 * ...where it can be read by subsequent JavaScript imports (namely your modules' `config.js` files)
 
@@ -242,9 +241,11 @@ $theme: (
 );
 ```
 
-### Passing CQD Configuration
+### Implicitly Pass Module Configuration To Module
 
-[CQD configuration](#TODO) for your module is merged automatically from your theme into your module's configuration by Cell during compilation (provided you have also imported a JavaScript/JSON config file into your module's Sass).
+Configuration for a given module is merged automatically from the theme into the module's configuration by Cell during compilation (provided you have also imported a JavaScript/JSON config file into the module's Sass).
+
+@TODO
 
 ### Accessing Theme From Configuration
 
