@@ -69,31 +69,6 @@ This can be styled with Cell like so:
 }
 ```
 
-...or like so:
-
-```sass
-@include module('accordion', (
-  panel: (
-    ...,
-
-    'is-active': (
-      content: (
-        display: block
-      )
-    )
-  ),
-
-  title: (
-    ...
-  ),
-
-  content: (
-    display: none,
-    ...
-  )
-));
-```
-
 ### Using `context()`
 
 The above examples use the traditional _cascading_ paradigm to apply styles under certain conditions. You can see that to _show_ the `content` component above, the `display` property is applied in a cascading fashion _inside_ the `panel` component.
@@ -112,36 +87,13 @@ Cell allows you to go about this in a dfferent way, allowing you to keep all sty
 
   @include component('content') {
     display: none;
-    ...,
+    ...
 
     @include context('panel', 'active') {
       display: block;
     }
   }
 }
-```
-
-...or like so:
-
-```sass
-@include module('accordion', (
-  panel: (
-    ...
-  ),
-
-  title: (
-    ...
-  ),
-
-  content: (
-    display: none,
-    ...,
-
-    'panel-is-active': {
-      display: block
-    }
-  )
-));
 ```
 
 ## Installation & Setup
@@ -162,6 +114,88 @@ If you are using Node Sass, you can import the library anywhere using:
 ```
 
 > See the [JavaScript Configuration](https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration) page for instructions on how to use JavaScript/JSON configuration
+
+## Using with JavaScript
+
+Cell can be used with JavaScript, for things like [theming](#TODO) and [module configuration](#TODO).
+
+### Example
+
+```
+modules/
+|--myModule/
+|  |--config.js
+|  |--styles.scss
+themes/
+|--myTheme.js
+app.scss
+```
+
+###### themes/myTheme.js
+
+```js
+export default {
+  colors: {
+    primary: '#00d4ff',
+    secondary: '#58ed02'
+  },
+  breakpoints: {
+    small: '720px',
+    large: '1400px'
+  }
+}
+```
+
+###### modules/myModule/config.js
+
+```js
+export default (theme) => ({
+  name: 'myModule',
+  background: theme.colors.primary,
+  gutter: '1em'
+});
+```
+
+###### modules/myModule/styles.scss
+
+```scss
+@import 'config.js';
+
+@include module {
+  display: block;
+  margin-top: this('gutter');
+
+  @media (min-width: theme('breakpoints', 'small')) {
+    display: inline-block;
+  }
+}
+```
+
+###### app.scss
+
+```scss
+@import '~@onenexus/cell/dist/cell';
+@import 'themes/myTheme.js';
+@import 'modules/myModule/styles';
+```
+
+###### CSS Output
+
+> Note that `background` is output to CSS despite not being hard-coded inside `styles.scss` - this is because configuration properties that correspond to CSS properties can be automatically parsed as CSS - read the [Cell Query Draft page](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft) to learn more
+
+```css
+.myModule, [class*="myModule--"] {
+  background: #00d4ff;
+  display: block;
+  margin-top: 1em;
+}
+
+@media (min-width: 720px) {
+  .myModule, [class*="myModule--"] {
+    display: inline-block;
+  }
+}
+```
 
 ## Useful Wiki Pages
 
