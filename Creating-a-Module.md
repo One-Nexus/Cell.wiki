@@ -248,9 +248,9 @@ Consider a project with separate `header` and `menu` modules. We may wish to app
 
 ## Creating a Module Mixin
 
-In case you need to call a module multiple times with different configurations to generate separate sets of CSS, you can create your module within a mixin.
+In case you need to call a module multiple times with different [configurations](#TODO) to generate separate sets of CSS, you can create your module within a mixin.
 
-> Note that if you use JavaScript for theming and configuration this section will likely not apply to you, otherwise the approach outlined in this section is recommended
+> Note that if you use [JavaScript for theming and configuration](#TODO) this section will likely not apply to you, otherwise the approach outlined in this section is recommended
 
 First let's take a base module with some configuration as an example (read the [Module Configuration](#TODO) page for more information):
 

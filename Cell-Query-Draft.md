@@ -462,7 +462,7 @@ $config: (
 }
 ```
 
-### Pseudo-State/Pseudo-Elements
+### Pseudo-State/Pseudo-Element Mixin
 
 > See the [`Pseudo-State()`](#TODO) page for more information on this mixin
 
