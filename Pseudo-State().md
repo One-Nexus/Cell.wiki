@@ -2,14 +2,14 @@
 * [Parameters](#parameters)
 * [State Mixins](#state-mixins)
 
+> This mixin is part of the [Cell Query Draft](#TODO)
+
 ## Overview
 
-The `pseudo-state()` mixin allows you to apply styles to your modules/components when certain pseudo-states are applied.
+The `pseudo-state()` mixin allows you to apply styles to your modules/components when certain pseudo-states are applied (can also be used for generating styles for pseudo-elements).
 
 ```scss
-@include pseudo-state($state) {
-  ...
-}
+@include pseudo-state($state);
 ```
 
 ## Parameters
@@ -21,7 +21,7 @@ The `pseudo-state()` mixin allows you to apply styles to your modules/components
 <table>
   <tr>
     <td><b>Type</b></td>
-    <td><code>string</code></td>
+    <td><code>String</code></td>
   </tr>
   <tr>
     <td><b>Description</b></td>

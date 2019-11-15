@@ -1,21 +1,17 @@
-> [View Real Example](https://git.io/vHDX5) | [View SassDocs](http://esr360.github.io/Synergy/docs/sass/#undefined-mixin-component)
-
 * [Overview](#overview)
 * [Parameters](#parameters)
-* [Nested Components](#nested-components)
+* [Sub-Components](#nested-components)
 * [Add Modifiers](#add-modifiers)
 * [Style All Components](#style-all-components)
 
-## Overview
+> This mixin is part of the [Cell Query Draft](#TODO)
 
-> [Learn more](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#components) about components
+## Overview
 
 * Must be used within a [`Module`](https://github.com/One-Nexus/Cell/wiki/Module()) mixin
 
 ```scss
-@include component($components, $content, $sub-component, $glue) {
-  ...    
-}
+@include component($components, $content, $sub-component, $glue);
 ```
 
 ###### Example
@@ -30,7 +26,7 @@
 
   @include component('wrapper') {
     ...    
-  }    
+  }
 }
 ```
 
@@ -46,7 +42,7 @@
 <table>
   <tr>
     <td><b>Type</b></td>
-    <td>(<code>string</code> | <code>list</code>)</td>
+    <td><code>String</code> | <code>List</code></td>
   </tr>
   <tr>
     <td><b>Description</b></td>
@@ -57,6 +53,8 @@
     <td><code>null</code></td>
   </tr>
 </table>
+
+#### Style Multiple Components Simultaneously
 
 `$components` is usually a single value (a string) but can also be a list, eg. `('header', 'footer')`, should you wish to apply styles to more than one component. For such instances, an alias mixin of `components()` is available:
 
@@ -94,11 +92,11 @@
 <table>
   <tr>
     <td><b>Type</b></td>
-    <td><code>map</code></td>
+    <td><code>Map</code></td>
   </tr>
   <tr>
     <td><b>Description</b></td>
-    <td>[optional] used for passing styles to your component(s)</td>
+    <td>[optional] pass a <a href="https://github.com/One-Nexus/Cell/wiki/Module-Configuration#style-modulescomponents-using-configuration">CQD map</a> from which to generate CSS for the component(s)</td>
   </tr>
   <tr>
     <td><b>Default</b></td>
@@ -108,12 +106,16 @@
 
 Instead of passing content via the module's `@content` directive, you can optionally/additionally pass content via the `$content` parameter:
 
+> Content passed via the `$content` parameter will override content passed via the `@content` directive
+
 ```scss
 @include component($modules: 'foo', $content: (
   'color': red,
   'border-radius': 4px
 ));
 ```
+
+> The map you pass to `$content` will be parsed as [Cell Query Draft](#TODO)
 
 ###### Shorthand
 
@@ -123,6 +125,7 @@ Instead of passing content via the module's `@content` directive, you can option
   'border-radius': 4px
 ));
 ```
+
 Which is equivalent to:
 
 ```sass
@@ -132,32 +135,16 @@ Which is equivalent to:
 }
 ```
 
-Doing this means the properties can be accessed and manipulated internally, for example to prevent duplicates:
-
-```scss
-// Properties will be duplicated in output
-@include component('foo') {
-  color: red;
-  color: blue;
-}
-
-// Properties will not be duplicated in output
-@include component('foo', (
-  'color': red,
-  'color': blue
-));
-```
-
 ### `$sub-component`
 
 <table>
   <tr>
     <td><b>Type</b></td>
-    <td><code>boolean</code></td>
+    <td><code>Boolean</code></td>
   </tr>
   <tr>
     <td><b>Description</b></td>
-    <td>Used for creating <a href="#nested-components">sub-components</a></td>
+    <td>Used for creating <a href="#sub-components">sub-components</a></td>
   </tr>
   <tr>
     <td><b>Default</b></td>
@@ -170,7 +157,7 @@ Doing this means the properties can be accessed and manipulated internally, for 
 <table>
   <tr>
     <td><b>Type</b></td>
-    <td><code>string</code></td>
+    <td><code>String</code></td>
   </tr>
   <tr>
     <td><b>Description</b></td>
@@ -200,22 +187,11 @@ If you want to use a different string to chain components to modules, you can pa
 }
 ```
 
-To globally change the component glue, pass the `$componentGlue` variable before importing Synergy:
+> To globally change the component glue see the [Global Variables](#TODO) page
 
-```scss
-// Set custom component glue
-$componentGlue: '_';
+## Sub-Components
 
-// Import Synergy
-@import "path/to/synergy";
-
-// Modules
-...
-```
-
-## Nested Components
-
-Normally when you nest a component within another component, the nested component will be treated as a component of the parent module. Sometimes you may wish the component to be a *sub-component* of the parent component instead. The `component` mixin accepts a `$sub-component` parameter for such cases.
+Normally when you nest a component within another component, the nested component will be treated as a component of the parent module. Sometimes you may wish the component to be a *sub-component* of the parent component instead. The `component` mixin accepts a `$sub-component` argument for such cases.
 
 ```scss
 @include module('header') {
@@ -243,7 +219,7 @@ Normally when you nest a component within another component, the nested componen
 
 ```css
 .header__user__profile, [class*='header__user__profile-'] {
-    ...
+  ...
 }
 ```
 
@@ -312,13 +288,13 @@ Components work like regular modules, in the sense that you can add modifiers:
 
 ```css
 .header, [class*='header--'] {
-    ...
+  ...
 }
 .header__wrapper, [class*='header__wrapper--'] {
-    ...
+  ...
 }
 [class*='header__wrapper--'][class*='--fullscreen'] {
-    ...
+  ...
 }
 ```
 

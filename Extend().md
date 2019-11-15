@@ -1,7 +1,3 @@
-> This feature/mixin may not work in Sass 4+ because extending compound selectors is no longer allowed. Please see https://github.com/sass/sass/issues/1599.
-
-> [View Real Example](https://git.io/vHDXh) | [View SassDocs](http://esr360.github.io/Synergy/docs/sass/#undefined-mixin-extend)
-
 * [Overview](#overview)
 * [Parameters](#parameters)
 * [Cross-Module Support](#cross-module-support)
@@ -75,7 +71,7 @@ This mixin allows you to extend multiple modifiers into a new, seperate modifer,
 <table>
   <tr>
     <td><b>Type</b></td>
-    <td><code>string</code> | <code>list</code></td>
+    <td><code>String</code> | <code>List</code></td>
   </tr>
   <tr>
     <td><b>Description</b></td>
@@ -94,7 +90,7 @@ This mixin allows you to extend multiple modifiers into a new, seperate modifer,
 <table>
   <tr>
     <td><b>Type</b></td>
-    <td><code>string</code></td>
+    <td><code>String</code></td>
   </tr>
   <tr>
     <td><b>Description</b></td>
@@ -113,7 +109,7 @@ This mixin allows you to extend multiple modifiers into a new, seperate modifer,
 <table>
   <tr>
     <td><b>Type</b></td>
-    <td><code>boolean</code></td>
+    <td><code>Boolean</code></td>
   </tr>
   <tr>
     <td><b>Description</b></td>
@@ -127,7 +123,7 @@ This mixin allows you to extend multiple modifiers into a new, seperate modifer,
 
 ## Cross-Module Support
 
-It is possible to extend the modifiers of one module into another module, as well as to extend an entire module (including its core styles) into another module.
+It is possible to extend just the modifiers of one module into another module, as well as extend an entire module (including its core styles) into another module.
 
 ```scss
 @include module('list') {

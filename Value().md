@@ -1,19 +1,15 @@
-> [View Real Example](https://git.io/vHD1O) | [View SassDocs](http://esr360.github.io/Synergy/docs/sass/#undefined-mixin-value)
-
 * [Overview](#overview)
 * [Parameters](#parameters)
 * [Detailed Example](#example)
 
 ## Overview
 
-> Conditionally apply styles to a module if a defined option is a certain value
+> Conditionally apply styles to a module if the specified option in the module's configuration is a certain value
 
 * Must be used within an [Option](https://github.com/One-Nexus/Cell/wiki/Option()) mixin
 
 ```scss
-@include value($value) {
-  ...    
-}
+@include value($value);
 ```
 
 ## Parameters
@@ -39,70 +35,68 @@
 
 ## Example
 
-You may have a set of styles you wish to use conditionally, and you may wish for these styles to vary depending on the value passed to the option. Let's look at the following example - imagine your website has a side header, and you want to easily change whether it appears on the left or right hand side:
+You may have a set of styles you wish to use conditionally, and you may wish for these styles to vary depending on the value passed to the option. Let's look at the following example - imagine your project has a side header, and you want to easily change whether it appears on the left or right hand side:
 
 ```scss
-@mixin header($custom: ()) {
-  $header: config((
-    'side' : false // 'left' or 'right'
-  ), $custom);
+$config: (
+  'side' : false // 'left' or 'right'
+);
   
-  @include module('header') {
-    @include option('side') {
-      // core side header styles
-      @include value('left') {
-        // left side styles
-      }
-      @include value('right') {
-        // right side styles
-      }
+@include module('header') {
+  @include option('side') {
+    position: absolute;
+    height: 100%;
+    width: 400px;
+
+    @include value('left') {
+      left: 0;
+      right: auto;
+    }
+
+    @include value('right') {
+      right: 0;
+      left: auto;
     }
   }
 }
 ```
 
-```scss
-@include header();
-```
-
-###### CSS Output
+###### CSS Output (with `side` as `false`)
 
 ```css
-[class*='header--'][class*='--side'] {
-  ...
+[class*="header--"][class*="--side"] {
+  position: absolute;
+  height: 100%;
+  width: 400px;
 }
-[class*='header--'][class*='--side'][class*='--left'] {
-  ...
+
+[class*="header--"][class*="--side"][class*="--side"][class*="--left"] {
+  left: 0;
+  right: auto;
 }
-[class*='header--'][class*='--side'][class*='--right'] {
-  ...
+
+[class*="header--"][class*="--side"][class*="--side"][class*="--right"] {
+  right: 0;
+  left: auto;
 }
 ```
 
-And setting the value to `left`:
-
-```scss
-@include header((
-  'side': left
-));
-```
-
-###### CSS Output
+###### CSS Output (with `side` as `left`)
 
 ```css
-.header, [class*='header-'] {
-  ...
+.header, [class*="header--"] {
+  position: absolute;
+  height: 100%;
+  width: 400px;
+  left: 0;
+  right: auto;
 }
-.header, [class*='header--'],
-[class*='header--'][class*='--side'][class*='--left'] {
-  ...
-}
-[class*='header--'][class*='--side'][class*='--right'] {
-  ...
+
+[class*="header--"][class*="--side"][class*="--right"] {
+  right: 0;
+  left: auto;
 }
 ```
-
-The above example inserts an optional set of styles if `side` is set to anything other than **false**. Depending on the value of your option, we can choose to include additional styles by using the `value()` mixin. 
 
 ### Value Modifiers
 
@@ -130,47 +124,4 @@ For clarity, with the `side` option set to either `left` or `right` in the above
 
 ```html
 <div class="header">...</div>
-```
-
-### Getting Creative
-
-In some circumstances, we can achieve the same thing without having to use the `option()` mixin. Consider the above example; "left" and "right" are both also CSS properties, so we can pass the setting's value as a CSS property:
-
-```scss
-@mixin header($custom: ()) {
-  $header: config((
-    'side' : left;
-  ), $custom);
-  
-  @include module('header') {
-    @include option('side') {
-      // Side-Header Styles
-      ...
-      #{this('side')}: 0; // left: 0;
-    }
-  }
-}
-```
-
-The above example is assuming we have a setup where the header's position is controlled via:
-
-* `left: 0;` for a left header
-* `right: 0;` for a right header
-
-### Including Your Module
-
-The module is now ready to be included; to include the module with the default settings you have created, all that's required is:
-
-```scss
-@include header;
-```
-
-To include the header with customised options, this is done like so:
-
-```scss
-@include header((
-  'dark' : true,
-  'side' : left,
-  'top'  : 0
-));
 ```

@@ -1,5 +1,3 @@
-> [View Real Example](https://git.io/vHD1k) | [View SassDocs](http://esr360.github.io/Synergy/docs/sass/#undefined-mixin-option)
-
 * [Overview](#overview)
 * [Parameters](#parameters)
 * [Nested Values](#nested-values)
@@ -12,27 +10,26 @@
 * Must be used within a [configurable module](https://github.com/One-Nexus/Cell/wiki/Module-Configuration)
 
 ```scss
-@include option($option-path...) {
-  ...    
-}
+@include option($option-path...);
 ```
 
 ###### Example
 
 ```scss
-@mixin header($custom: ()) {
-  $header: config((
-    'dark' : false,
-    'top'  : 50px
-  ), $custom);
-  
-  // styles will be applied if 'dark' is set to 'true'
+$config: (
+  'dark' : false,
+  'top'  : 50px
+);
+
+@include module('header') {
   @include option('dark') {
+    // styles will be applied if 'dark' is set to 'true'
+    // or if the 'dark' modifier is applied to the module
     ...   
   }
 
-  // this is the same as doing:
-  @if map-get($header, 'dark') {
+  // this is equivalent to:
+  @if map-get($config, 'dark') {
     ...
   }
 }
@@ -41,26 +38,38 @@
 You can alternatively pass the bool value to your option like so:
 
 ```scss
-@mixin header($custom: ()) {
-  $header: config((
-    'dark':(
-      'enabled': false
-    ),
-    'side':(
-      'enabled': left,
-      'background': black
-    ),
-    'top': 50px
-  ), $custom);
+$config: (
+  'dark':(
+    'enabled': true,
+    'color': #262626
+  ),
+  'top': 50px
+);
 
-  // styles will be applied if ('dark', 'enabled') is set to 'true'
+@include module('header') {
   @include option('dark') {
-    ...   
-  }    
+    // styles will be applied if dark.enabled is set to 'true'
+    // or if the 'dark' modifier is applied to the module
+    background: this('dark', 'color');
+  }
 }
 ```
 
-This allows you to pass other options to the setting.
+Note that the values for the option when passed this way will be [parsed as CQD](#TODO), so the above output could also be achieved with:
+
+```scss
+$config: (
+  'dark':(
+    'enabled': true,
+    'background': #262626
+  ),
+  'top': 50px
+);
+
+@include module('header') {
+  @include option('dark');
+}
+```
 
 ## Parameters
 
@@ -71,7 +80,7 @@ This allows you to pass other options to the setting.
 <table>
   <tr>
     <td><b>Type</b></td>
-    <td><code>arglist</code></td>
+    <td><code>Arglist</code></td>
   </tr>
   <tr>
     <td><b>Description</b></td>
@@ -88,15 +97,15 @@ This allows you to pass other options to the setting.
 It's possible to use the `option` mixin on nested configuration values:
 
 ```scss
-@mixin header($custom: ()) {
-  $header: config((
-    'foo' : (
-      'bar': (
-        'qux': true
-      )
+$config: (
+  'foo' : (
+    'bar': (
+      'qux': true
     )
-  ), $custom);
-  
+  )
+);
+
+@include module('header') {
   // styles will be applied if foo.bar.qux is set to 'true'
   @include option('foo', 'bar', 'qux') {
     ...   
@@ -106,7 +115,7 @@ It's possible to use the `option` mixin on nested configuration values:
 
 ## Option Modifiers
 
-By default, using the `option` mixin will also create a modifier for the setting; so you can apply the styles by adding the modifier to your HTML tag, regardless of the setting's value:
+By default, using the `option` mixin will also create a modifier for the setting (but only if the value is `false`); so you can apply the styles by adding the modifier to your HTML tag, regardless of the setting's value:
 
 ```html
 <div class="header--dark">
@@ -119,26 +128,13 @@ By default, using the `option` mixin will also create a modifier for the setting
 If you are watching your CSS output, you may wish to remove these modifiers (and related selectors) from the generated styles and only use them conditionally. To do so, you can pass the `extendOptions` option to your module's config, and set it to **false**:
 
 ```scss
-@mixin header($custom: ()) {
-  $header: config((
-    'extendOptions': false,
-    'dark' : false,
-    'top'  : 50px
-  ), $custom);
-  
-  ...
-}
-```
+$config: (
+  'extendOptions': false,
+  'dark' : false,
+  'top'  : 50px
+);
 
-To set this option globally for all modules, use the `$extendOptions` variable before importing your modules:
-
-```scss
-// Disable creation of modifiers for module settings
-$extendOptions : false;
-
-// Import Synergy
-@import "path/to/synergy"
-
-// Your Modules
 ...
 ```
+
+> To globally change this value, see the [Global Variables](#TODO) page

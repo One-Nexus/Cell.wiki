@@ -4,12 +4,10 @@
 
 ## Overview
 
-The `wrapper()` mixin allows you to wrap a module within a wrapper *element*. This element acts as a Cell module, and is passed a modifier corresponding to the name of the wrapped module.
+The `wrapper()` mixin allows you to wrap a module (or a collection of the same module) within a wrapper *element*. This element acts as a Cell module, and is passed a modifier corresponding to the name of the wrapped module.
 
 ```scss
-@include wrapper($namespace) {
-  ...
-}
+@include wrapper($namespace);
 ```
 
 ###### Example

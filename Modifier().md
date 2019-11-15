@@ -1,8 +1,8 @@
-> [View Real Example](https://git.io/vHDXx) | [View SassDocs](http://esr360.github.io/Synergy/docs/sass/#undefined-mixin-modifier)
-
 * [Overview](#overview)
 * [Parameters](#parameters)
 * [Nested Modifiers](#nested-modifiers)
+
+> This mixin is part of the [Cell Query Draft](#TODO)
 
 ## Overview
 
@@ -11,17 +11,13 @@
 * Must be used within a [`Module`](https://github.com/One-Nexus/Cell/wiki/Module()) or [`Component`](https://github.com/One-Nexus/Cell/wiki/Component()) mixin
 
 ```scss
-@include modifier($modifiers, $special, $glue) {
-  ...    
-}
+@include modifier($modifiers, $special, $glue);
 ```
 
 ###### Alias
 
 ```scss
-@include is($args...) {
-  ...    
-}
+@include is($args...);
 ```
 
 ###### Example
@@ -88,7 +84,7 @@ However, the above markup (traditional BEM) would still be compatible with Cell 
 <table>
   <tr>
     <td><b>Type</b></td>
-    <td><code>string</code> | <code>list</code></td>
+    <td><code>String</code> | <code>List</code></td>
   </tr>
   <tr>
     <td><b>Description</b></td>
@@ -99,6 +95,8 @@ However, the above markup (traditional BEM) would still be compatible with Cell 
     <td><code>undefined</code></td>
   </tr>
 </table>
+
+#### Multple Modifiers
 
 `$modifiers` is usually a single value (a string) but can also be a list, eg. `('small', 'large')`, should you wish to apply styles to more than one modifier. For such instances, an alias mixin of `modifiers()` is available:
 
@@ -194,18 +192,7 @@ If you want to use a different string to chain modifiers to modules/components, 
 }
 ```
 
-To globally change the modifier glue, pass the `$modifierGlue` variable before including your modules.
-
-```scss
-// Set custom modifier glue
-$modifierGlue: '-';
-
-// Import Synergy
-@import "path/to/synergy";
-
-// Modules
-...
-```
+> To globally change the modifier glue see the [Global Variables](#TODO) page
 
 ## Nested Modifiers
 

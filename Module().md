@@ -1,36 +1,44 @@
-> [View Real Example](https://git.io/vHDX7) | [View SassDocs](http://esr360.github.io/Synergy/docs/sass/#undefined-mixin-module)
-
 * [Overview](#overview)
 * [Parameters](#parameters)
 * [Nested Modules](#nested-modules)
 
-## Overview
+> This mixin is part of the [Cell Query Draft](#TODO)
 
-> [Learn more](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#modules) about modules
+## Overview
 
 The `module()` mixin is what generates the selectors for your module.
 
 ```scss
-@include module($modules) {
-  ...
-};
+@include module($modules, $content);
 ```
 
 > Unlock more power of modules by [making them configurable](https://github.com/One-Nexus/Cell/wiki/Module-Configuration)
+
+###### Example
+
+```html
+<div class="header">...</div>
+```
+
+```scss
+@include module('header') {
+  ... 
+}
+```
 
 > [Learn how to add modifiers](https://github.com/One-Nexus/Cell/wiki/Modifier()) to a module
 
 ## Parameters
 
 * [`$modules`](#modules)
-* [`$content`](#modules)
+* [`$content`](#content)
 
 ### `$modules`
 
 <table>
   <tr>
     <td><b>Type</b></td>
-    <td><code>string</code> | <code>list</code></td>
+    <td><code>String</code> | <code>List</code></td>
   </tr>
   <tr>
     <td><b>Description</b></td>
@@ -48,19 +56,19 @@ The `module()` mixin is what generates the selectors for your module.
 }
 ```
 
-If `$modules` is not defined, it will look for a `name` value in your module's config. This is an alternative way of using the `module()` mixin:
+If `$modules` is not defined, it will look for a `name` value in the module's config. [This is an alternative way of using the `module()` mixin](#TODO):
 
 ```scss
-@mixin header($custom: ()) {
-  $header: config((
-    'name' : 'header'
-  ), $custom);
-  
-  @include module {
-    ...   
-  }
+$config: (
+  'name' : 'header'
+);
+
+@include module {
+  ...   
 }
 ```
+
+#### Style Multiple Modules Simultaneously
 
 `$modules` is usually a single value (a string) but can also be a list, eg. `('header', 'footer')`, should you wish to apply styles to more than one module. For such instances, an alias mixin of `modules()` is available:
 
@@ -75,17 +83,21 @@ If `$modules` is not defined, it will look for a `name` value in your module's c
 <table>
   <tr>
     <td><b>Type</b></td>
-    <td><code>map</code></td>
+    <td><code>Map</code></td>
   </tr>
   <tr>
     <td><b>Description</b></td>
-    <td>[optional] pass a <a href="https://github.com/One-Nexus/Cell/wiki/Module-Configuration#pass-custom-css-to-modules">configuration map</a> from which to generate CSS for the module</td>
+    <td>[optional] pass a <a href="https://github.com/One-Nexus/Cell/wiki/Module-Configuration#style-modulescomponents-using-configuration">CQD map</a> from which to generate CSS for the module(s)</td>
   </tr>
   <tr>
     <td><b>Default</b></td>
     <td><code>()</code></td>
   </tr>
 </table>
+
+Instead of passing content via the module's `@content` directive, you can optionally/additionally pass content via the `$content` parameter:
+
+> Content passed via the `$content` parameter will override content passed via the `@content` directive
 
 ```scss
 @include module('header', (
@@ -94,24 +106,24 @@ If `$modules` is not defined, it will look for a `name` value in your module's c
 ));
 ```
 
-###### With Regular Content
+> The map you pass to `$content` will be parsed as [Cell Query Draft](#TODO)
 
-The `module` mixin can still accept a `content` directive when passing the `content` parameter, which will take precedence:
+###### With Regular Content
 
 ```scss
 @include module('header', (
-  'display': block,
+  // this will take precedence
+  'display': flex,
   ...
 )) {
-  // this will take precedence
-  display: flex;
+  display: block;
   ...
 }
 ```
 
 ###### With Components/Modifiers
 
-> ...as documented by the [Module Configuration](https://github.com/One-Nexus/Cell/wiki/Module-Configuration) page
+> ...as documented by the [Cell Query Draft](#TODO) page
 
 ```sass
 @include module('accordion', (
@@ -150,8 +162,20 @@ It is possible to nest modules within one another:
 ###### CSS Output
 
 ```css
-.header .button, .header [class*='button--'],
-[class*='header--'] .button, [class*='header--'] [class*='button--'] {
+.header .button, 
+.header [class*='button--'],
+[class*='header--'] .button, 
+[class*='header--'] [class*='button--'] {
   ...
+}
+```
+
+Note that the same thing could be achieved from within the `button` module using the [Context](#TODO) mixin:
+
+```scss
+@include module('button') {
+  @include context('header') {
+    ...
+  }
 }
 ```

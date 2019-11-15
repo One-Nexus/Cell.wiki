@@ -117,15 +117,15 @@ $config: (
 
 Internally Cell has a powerful utility mixin called [`get-css-from-map`](#TODO). This mixin can accept a Sass map and invoke standard Cell mixins like [`modifier()`](https://github.com/One-Nexus/Cell/wiki/Modifier()), [`component()`](https://github.com/One-Nexus/Cell/wiki/Component()), [`sub-component()`](https://github.com/One-Nexus/Cell/wiki/Component()#nested-components), [`hover()`](https://github.com/One-Nexus/Cell/wiki/Pseudo-State()#hover) and [`context()`](https://github.com/One-Nexus/Cell/wiki/Context()), depending on the keys within the map.
 
-This mixin gets invoked internally whenever the `module()` mixin is invoked, just before the `@content` directive is called, like so:
+This mixin gets invoked internally whenever the `module()` mixin is invoked, just after the `@content` directive is called, like so:
 
 ```scss
   ...
 
-  @include get-css-from-map($config);
-
   // The internal `content` directive of the `module()` mixin
   @content;
+
+  @include get-css-from-map($config);
 }
 ```
 
