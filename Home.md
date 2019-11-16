@@ -205,7 +205,7 @@ export default (theme) => ({
 
 > Checkout the [Using with React](#TODO) page for full documentation
 
-Using Cell with React can be as simple as configuring your Webpack to use [Sass-Loader](https://github.com/webpack-contrib/sass-loader). See the how the below accordion component can be styled by importing the corresponding Cell module (`styles.scss`).
+Using Cell with React can be as simple as configuring your Webpack to use [Sass-Loader](https://github.com/webpack-contrib/sass-loader). See how the below accordion component can be styled by importing the corresponding Cell module (`styles.scss`).
 
 ###### modules/Accordion/index.js
 
@@ -267,6 +267,8 @@ const Accordion = ({ panels, ...props }) => {
 
 export default Accordion;
 ```
+
+This solution offers all the practical benefits of scoped styling (thanks to the underlying Cell/BEM naming convention) without any of the uglyness that BEM usually brings, and without any of the overhead that CSS-in-JS techniques (and actual *scoping*) bring, keeping everything clean and tidy.
 
 ## Useful Wiki Pages
 
