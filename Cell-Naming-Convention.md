@@ -3,7 +3,7 @@ The naming convention as required by your markup/HTML when using by Cell is a va
 * Blocks are called *Modules*
 * Elements are called *Components*
 * Modules and Components do not need separate classes for modifiers
-* Cell has [*Sub-Components*](#TODO)
+* Cell has [*Sub-Components*](https://github.com/One-Nexus/Cell/wiki/Component()#sub-components)
 
 ###### BEM
 
@@ -25,4 +25,4 @@ The naming convention as required by your markup/HTML when using by Cell is a va
 
 ###### Next steps...
 
-Checkout the [Creating a Module](#TODO) page.
+Checkout the [Creating a Module](https://github.com/One-Nexus/Cell/wiki/Creating-a-Module) page.

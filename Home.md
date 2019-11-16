@@ -15,7 +15,7 @@
 
 ## Overview
 
-Cell is used for styling DOM elements that follow the [Synergy naming convention](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Synergy-Values#synergy-naming-convention) (which is practically identical to [BEM](http://getbem.com/)).
+Cell is used for styling DOM elements that follow the [Cell naming convention](https://github.com/One-Nexus/Cell/wiki/Cell-Naming-Convention) (which is almost identical to [BEM](http://getbem.com/)).
 
 > [Learn how to integrate with React components](https://github.com/One-Nexus/Cell/wiki/Creating-a-Module#interface-react---jsx)
 
@@ -119,6 +119,8 @@ If you are using Node Sass, you can import the library anywhere using:
 
 Cell can be used with JavaScript, for things like [theming](#TODO) and [module configuration](#TODO).
 
+> [Using React?](#TODO)
+
 ### Example
 
 ```
@@ -181,8 +183,6 @@ export default (theme) => ({
 
 ###### CSS Output
 
-> Note that `background` is output to CSS despite not being hard-coded inside `styles.scss` - this is because configuration properties that correspond to CSS properties can be automatically parsed as CSS - read the [Cell Query Draft page](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft) to learn more
-
 ```css
 .myModule, [class*="myModule--"] {
   background: #00d4ff;
@@ -197,10 +197,83 @@ export default (theme) => ({
 }
 ```
 
+> Note that `background` is output to CSS despite not being hard-coded inside `styles.scss` - this is because configuration properties that correspond to CSS properties can be automatically parsed as CSS - read the [Cell Query Draft page](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft) to learn more
+
+> Read the [JavaScript Configuration page](https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration) for setup instructions and more information
+
+## Using with React
+
+> Checkout the [Using with React](#TODO) page for full documentation
+
+Using Cell with React can be as simple as setting up your Webpack with [Sass-Loader](https://github.com/webpack-contrib/sass-loader). See the how the below accordion component can be styled by importing the corresponding Cell module (`styles.scss`).
+
+###### modules/Accordion/index.js
+
+```js
+import React, { useState } from 'react';
+import './styles.scss';
+
+const Accordion = ({ panels, ...props }) => {
+  const [activeIndex, toggle] = useState(0);
+
+  return (
+    <div className='accordion' { ...props }>
+      {panels.map(({ heading, content }, index) => (
+        <div className={activeIndex === index ? 'accordion__panel--active' : 'accordion__panel'}>
+          <div className='accordion__heading' onClick={() => toggle(index)}>
+            {heading}
+          </div>
+
+          <div className='accordion__content'>
+            {content}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default Accordion;
+```
+
+### Using with Lucid (React Library)
+
+[Lucid](https://github.com/One-Nexus/Lucid) is a React library for working with the Cell/BEM naming convention. If using Lucid, the above React component could be rewritten as:
+
+```js
+import React, { useState } from 'react';
+import { Module, Component } from '@onenexus/lucid';
+import './styles';
+
+const Accordion = ({ panels, ...props }) => {
+  const [activeIndex, toggle] = useState(0);
+
+  return (
+    <Module name='accordion' { ...props }>
+      {panels.map(({ heading, content }, index) => (
+        <Component name='panel' active={activeIndex === index}>
+          <Component name='heading' onClick={() => toggle(index)}>
+            {heading}
+          </Component>
+
+          <Component name='content'>
+            {content}
+          </Component>
+        </Component>
+      ))}
+    </Module>
+  );
+}
+
+export default Accordion;
+```
+
 ## Useful Wiki Pages
 
 * [Creating a Cell Module](#TODO)
+* [Module Configuration](#TODO)
 * [Theming](#TODO)
+* [Cell Query Draft (CQD)](#TODO)
 * [Using with React](#TODO)
 
 ## Mixins

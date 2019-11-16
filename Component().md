@@ -1,6 +1,6 @@
 * [Overview](#overview)
 * [Parameters](#parameters)
-* [Sub-Components](#nested-components)
+* [Sub-Components](#sub-components)
 * [Add Modifiers](#add-modifiers)
 * [Style All Components](#style-all-components)
 
