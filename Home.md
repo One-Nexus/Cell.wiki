@@ -205,11 +205,11 @@ export default (theme) => ({
 
 > Checkout the [Using with React](#TODO) page for full documentation
 
-Using Cell with React can be as simple as setting up your Webpack with [Sass-Loader](https://github.com/webpack-contrib/sass-loader). See the how the below accordion component can be styled by importing the corresponding Cell module (`styles.scss`).
+Using Cell with React can be as simple as configuring your Webpack to use [Sass-Loader](https://github.com/webpack-contrib/sass-loader). See the how the below accordion component can be styled by importing the corresponding Cell module (`styles.scss`).
 
 ###### modules/Accordion/index.js
 
-```js
+```jsx
 import React, { useState } from 'react';
 import './styles.scss';
 
@@ -240,7 +240,7 @@ export default Accordion;
 
 [Lucid](https://github.com/One-Nexus/Lucid) is a React library for working with the Cell/BEM naming convention. If using Lucid, the above React component could be rewritten as:
 
-```js
+```jsx
 import React, { useState } from 'react';
 import { Module, Component } from '@onenexus/lucid';
 import './styles';
