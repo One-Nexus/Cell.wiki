@@ -8,4 +8,11 @@
 
 ----
 
+<a href="https://twitter.com/ESR360">
+    <img src="http://edmundreed.com/assets/images/twitter.gif?v=1" width="250px" />
+</a>
+<a href="https://github.com/ESR360">
+    <img src="http://edmundreed.com/assets/images/github.gif?v=1" width="250px" />
+</a>
+
 ![Cell](https://miro.medium.com/max/2560/1*wRSgOfWSZ7bg4G4IHuFqDg.png)
