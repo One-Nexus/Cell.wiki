@@ -1,4 +1,4 @@
-## Useful Pages
+### Useful Pages
 
 * [Creating a Cell Module](https://github.com/One-Nexus/Cell/wiki/Creating-a-Module)
 * [Module Configuration](https://github.com/One-Nexus/Cell/wiki/Module-Configuration)
