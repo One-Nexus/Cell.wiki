@@ -314,7 +314,7 @@ Cell comes with the following mixins to help create and structure your modules i
 
 ## Utility Functions
 
-* [Config](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#config)
+* [Create Config](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#create-config)
 * [Enabled](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#enabled)
 * [Value Enabled](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#value-enabled)
 * [Option](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#option)

@@ -1,4 +1,4 @@
-* [config](#config)
+* [create-config](#create-config)
 * [enabled](#enabled)
 * [value-enabled](#value-enabled)
 * [option](#option)
@@ -6,11 +6,11 @@
 * [this](#this)
 * [theme](#theme)
 
-## Config
+## Create-Config
 
 > Used to merge a module's default configuration with any custom configuration
 
-```sass
+```scss
 create-config($defaults, $custom, $parser)
 ```
 
@@ -45,7 +45,7 @@ create-config($defaults, $custom, $parser)
 
 This function will be invoked on the resultant merged map of `$map-old` and `$map-new` like so:
 
-```sass
+```scss
 call(get-function($parser), $map-merged)
 ```
 
@@ -102,7 +102,7 @@ This is useful to act as an effective `middleware` for your configuration, shoul
 
 > Return a CSS property if the passed option is determined to be enabled
 
-```sass
+```scss
 enabled($option, $true-value, $false-value)
 ```
 
@@ -110,7 +110,7 @@ The value will be determined to be enabled if:
 
 * The value evaluates to a `truthy` value - unless the value is a map which contains an `enabled` key that evaluates to a `falsey` value
 
-> This function will only work if [`create-config()`](#config) has been called within the module (or if you have manually created a local `$config` map)
+> This function will only work if [`create-config()`](#create-config) has been called within the module (or if you have manually created a local `$config` map)
 
 <table class="table">
   <thead>
@@ -166,7 +166,7 @@ The value will be determined to be enabled if:
 
 > Determine if a passed value should be considered 'enabled'
 
-```sass
+```scss
 value-enabled($value)
 ```
 
@@ -220,7 +220,7 @@ The value will be determined to be enabled if:
 
 > This is an alias function for [map-get-deep](https://esr360.github.io/Sass-Boost/#undefined-function-map-get-deep)
 
-```sass
+```scss
 option($args...)
 ```
 
@@ -279,7 +279,7 @@ This is useful for retrieving config from other modules whose configuration is g
 
 > Get a value from the module's configuration
 
-```sass
+```scss
 this($options...)
 ```
 
@@ -308,7 +308,7 @@ This is similar to the `option()` function except you don't need to pass the fir
 
 > Get a value from $theme if it exists
 
-```sass
+```scss
 theme($options...)
 ```
 
