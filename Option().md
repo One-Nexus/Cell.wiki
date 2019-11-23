@@ -55,7 +55,7 @@ $config: (
 }
 ```
 
-Note that the values for the option when passed this way will be [parsed as CQD](#TODO), so the above output could also be achieved with:
+Note that the values for the option when passed this way will be [parsed as CQD](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft), so the above output could also be achieved with:
 
 ```scss
 $config: (
@@ -137,4 +137,4 @@ $config: (
 ...
 ```
 
-> To globally change this value, see the [Global Variables](#TODO) page
+> To globally change this value, see the [Global Variables](https://github.com/One-Nexus/Cell/wiki/Global-Variables#extendoptions) page

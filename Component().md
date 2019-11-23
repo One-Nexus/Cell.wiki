@@ -4,7 +4,7 @@
 * [Add Modifiers](#add-modifiers)
 * [Style All Components](#style-all-components)
 
-> This mixin is part of the [Cell Query Draft](#TODO)
+> This mixin is part of the [Cell Query Draft](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft#component-mixin)
 
 ## Overview
 
@@ -115,7 +115,7 @@ Instead of passing content via the module's `@content` directive, you can option
 ));
 ```
 
-> The map you pass to `$content` will be parsed as [Cell Query Draft](#TODO)
+> The map you pass to `$content` will be parsed as [Cell Query Draft](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft)
 
 ###### Shorthand
 
@@ -187,7 +187,7 @@ If you want to use a different string to chain components to modules, you can pa
 }
 ```
 
-> To globally change the component glue see the [Global Variables](#TODO) page
+> To globally change the component glue see the [Global Variables](https://github.com/One-Nexus/Cell/wiki/Global-Variables) page
 
 ## Sub-Components
 

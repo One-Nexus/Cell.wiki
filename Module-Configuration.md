@@ -37,7 +37,7 @@ $config: (
 }
 ```
 
-This variable will be looked up every time the [`module()` mixin](https://github.com/One-Nexus/Cell/wiki/Module()) is invoked/included, so it's important that at the point of invoking `module()`, the `$config` variable has all the final values required by your module instance. This is good to keep in mind when using [theming](https://github.com/One-Nexus/Cell/wiki/Theming), where you may need to merge values from your theme/some other source (if you were using [JavaScript/JSON for configuration](#TODO) and [theming](#TODO), this would be handled automatically):
+This variable will be looked up every time the [`module()` mixin](https://github.com/One-Nexus/Cell/wiki/Module()) is invoked/included, so it's important that at the point of invoking `module()`, the `$config` variable has all the final values required by your module instance. This is good to keep in mind when using [theming](https://github.com/One-Nexus/Cell/wiki/Theming), where you may need to merge values from your theme/some other source (if you were using [JavaScript/JSON for configuration](https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration) and [theming](https://github.com/One-Nexus/Cell/wiki/Theming), this would be handled automatically):
 
 ```scss
 $anotherSource: (
@@ -56,7 +56,7 @@ $config: map-merge-deep(
 
 ### Accessing Configuration From Inside Modules
 
-Cell provides the [`this()`](#TODO) utility function which is used for retreiving values from configuration. You can also use the `map-get()` or `map-get-deep()` functions to retreive a value from `$config`:
+Cell provides the [`this()`](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#this) utility function which is used for retreiving values from configuration. You can also use the `map-get()` or `map-get-deep()` functions to retreive a value from `$config`:
 
 ###### Inside Your Module
 
@@ -74,7 +74,7 @@ font-size: this('size')
 
 Depending on your workflow and how you intend to use Cell, the `$config` map can either be created manually or automatically. 
 
-If you want to [use JavaScript/JSON for configuration](https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration), the `$config` variable will be created automatically using the values from your JavaScript/JSON. Otherwise, the variable can be created by calling the [`config()` utility function](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#config) when creating a [Module Mixin](#TODO).
+If you want to [use JavaScript/JSON for configuration](https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration), the `$config` variable will be created automatically using the values from your JavaScript/JSON. Otherwise, the variable can be created by calling the [`create-config()` utility function](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#config) when creating a [Module Mixin](https://github.com/One-Nexus/Cell/wiki/Creating-a-Module#creating-a-module-mixin).
 
 For all other advanced scenarios, the variable can be created manually.
 
@@ -115,7 +115,7 @@ $config: (
 
 ### Style modules/components using configuration
 
-Internally Cell has a powerful utility mixin called [`get-css-from-map`](#TODO). This mixin can accept a Sass map and invoke standard Cell mixins like [`modifier()`](https://github.com/One-Nexus/Cell/wiki/Modifier()), [`component()`](https://github.com/One-Nexus/Cell/wiki/Component()), [`sub-component()`](https://github.com/One-Nexus/Cell/wiki/Component()#nested-components), [`hover()`](https://github.com/One-Nexus/Cell/wiki/Pseudo-State()#hover) and [`context()`](https://github.com/One-Nexus/Cell/wiki/Context()), depending on the keys within the map.
+Internally Cell has a powerful utility mixin called [`get-css-from-map`](https://one-nexus.github.io/Cell/sass/#mixin-get-css-from-map). This mixin can accept a Sass map and invoke standard Cell mixins like [`modifier()`](https://github.com/One-Nexus/Cell/wiki/Modifier()), [`component()`](https://github.com/One-Nexus/Cell/wiki/Component()), [`sub-component()`](https://github.com/One-Nexus/Cell/wiki/Component()#nested-components), [`hover()`](https://github.com/One-Nexus/Cell/wiki/Pseudo-State()#hover) and [`context()`](https://github.com/One-Nexus/Cell/wiki/Context()), depending on the keys within the map.
 
 This mixin gets invoked internally whenever the `module()` mixin is invoked, just after the `@content` directive is called, like so:
 
@@ -131,7 +131,7 @@ This mixin gets invoked internally whenever the `module()` mixin is invoked, jus
 
 This means if your configuration contains keys which Cell can infer behaviour from, and the corresponding value of each key is a map that contains either more keywords and/or CSS property names, then an appropriate Cell mixin will be invoked, writing new styles to the output.
 
-> To learn more about which mixins can be invoked and how to invoke them using keywords, see the [Cell Query Draft](#TODO) page
+> To learn more about which mixins can be invoked and how to invoke them using keywords, see the [Cell Query Draft](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft) page
 
 ### Configure internal Cell dynamics
 

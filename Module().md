@@ -2,7 +2,7 @@
 * [Parameters](#parameters)
 * [Nested Modules](#nested-modules)
 
-> This mixin is part of the [Cell Query Draft](#TODO)
+> This mixin is part of the [Cell Query Draft](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft)
 
 ## Overview
 
@@ -56,7 +56,7 @@ The `module()` mixin is what generates the selectors for your module.
 }
 ```
 
-If `$modules` is not defined, it will look for a `name` value in the module's config. [This is an alternative way of using the `module()` mixin](#TODO):
+If `$modules` is not defined, it will look for a `name` value in the module's config. This is an alternative way of using the `module()` mixin:
 
 ```scss
 $config: (
@@ -106,7 +106,7 @@ Instead of passing content via the module's `@content` directive, you can option
 ));
 ```
 
-> The map you pass to `$content` will be parsed as [Cell Query Draft](#TODO)
+> The map you pass to `$content` will be parsed as [Cell Query Draft](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft)
 
 ###### With Regular Content
 
@@ -123,7 +123,7 @@ Instead of passing content via the module's `@content` directive, you can option
 
 ###### With Components/Modifiers
 
-> ...as documented by the [Cell Query Draft](#TODO) page
+> ...as documented by the [Cell Query Draft](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft) page
 
 ```sass
 @include module('accordion', (
@@ -170,7 +170,7 @@ It is possible to nest modules within one another:
 }
 ```
 
-Note that the same thing could be achieved from within the `button` module using the [Context](#TODO) mixin:
+Note that the same thing could be achieved from within the `button` module using the [Context](https://github.com/One-Nexus/Cell/wiki/Context()) mixin:
 
 ```scss
 @include module('button') {

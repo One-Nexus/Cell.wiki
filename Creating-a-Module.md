@@ -1,10 +1,10 @@
 ## Naming Convention (HTML/CSS)
 
-Please read the [Cell Naming Convention](#TODO) page for full context before reading this guide.
+Please read the [Cell Naming Convention](https://github.com/One-Nexus/Cell/wiki/Cell-Naming-Convention) page for full context before reading this guide.
 
 ## Basic Usage
 
-To generate styles for a module, simply call the [Module](#TODO) mixin with your desired arguments.
+To generate styles for a module, simply call the [Module](https://github.com/One-Nexus/Cell/wiki/Module()) mixin with your desired arguments.
 
 ```scss
 @include module('button') {
@@ -58,7 +58,7 @@ To generate styles for a module, simply call the [Module](#TODO) mixin with your
 
 ### Sub-Components
 
-[As with BEM, nesting Components can be confusing, awkward, and complex](https://stackoverflow.com/questions/22566179/bem-block-naming-nesting), and should be avoided where possible. However, it is possible by using the [`sub-component()` mixin](#TODO).
+[As with BEM, nesting Components can be confusing, awkward, and complex](https://stackoverflow.com/questions/22566179/bem-block-naming-nesting), and should be avoided where possible. However, it is possible by using the [`sub-component()` mixin](https://github.com/One-Nexus/Cell/wiki/Component()#sub-components).
 
 Take the following example of a Cell Sub-Component:
 
@@ -111,7 +111,7 @@ In this particular exmaple, the recommendation would probably be to make `menu` 
 
 ## Modifiers
 
-Modifiers can be added to modules, components and sub-components, and can be created by using the [Modifier or Is](#TODO) mixins.
+Modifiers can be added to modules, components and sub-components, and can be created by using the [Modifier/Is](https://github.com/One-Nexus/Cell/wiki/Modifier()) mixins.
 
 ```scss
 @include module('header') {
@@ -209,7 +209,7 @@ Consider a project with separate `header` and `menu` modules. We may wish to app
 
 ###### Using Context (inside `menu.scss`)
 
-> See the [Context](#TODO) mixin for more information
+> See the [Context](https://github.com/One-Nexus/Cell/wiki/Context()) mixin for more information
 
 ```scss
 @include module('menu') {
@@ -248,11 +248,11 @@ Consider a project with separate `header` and `menu` modules. We may wish to app
 
 ## Creating a Module Mixin
 
-In case you need to call a module multiple times with different [configurations](#TODO) to generate separate sets of CSS, you can create your module within a mixin.
+In case you need to call a module multiple times with different [configurations](https://github.com/One-Nexus/Cell/wiki/Module-Configuration) to generate separate sets of CSS, you can create your module within a mixin.
 
-> Note that if you use [JavaScript for theming and configuration](#TODO) this section will likely not apply to you, otherwise the approach outlined in this section is recommended
+> Note that if you use [JavaScript for theming and configuration](https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration) this section will likely not apply to you, otherwise the approach outlined in this section is recommended
 
-First let's take a base module with some configuration as an example (read the [Module Configuration](#TODO) page for more information):
+First let's take a base module with some configuration as an example (read the [Module Configuration](https://github.com/One-Nexus/Cell/wiki/Module-Configuration) page for more information):
 
 > [Configuraton properties which correspond to CSS properties (e.g. `font-size` and `background-color`) do not need to be hard coded into the module's source](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft#introduction)
 
@@ -274,12 +274,12 @@ Let's say we want to use the core of this module to create two different modules
 
 * Wrapping the above code in a mixin
 * Passing a `$custom` parameter to the mixin
-* Calling the [`config()` utility function](#TODO) passing the module's default configuration and the `$custom` argument 
+* Calling the [`create-config()` utility function](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#create-config) passing the module's default configuration and the `$custom` argument 
 * ...and assiging the result to the `$config` variable
 
 ```scss
 @mixin myModule($custom: ()) {
-  $config: config((
+  $config: create-config((
     'name': 'myModule',
     'font-size': 20px,
     'background-color': #0155a0
@@ -337,9 +337,9 @@ To call the module with a different configuration set, pass the new values when 
 
 ### Use With Theming
 
-This is useful when using [themes](#TODO), as you can store new configuration for a module inside your theme and pass it when calling the module mixin:
+This is useful when using [themes](https://github.com/One-Nexus/Cell/wiki/Theming), as you can store new configuration for a module inside your theme and pass it when calling the module mixin:
 
-> See the [`theme()` utility function](#TODO) for more information
+> See the [`theme()` utility function](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#theme) for more information
 
 ###### themes/myTheme.scss
 
@@ -359,7 +359,7 @@ $theme: (
 
 ```scss
 @mixin myModule($custom: ()) {
-  $config: config((
+  $config: create-config((
     'name': 'myModule',
     'font-size': 20px,
     'background-color': #0155a0

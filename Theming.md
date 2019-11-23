@@ -7,11 +7,11 @@ Theming is a generalised concept in web design/development. When using Cell, we 
 
 Cell doesn't like to make too many assumptions about how your theme may ultimately exist. Cell's goal is to let you use your existing theme(s) to style your Cell modules. You can of course also use plain Sass for your themes.
 
-If you use JavaScript for theming, Cell will ultimately convert your theme to a Sass map and expose it to your Sass under the `$theme` variable ([learn more](#TODO)). This variable is never looked up internally by Cell, but it can be accessed by your custom Cell modules.
+If you use JavaScript for theming, Cell will ultimately convert your theme to a Sass map and expose it to your Sass under the `$theme` variable. This variable is never looked up internally by Cell, but it can be accessed by your custom Cell modules.
 
 ### Access Theme From Inside Modules
 
-Cell provides the [`theme()`](#TODO) utility function which is used for retreiving values from the theme. You can also use the `map-get()` or `map-get-deep()` functions to rereive a value from `$theme`:
+Cell provides the [`theme()`](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#theme) utility function which is used for retreiving values from the theme. You can also use the `map-get()` or `map-get-deep()` functions to rereive a value from `$theme`:
 
 ###### Inside Your Module
 
@@ -27,9 +27,9 @@ font-size: map-get-deep($theme, 'colors', 'primary');
 
 ## Style individual modules
 
-Thanks to the [Cell Query Draft (CQD)](#TODO), you can write to CSS from configuration. This means we can store CQD configuration within a theme, and [merge it into a module's configuration later](#TODO).
+Thanks to the [Cell Query Draft (CQD)](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft), you can write to CSS from configuration. This means we can store CQD configuration within a theme, and [merge it into a module's configuration later](https://github.com/One-Nexus/Cell/wiki/Module-Configuration).
 
-> It's important to only include [cosmetic CSS properties](#TODO) in themes; manipulating layout properties with themes breaks theme semantics
+> It's important to only include [cosmetic CSS properties](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft#introduction) in themes; manipulating layout properties with themes breaks theme semantics
 
 In order to do this, your theme should have a `modules` property which stores your modules' _CQD_ configuration (as well as any normal configuration for your module(s)):
 
@@ -69,7 +69,7 @@ export default {
 }
 ```
 
-Thanks to the [Cell Query Draft (CQD)](#TODO), when the above theme is applied it would write the following to CSS:
+Thanks to the [Cell Query Draft (CQD)](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft), when the above theme is applied it would write the following to CSS:
 
 ```css
 .myModule, [class*="myModule--"] {
@@ -78,11 +78,11 @@ Thanks to the [Cell Query Draft (CQD)](#TODO), when the above theme is applied i
 }
 ```
 
-> Note that including CQD configuration within a theme alone does not write to CSS, it must be merged into the [module's configuration](#TODO) (which is done automatically if using JavaScript themes and configuration)
+> Note that including CQD configuration within a theme alone does not write to CSS, it must be merged into the [module's configuration](https://github.com/One-Nexus/Cell/wiki/Module-Configuration) (which is done automatically if using JavaScript themes and configuration)
 
 ## Sass Themes
 
-> It's possible (and encouraged) to [use JavaScript for theming](#TODO) instead
+> It's possible (and encouraged) to [use JavaScript for theming](#javascriptjson-themesDO) instead
 
 As Cell is a Sass library, the easiest (but least practical) way for a theme to exist is as a [Sass map](https://sass-lang.com/documentation/values/maps).
 
@@ -120,8 +120,8 @@ $default: (
 // Custom module configuration from theme using `theme()` utility
 $custom: theme('modules', 'myModule');
 
-// Merge $default and $custom using `config()` utility
-$config: config($default, $custom);
+// Merge $default and $custom using `create-config()` utility
+$config: create-config($default, $custom);
 
 // Create module styles
 @include module {
@@ -129,7 +129,7 @@ $config: config($default, $custom);
 }
 ```
 
-> See the [`theme()`](#TODO) and [`config()`](#TODO) utility functions for more information
+> See the [`theme()`](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#theme) and [`create-config()`](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#create-config) utility functions for more information
 
 ### Dynamically Evaluating Properties/Accessing Theme Values From Within Theme
 
@@ -151,7 +151,7 @@ $theme: (
 );
 ```
 
-> See the [`theme()`](#TODO) utility function for more information
+> See the [`theme()`](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#theme) utility function for more information
 
 This will unfortunatly error as `undefined variable: $theme`. It's possible to achieve this by dynamically evaluating properties later on. So we can pass a reference to the `theme` function along with our desired arguments, and have Cell evaluate it later when it's needed:
 
@@ -169,7 +169,7 @@ $theme: (
 );
 ```
 
-When the above `myModule` map is inevitably [passed to the `config()` utility](#TODO), the `('theme', ('colors', 'secondary'))` value will be treated as a function and executed like so:
+When the above `myModule` map is inevitably [passed to the `create-config()` utility](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#create-config), the `('theme', ('colors', 'secondary'))` value will be treated as a function and executed like so:
 
 * The first item in the list (if it is a string and a function exists with the same name) will be passed to a [`get-function()`](https://sass-lang.com/documentation/modules/meta#get-function) call
 * This in turn will be passed as the first argument of a [`call()`](https://sass-lang.com/documentation/modules/meta#call) call
@@ -183,9 +183,9 @@ When the above `myModule` map is inevitably [passed to the `config()` utility](#
 
 ## JavaScript/JSON Themes
 
-> Make sure to read the [JavaScript configuration page](#TODO) for full context and setup instructions
+> Make sure to read the [JavaScript configuration page](https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration) for full context and setup instructions
 
-> [Learn how to integrate Cell with React](#TODO)
+> [Learn how to integrate Cell with React](https://github.com/One-Nexus/Cell/wiki#using-with-react)
 
 If using JavaScript/JSON for your theme, in order to be exposed to Cell it should exist as one of the following:
 
@@ -264,7 +264,7 @@ export default (theme) => ({
 });
 ```
 
-When this function is executed by Cell, if you have previously [imported a theme file](#TODO) into your Sass, then the evaluated theme will be supplied as the argument. The object returned from executing this function will be converted to a Sass map and made available to your Sass under the `$config` variable ([learn more](#TODO)).
+When this function is executed by Cell, if you have previously [imported a theme file](#importing-theme-into-sass) into your Sass, then the evaluated theme will be supplied as the argument. The object returned from executing this function will be converted to a Sass map and made available to your Sass under the `$config` variable ([learn more](https://github.com/One-Nexus/Cell/wiki/Module-Configuration#how-module-configuration-works)).
 
 ### Accessing Theme Values From Within Theme
 

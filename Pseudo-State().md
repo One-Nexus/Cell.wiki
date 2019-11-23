@@ -2,7 +2,7 @@
 * [Parameters](#parameters)
 * [State Mixins](#state-mixins)
 
-> This mixin is part of the [Cell Query Draft](#TODO)
+> This mixin is part of the [Cell Query Draft](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft)
 
 ## Overview
 

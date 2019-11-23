@@ -13,7 +13,7 @@ This mixin allows you generate styles when the target element is within a parent
 
 ###### Example
 
-> In the below example, `$this` is a global variable that output's the current module's name, which in this case would be `'accordion'` ([learn more](#TODO))
+> In the below example, `$this` is a global variable that output's the current module's name, which in this case would be `'accordion'` ([learn more](https://github.com/One-Nexus/Cell/wiki/Global-Variables#module))
 
 ```scss
 @include module('accordion') {

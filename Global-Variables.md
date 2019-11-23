@@ -65,7 +65,7 @@ $moduleNamespace: 'CELL-';
 
 ## `$extendOptions`
 
-> When using the [Options mixin](#TODO), control whether modifiers are generated for each option
+> When using the [Option mixin](https://github.com/One-Nexus/Cell/wiki/Option()), control whether modifiers are generated for each option
 
 <table>
   <tr>
@@ -80,7 +80,24 @@ $moduleNamespace: 'CELL-';
 
 ## `$sassConfigParser`
 
-> When using [`this()`](#TODO) to retreive a configuration value or using [`config()`](#TODO) to generate configuration, optionally parse the value(s) using a custom function
+> When using [`this()`](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#this) to retreive a configuration value or using [`create-config()`](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#create-config) to generate configuration, optionally parse the value(s) using a custom function
+
+<table>
+  <tr>
+    <th>Default</th>
+    <td><code>null</code></td>
+  </tr>
+  <tr>
+    <th>Type</th>
+    <td><code>String</code> (name of the current module)</td>
+  </tr>
+</table>
+
+## `$module`
+
+> WARNING: Do not manually overwrite this variable
+
+> Returns the name of the current module (alias: `$this`)
 
 <table>
   <tr>

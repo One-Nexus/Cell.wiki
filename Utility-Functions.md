@@ -11,7 +11,7 @@
 > Used to merge a module's default configuration with any custom configuration
 
 ```sass
-config($defaults, $custom, $parser)
+create-config($defaults, $custom, $parser)
 ```
 
 <table class="table">
@@ -72,7 +72,7 @@ This is useful to act as an effective `middleware` for your configuration, shoul
 
 ```scss
 @mixin accordion($custom: ()) {
-  $accordion: config((
+  $accordion: create-config((
     name: 'accordion',
     color: red
   ), $custom, 'config-middleware');
@@ -110,7 +110,7 @@ The value will be determined to be enabled if:
 
 * The value evaluates to a `truthy` value - unless the value is a map which contains an `enabled` key that evaluates to a `falsey` value
 
-> This function will only work if [`config()`](#config) has been called within the module (or if you have manually created a local `$config` map)
+> This function will only work if [`create-config()`](#config) has been called within the module (or if you have manually created a local `$config` map)
 
 <table class="table">
   <thead>
@@ -143,7 +143,7 @@ The value will be determined to be enabled if:
 
 ```scss
 @mixin accordion($custom: ()) {
-  $accordion: config((
+  $accordion: create-config((
     name: 'accordion',
     someOption: true,
     foo: (
@@ -195,7 +195,7 @@ The value will be determined to be enabled if:
 
 ```scss
 @mixin accordion($custom: ()) {
-  $accordion: config((
+  $accordion: create-config((
     name: 'accordion',
     foo: (
       bar: (
@@ -228,7 +228,7 @@ option($args...)
 
 ```scss
 @mixin accordion($custom: ()) {
-  $accordion: config((
+  $accordion: create-config((
     name: 'accordion',
     foo: 'bar'
   ), $custom);
@@ -247,7 +247,7 @@ This is useful for retrieving config from other modules whose configuration is g
 
 ```scss
 @mixin header($custom: ()) {
-  $header: config((
+  $header: create-config((
     name: 'header',
     height: 50px
   ), $custom) !global;
@@ -260,7 +260,7 @@ This is useful for retrieving config from other modules whose configuration is g
 
 ```scss
 @mixin billboard($custom: ()) {
-  $billboard: config((
+  $billboard: create-config((
     name: 'billboard',
     padding-top: option($header, 'height')
   ), $custom) !global;
@@ -283,13 +283,13 @@ This is useful for retrieving config from other modules whose configuration is g
 this($options...)
 ```
 
-This is similar to the `option()` function except you don't need to pass the first argument - the function will always use the current module's configuration (assuming the [`config()`](#config) function has been called).
+This is similar to the `option()` function except you don't need to pass the first argument - the function will always use the current module's configuration (assuming the [`create-config()`](#create-config) function has been called).
 
 ### Example
 
 ```scss
 @mixin header($custom: ()) {
-  $header: config((
+  $header: create-config((
     name: 'header',
     colors: (
       base-color: red

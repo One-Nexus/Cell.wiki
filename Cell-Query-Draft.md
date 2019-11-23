@@ -2,9 +2,9 @@
 
 The Cell Query Draft (CQD) is an abstraction of Cell's mixins' behaviour in the form of plain keys and values, allowing them to be authorable in most programming languages as objects (or "maps" in Sass). 
 
-This makes the CQD abstraction ideal to store in your [module's configuration](#TODO), where Cell can read the configuration and subsequently parse any CQD as CSS.
+This makes the CQD abstraction ideal to store in your [module's configuration](https://github.com/One-Nexus/Cell/wiki/Module-Configuration), where Cell can read the configuration and subsequently parse any CQD as CSS.
 
-This gives you more flexibility and hence control over authoring the styles for your modules. The purpose **isn't** to simply allow you to author all of your styles as objects (such as JSON), as possible as it may be, but is rather to [allow you to abstract configurable CSS properties from your source code](#TODO). In short, if a CSS property is prone to changing for cosmetic purposes, it can be considered "configurable" and can be kept inside the module's configuration, instead of within the module's source code.
+This gives you more flexibility and hence control over authoring the styles for your modules. The purpose **isn't** to simply allow you to author all of your styles as objects (such as JSON), as possible as it may be, but is rather to [allow you to abstract configurable CSS properties from your source code](https://levelup.gitconnected.com/css-at-scale-cosmetic-vs-layout-properties-a1c8acc875d7). In short, if a CSS property is prone to changing for cosmetic purposes, it can be considered "configurable" and can be kept inside the module's configuration, instead of within the module's source code.
 
 Consider the following example of a hypothetical `header` module:
 
@@ -35,7 +35,7 @@ $header-height: 100px !default;
 }
 ```
 
-...i.e extract the *values* away from the source code and into variables. This is good as it allows you to keep all configurable values in one place. Using [Cell's utilities](#TODO), the same thing could be achieved in a slightly different flavour:
+...i.e extract the *values* away from the source code and into variables. This is good as it allows you to keep all configurable values in one place. Using [Cell's utilities](https://github.com/One-Nexus/Cell/wiki/Utility-FunctionsODO), the same thing could be achieved in a slightly different flavour:
 
 ```scss
 $config: (
@@ -75,7 +75,7 @@ One of the biggest risks when changing a CSS codebase is unknown or unwanted sid
 
 Distinguising between CSS properties in these terms grants the power of changing the cosmetic look and feel of your project without writing any code, and with little to no risk of unwanted side effects.
 
-> Check out the [CSS at Scale: Cosmetic vs Layout Properties](#TODO) article for more information on this concept
+> Check out the [CSS at Scale: Cosmetic vs Layout Properties](https://levelup.gitconnected.com/css-at-scale-cosmetic-vs-layout-properties-a1c8acc875d7) article for more information on this concept
 
 Combined with the CQD API, this allows you to style your modules like a superhero.
 
@@ -83,16 +83,16 @@ Combined with the CQD API, this allows you to style your modules like a superher
 
 See the following sections to learn how each Cell mixin can be represented as CQD:
 
-* [Component Mixin](#TODO)
-* [Is/Modifier Mixin](#TODO)
-* [Context Mixin](#TODO)
-* [Sub-Component Mixin](#TODO)
-* [Pseudo-State/Pseudo-Element Mixin](#TODO)
-* [Complete Example](#TODO)
+* [Component Mixin](#component-mixin)
+* [Is/Modifier Mixin](#ismodifier-mixin)
+* [Context Mixin](#context-mixin)
+* [Sub-Component Mixin](#sub-component-mixin)
+* [Pseudo-State/Pseudo-Element Mixin](#pseudo-statepseudo-element-mixin)
+* [Complete Example](#complete-example)
 
 ### Component Mixin
 
-> See the [`Component()`](#TODO) page for more information on this mixin
+> See the [`Component()`](https://github.com/One-Nexus/Cell/wiki/Component()) page for more information on this mixin
 
 The Component mixin is represented in CQD as:
 
@@ -157,7 +157,7 @@ $config: (
 
 ### Is/Modifier Mixin
 
-> See the [`Modifier()`](#TODO) page for more information on this mixin
+> See the [`Modifier()`](https://github.com/One-Nexus/Cell/wiki/Modifier()) page for more information on this mixin
 
 The Modifier mixin is represented in CQD as:
 
@@ -229,7 +229,7 @@ $config: (
 
 ### Context Mixin
 
-> See the [`Context()`](#TODO) page for more information on this mixin
+> See the [`Context()`](https://github.com/One-Nexus/Cell/wiki/Context()) page for more information on this mixin
 
 The Context mixin can be represented in CQD in several ways depending on the desired behaviour.
 
@@ -405,7 +405,7 @@ $config: (
 
 ### Sub-Component Mixin
 
-> See the [`Component()`](#TODO) page for more information on this mixin
+> See the [`Component()`](https://github.com/One-Nexus/Cell/wiki/Component()) page for more information on this mixin
 
 The Sub-Component mixin is represented in CQD as:
 
@@ -464,7 +464,7 @@ $config: (
 
 ### Pseudo-State/Pseudo-Element Mixin
 
-> See the [`Pseudo-State()`](#TODO) page for more information on this mixin
+> See the [`Pseudo-State()`](https://github.com/One-Nexus/Cell/wiki/Pseudo-State()) page for more information on this mixin
 
 The Pseudo-State mixin is represented in CQD as:
 

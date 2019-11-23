@@ -2,7 +2,7 @@
 * [Parameters](#parameters)
 * [Nested Modifiers](#nested-modifiers)
 
-> This mixin is part of the [Cell Query Draft](#TODO)
+> This mixin is part of the [Cell Query Draft](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft#ismodifier-mixin)
 
 ## Overview
 
@@ -192,7 +192,7 @@ If you want to use a different string to chain modifiers to modules/components, 
 }
 ```
 
-> To globally change the modifier glue see the [Global Variables](#TODO) page
+> To globally change the modifier glue see the [Global Variables](https://github.com/One-Nexus/Cell/wiki/Global-Variables#modifierglue) page
 
 ## Nested Modifiers
 

@@ -1,10 +1,10 @@
-> Make sure you have read the [Module Configuration page](TODO) so that you have full context for this page
+> Make sure you have read the [Module Configuration page](https://github.com/One-Nexus/Cell/wiki/Module-Configuration) so that you have full context for this page
 
-If you are using Node.js, You can use JavaScript or JSON for your module's configuration, which is useful for sharing properties between your module's JavaScript and Sass assets, and plays nicer with [theming](TODO).
+If you are using Node.js, You can use JavaScript or JSON for your module's configuration, which is useful for sharing properties between your module's JavaScript and Sass assets, and plays nicer with [theming](https://github.com/One-Nexus/Cell/wiki/Theming).
 
 ## Setup
 
-Before you get started using Cell in conjunction with JavaScript, you must first setup your Sass compiler to use [`@onenexus/synergy-sass-importer`](#TODO) as an importer.
+Before you get started using Cell in conjunction with JavaScript, you must first setup your Sass compiler to use [`@onenexus/synergy-sass-importer`](https://github.com/One-Nexus/Synergy-Sass-Importer) as an importer.
 
 > Cell comes with `@onenexus/synergy-sass-importer` as a dependency so does not need to be manually installed
 
@@ -61,7 +61,7 @@ Any of the following are valid imports into `.scss` files:
 * Any `.js` file that exports an object
 * Any `.js` file that exports a function which returns an object
 
-The resultant object of the import will be converted to a Sass map and exposed to your Sass under a variable named after the name of the file that was imported. As Cell [looks for a `$config` variable](#TODO), the easist thing is to name your JavaScript/JSON import `config.{js|json}`. 
+The resultant object of the import will be converted to a Sass map and exposed to your Sass under a variable named after the name of the file that was imported. As Cell [looks for a `$config` variable](https://github.com/One-Nexus/Cell/wiki/Module-Configuration#how-module-configuration-works), the easist thing is to name your JavaScript/JSON import `config.{js|json}`. 
 
 ```scss
 @import 'config.js'; // `$config` is now defined
@@ -82,7 +82,7 @@ $config: $somethingElse; // assign the imported map to a `$config` variable
 }
 ```
 
-> See the [Module Configuration page](TODO) for more information
+> See the [Module Configuration page](https://github.com/One-Nexus/Cell/wiki/Module-Configuration) for more information
 
 ### Example JavaScript/JSON Config to Sass Map
 
@@ -116,4 +116,4 @@ $config: (
 
 ### Theming
 
-To learn how to expose your project's theme to your module's configuration, see the [Theming page](TODO).
+To learn how to expose your project's theme to your module's configuration, see the [Theming page](https://github.com/One-Nexus/Cell/wiki/Theming).
