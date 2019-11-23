@@ -320,6 +320,7 @@ Cell comes with the following mixins to help create and structure your modules i
 * [Option](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#option)
 * [Setting](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#setting)
 * [This](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#this)
+* [Theme](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#theme)
 
 ---
 
