@@ -16,7 +16,7 @@
 <table>
   <thead>
     <tr>
-      <th align="center" colspan="4">CodeSandbox Demos</th>
+      <th colspan="4">CodeSandbox Demos</th>
     </tr>
   </thead>
   <tbody>
