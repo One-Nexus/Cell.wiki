@@ -13,21 +13,23 @@
 * [Mixins](#mixins)
 * [Utility Functions](#utility-functions)
 
-<table>
-  <thead>
-    <tr>
-      <th colspan="4">CodeSandbox Demos</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><a href="https://codesandbox.io/s/cell-demo-r04z5">Standard Demo</a></td>
-      <td><a href="https://codesandbox.io/s/cell-demo--js-in1po">JavaScript Demo</a></td>
-      <td><a href="https://codesandbox.io/s/cell-demo--react-hygf9">React Demo</a></td>
-      <td><a href="https://codesandbox.io/s/cell-demo--basic-p55bc">Basic Sass-Only Demo</a></td>
-    </tr>
-  </tbody>
-</table>
+<div style="text-align: center">
+  <table>
+    <thead>
+      <tr>
+        <th colspan="4">CodeSandbox Demos</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a href="https://codesandbox.io/s/cell-demo-r04z5">Standard Demo</a></td>
+        <td><a href="https://codesandbox.io/s/cell-demo--js-in1po">JavaScript Demo</a></td>
+        <td><a href="https://codesandbox.io/s/cell-demo--react-hygf9">React Demo</a></td>
+        <td><a href="https://codesandbox.io/s/cell-demo--basic-p55bc">Basic Sass-Only Demo</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 ## Overview
 
