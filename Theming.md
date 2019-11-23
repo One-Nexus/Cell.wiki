@@ -27,7 +27,7 @@ font-size: map-get-deep($theme, 'colors', 'primary');
 
 ## Style individual modules
 
-Thanks to the [Cell Query Draft (CQD)](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft), you can write to CSS from configuration. This means we can store CQD configuration within a theme, and [merge it into a module's configuration later](https://github.com/One-Nexus/Cell/wiki/Module-Configuration).
+Thanks to the [Cell Query Draft (CQD)](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft), you can write to CSS from configuration. This means we can store CQD configuration within a theme, where it can be automatically [merged it into a module's configuration later](https://github.com/One-Nexus/Cell/wiki/Module-Configuration).
 
 > It's important to only include [cosmetic CSS properties](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft#introduction) in themes; manipulating layout properties with themes breaks theme semantics
 
@@ -77,8 +77,6 @@ Thanks to the [Cell Query Draft (CQD)](https://github.com/One-Nexus/Cell/wiki/Ce
   padding: 20px
 }
 ```
-
-> Note that including CQD configuration within a theme alone does not write to CSS, it must be merged into the [module's configuration](https://github.com/One-Nexus/Cell/wiki/Module-Configuration) (which is done automatically if using JavaScript themes and configuration)
 
 ## Sass Themes
 
@@ -153,34 +151,6 @@ $theme: (
 
 > See the [`theme()`](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#theme) utility function for more information
 
-This will unfortunatly error as `undefined variable: $theme`. It's possible to achieve this by dynamically evaluating properties later on. So we can pass a reference to the `theme` function along with our desired arguments, and have Cell evaluate it later when it's needed:
-
-```scss
-$theme: (
-  'colors': (
-    'primary': red,
-    'secondary': blue
-  ),
-  'modules': (
-    'myModule': (
-      'color': ('theme', ('colors', 'secondary'))
-    )
-  )
-);
-```
-
-When the above `myModule` map is inevitably [passed to the `create-config()` utility](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#create-config), the `('theme', ('colors', 'secondary'))` value will be treated as a function and executed like so:
-
-* The first item in the list (if it is a string and a function exists with the same name) will be passed to a [`get-function()`](https://sass-lang.com/documentation/modules/meta#get-function) call
-* This in turn will be passed as the first argument of a [`call()`](https://sass-lang.com/documentation/modules/meta#call) call
-* The second item in the list (if it too is also a list) will be spread as the subsequent arguments to the `call()` call
-
-```scss
-'color': call(get-function('theme'), 'colors', 'secondary')
-```
-
-> This works with any Sass function, not just `theme()`
-
 ## JavaScript/JSON Themes
 
 > Make sure to read the [JavaScript configuration page](https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration) for full context and setup instructions
@@ -243,9 +213,7 @@ $theme: (
 
 ### Implicitly Pass Module Configuration To Module
 
-Configuration for a given module is merged automatically from the theme into the module's configuration by Cell during compilation (provided you have also imported a JavaScript/JSON config file into the module's Sass).
-
-@TODO
+Configuration for a given module is merged automatically from the theme into the module's configuration by Cell during compilation (provided you have also imported a JavaScript/JSON config file into the module's Sass) ([learn more](#style-individual-modules)).
 
 ### Accessing Theme From Configuration
 

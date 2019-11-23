@@ -14,6 +14,8 @@
 create-config($defaults, $custom, $parser)
 ```
 
+> This function also creates a global variable: `$config` - normally the return value of this function would be assigned to a `$config` variable, but there are certain usecases where you may wish to assign the value to a unique variable so it can be exposed globally - for such cases the `$config` variable that is required internally by Cell is generated automatically when using `create-config()` (with the return value of the `create-config()` call being used as the assignment). [See an example](#retreive-config-from-other-modules)).
+
 <table class="table">
   <thead>
     <tr>
@@ -55,6 +57,7 @@ This is useful to act as an effective `middleware` for your configuration, shoul
 
 ```scss
 @function config-middleware($config) {
+  // recurse the function on maps
   @if type-of($config) == 'map' {
     @each $key, $value in $config {
       $config: map-set($config, $key, config-middleware($value));
@@ -142,23 +145,20 @@ The value will be determined to be enabled if:
 ### Example
 
 ```scss
-@mixin accordion($custom: ()) {
-  $accordion: create-config((
-    name: 'accordion',
-    someOption: true,
-    foo: (
-      bar: (
-        enabled: true
-      )
+$config: (
+  name: 'accordion',
+  someOption: true,
+  foo: (
+    bar: (
+      enabled: true
     )
-  ), $custom);
+  )
+);
 
-  @include module {
-    color: enabled('someOption', red, blue);
-    font-family: enabled(('foo', 'bar'), 'Comic Sans', 'Helvetica');        
-
-    ...
-  }
+@include module {
+  color: enabled('someOption', red, blue);
+  font-family: enabled(('foo', 'bar'), 'Comic Sans', 'Helvetica');        
+  ...
 }
 ```
 
@@ -194,23 +194,21 @@ The value will be determined to be enabled if:
 ### Example
 
 ```scss
-@mixin accordion($custom: ()) {
-  $accordion: create-config((
-    name: 'accordion',
-    foo: (
-      bar: (
-        enabled: true
-      )
+$config: (
+  name: 'accordion',
+  foo: (
+    bar: (
+      enabled: true
     )
-  ), $custom);
+  )
+);
 
-  @include module {
-    @if value-enabled(map-get-deep('foo', 'bar')) {
-      // add some styles
-    }       
+@include module {
+  @if value-enabled(map-get-deep('foo', 'bar')) {
+    // add some styles
+  }       
 
-    ...
-  }
+  ...
 }
 ```
 
@@ -227,49 +225,47 @@ option($args...)
 ### Example
 
 ```scss
-@mixin accordion($custom: ()) {
-  $accordion: create-config((
-    name: 'accordion',
-    foo: 'bar'
-  ), $custom);
+$config: (
+  name: 'accordion',
+  foo: 'bar'
+);
 
-  @include module {
-    @if option($accordion, 'foo') {
-      // add some styles
-    }       
+@include module {
+  @if option($accordion, 'foo') {
+    // add some styles
+  }       
 
-    ...
-  }
+  ...
 }
 ```
+
+###### Retreive Config From Other Modules
 
 This is useful for retrieving config from other modules whose configuration is globally exposed:
 
 ```scss
-@mixin header($custom: ()) {
-  $header: create-config((
-    name: 'header',
-    height: 50px
-  ), $custom) !global;
+$header: create-config((
+  name: 'header',
+  height: 50px
+)) !global;
 
-  @include module {    
-    ...
-  }
+@include module {    
+  ...
 }
 ```
 
 ```scss
-@mixin billboard($custom: ()) {
-  $billboard: create-config((
-    name: 'billboard',
-    padding-top: option($header, 'height')
-  ), $custom) !global;
+$billboard: create-config((
+  name: 'billboard',
+  padding-top: option($header, 'height')
+)) !global;
 
-  @include module {    
-    ...
-  }
+@include module {    
+  ...
 }
 ```
+
+However, the recommendation in this case would be to extract the common value to a [theme](https://github.com/One-Nexus/Cell/wiki/Theming).
 
 ## Setting
 
@@ -288,19 +284,17 @@ This is similar to the `option()` function except you don't need to pass the fir
 ### Example
 
 ```scss
-@mixin header($custom: ()) {
-  $header: create-config((
-    name: 'header',
-    colors: (
-      base-color: red
-    )
-  ), $custom);
+$config: (
+  name: 'header',
+  colors: (
+    base-color: red
+  )
+);
 
-  @include module {    
-    color: this('colors', 'base-color');
-    // this is the same as:
-    // color: option($header, 'colors', 'base-color');
-  }
+@include module {    
+  color: this('colors', 'base-color');
+  // this is the same as:
+  // color: option($header, 'colors', 'base-color');
 }
 ```
 
