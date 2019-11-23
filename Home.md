@@ -13,29 +13,27 @@
 * [Mixins](#mixins)
 * [Utility Functions](#utility-functions)
 
-<div style="text-align: center">
-  <table>
-    <thead>
-      <tr>
-        <th colspan="4">CodeSandbox Demos</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a href="https://codesandbox.io/s/cell-demo-r04z5">Standard Demo</a></td>
-        <td><a href="https://codesandbox.io/s/cell-demo--js-in1po">JavaScript Demo</a></td>
-        <td><a href="https://codesandbox.io/s/cell-demo--react-hygf9">React Demo</a></td>
-        <td><a href="https://codesandbox.io/s/cell-demo--basic-p55bc">Basic Sass-Only Demo</a></td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+<table>
+  <thead>
+    <tr>
+      <th colspan="4">CodeSandbox Demos</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="https://codesandbox.io/s/cell-demo-r04z5">Standard Demo</a></td>
+      <td><a href="https://codesandbox.io/s/cell-demo--js-in1po">JavaScript Demo</a></td>
+      <td><a href="https://codesandbox.io/s/cell-demo--react-hygf9">React Demo</a></td>
+      <td><a href="https://codesandbox.io/s/cell-demo--basic-p55bc">Basic Sass-Only Demo</a></td>
+    </tr>
+  </tbody>
+</table>
 
 ## Overview
 
 Cell is used for styling DOM elements that follow the [Cell naming convention](https://github.com/One-Nexus/Cell/wiki/Cell-Naming-Convention) (which is almost identical to [BEM](http://getbem.com/)).
 
-> [Learn how to integrate with React components](https://github.com/One-Nexus/Cell/wiki/Creating-a-Module#interface-react---jsx)
+> [Learn how to integrate with React components](#using-with-react)
 
 * Cell is used for creating modular, configurable and scalable Sass components
 * Works with any Sass implementation (Ruby, Dart, Node...)
@@ -46,6 +44,8 @@ Cell is used for styling DOM elements that follow the [Cell naming convention](h
 ### Example
 
 Given the following markup for an accordion with an active panel component:
+
+> [View CodeSandbox Demo](https://codesandbox.io/s/cell-demo--basic-p55bc)
 
 > Unlike traditional BEM, you do not need separate classes for modifiers
 
@@ -135,7 +135,9 @@ If you are using Node Sass, you can import the library anywhere using:
 
 ## Using with JavaScript
 
-Cell can be used with JavaScript, for things like [theming](https://github.com/One-Nexus/Cell/wiki/Theming) and [module configuration](https://github.com/One-Nexus/Cell/wiki/Module-Configuration).
+Cell can be used with JavaScript for things like [theming](https://github.com/One-Nexus/Cell/wiki/Theming) and [module configuration](https://github.com/One-Nexus/Cell/wiki/Module-Configuration).
+
+> [View CodeSandbox Demo](https://codesandbox.io/s/cell-demo--js-in1po)
 
 > [Using React?](#using-with-react)
 
@@ -215,13 +217,15 @@ export default (theme) => ({
 }
 ```
 
-> Note that `background` is output to CSS despite not being hard-coded inside `styles.scss` - this is because configuration properties that correspond to CSS properties can be automatically parsed as CSS - read the [Cell Query Draft page](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft) to learn more
+> Note that the `background` property is output to CSS despite not being hard-coded inside `styles.scss` - this is because configuration properties that correspond to CSS properties can be automatically parsed as CSS - read the [Cell Query Draft page](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft) to learn more
 
 > Read the [JavaScript Configuration page](https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration) for setup instructions and more information
 
 ## Using with React
 
-Using Cell with React can be as simple as configuring your Webpack to use [Sass-Loader](https://github.com/webpack-contrib/sass-loader). See how the below accordion component can be styled by importing the corresponding Cell module (`styles.scss`).
+Using Cell with React can be as simple as configuring your Webpack to use [Sass-Loader](https://github.com/webpack-contrib/sass-loader). See how the below React accordion component can be styled by importing its corresponding Cell module (`styles.scss`):
+
+> [View CodeSandbox Demo](https://codesandbox.io/s/cell-demo--react-hygf9)
 
 ###### modules/Accordion/index.js
 
@@ -235,9 +239,9 @@ const Accordion = ({ panels, ...props }) => {
   return (
     <div className='accordion' { ...props }>
       {panels.map(({ heading, content }, index) => (
-        <div className={activeIndex === index ? 'accordion__panel--active' : 'accordion__panel'}>
-          <div className='accordion__heading' onClick={() => toggle(index)}>
-            {heading}
+        <div className={`accordion__panel${index === activeIndex ? '--active':''}`}>
+          <div className='accordion__title' onClick={() => toggle(index)}>
+            {title}
           </div>
 
           <div className='accordion__content'>
