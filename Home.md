@@ -22,7 +22,7 @@
   <tbody>
     <tr>
       <td><a href="https://codesandbox.io/s/cell-demo-r04z5">Standard Demo</a></td>
-      <td><a href="https://codesandbox.io/s/cell-demo--js-in1po">JavaScript Demo</a></td>
+      <td><a href="https://codesandbox.io/s/cell-demo--js-iklx3">JavaScript Demo</a></td>
       <td><a href="https://codesandbox.io/s/cell-demo--react-hygf9">React Demo</a></td>
       <td><a href="https://codesandbox.io/s/cell-demo--basic-p55bc">Basic Sass-Only Demo</a></td>
     </tr>
@@ -137,7 +137,7 @@ If you are using Node Sass, you can import the library anywhere using:
 
 Cell can be used with JavaScript for things like [theming](https://github.com/One-Nexus/Cell/wiki/Theming) and [module configuration](https://github.com/One-Nexus/Cell/wiki/Module-Configuration).
 
-> [View CodeSandbox Demo](https://codesandbox.io/s/cell-demo--js-in1po)
+> [View CodeSandbox Demo](https://codesandbox.io/s/cell-demo--js-iklx3)
 
 > [Using React?](#using-with-react)
 
