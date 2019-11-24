@@ -4,7 +4,7 @@ The Cell Query Draft (CQD) is an abstraction of Cell's mixins' behaviour in the 
 
 This makes the CQD abstraction ideal to store in your [module's configuration](https://github.com/One-Nexus/Cell/wiki/Module-Configuration), where Cell can read the configuration and subsequently parse any CQD as CSS.
 
-This gives you more flexibility and hence control over authoring the styles for your modules. The purpose **isn't** to simply allow you to author all of your styles as objects (such as JSON), as possible as it may be, but is rather to [allow you to abstract configurable CSS properties from your source code](https://levelup.gitconnected.com/css-at-scale-cosmetic-vs-layout-properties-a1c8acc875d7). In short, if a CSS property is prone to changing for cosmetic purposes, it can be considered "configurable" and can be kept inside the module's configuration, instead of within the module's source code.
+This gives you more flexibility and hence control over authoring the styles for your modules. The purpose **isn't** to simply allow you to author all of your styles as objects (such as JSON), as possible as it may be, but is rather to [allow you to abstract configurable CSS properties from your source code](https://levelup.gitconnected.com/css-at-scale-cosmetic-vs-layout-properties-a1c8acc875d7) and keep them separate as configutation. In short, if a CSS property is prone to changing for cosmetic purposes, it can be considered "configurable" and can be kept inside the module's configuration, instead of within the module's source code.
 
 Consider the following example of a hypothetical `header` module:
 

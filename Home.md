@@ -322,6 +322,17 @@ Cell comes with the following mixins to help create and structure your modules i
 * [This](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#this)
 * [Theme](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#theme)
 
+## BEM Inspired Motivation
+
+The initial motiviation behind creating Cell is twofold:
+
+* Address the uglyness of BEM
+* Address the practical implementation of BEM using Sass
+
+BEM solves very real problems like no other solution due to [its inherent nature](https://itnext.io/thinking-of-bem-as-a-ui-philosophy-instead-of-a-css-naming-convention-9727e2cf9328), however it is [often considered quite ugly](https://hackernoon.com/bem-should-not-exist-6414005765d6); the `__` and `--` thrown into your HTML along with [repeated keywords when using modifiers](https://stackoverflow.com/questions/32052836/sass-bem-avoid-modifier-duplication-when-element-is-inside-a-modifier) (`block__component block__component--modifier-1 block__component--modifier-2`) make the HTML extremely jarring to look at. Cell solves these issues by abstracting the logic into mixins and making use of CSS's [wildcard attribute selector](https://developer.mozilla.org/en-US/docs/Web/CSS/Attribute_selectors).
+
+Since the initial conception, Cell has evolved to become a fully-fledged framework for writing scalable and maintainable CSS.
+
 ---
 
 <a href="https://twitter.com/ESR360">
