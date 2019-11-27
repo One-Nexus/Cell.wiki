@@ -31,12 +31,12 @@ create-config($defaults, $custom, $parser)
       <td>The map which holds default configuration</td>
     </tr>
     <tr>
-      <td><code>$custom</code></td>
+      <td>[<code>$custom</code>]</td>
       <td><code>Map</td>
       <td>The map which holds custom values</td>
     </tr>
     <tr>
-      <td><a href="#parser"><code>$parser</code></a></td>
+      <td>[<a href="#parser"><code>$parser</code></a>]</td>
       <td><code>String</td>
       <td>Name of function to use as a custom parser for configuration</td>
     </tr>
@@ -45,7 +45,7 @@ create-config($defaults, $custom, $parser)
 
 ### $parser
 
-This function will be invoked on the resultant merged map of `$map-old` and `$map-new` like so:
+This function will be invoked on the resultant merged map of `$defaults` and `$custom` (or just `$defaults` if `$custom` isn't passed) like so:
 
 ```scss
 call(get-function($parser), $map-merged)
@@ -74,30 +74,21 @@ This is useful to act as an effective `middleware` for your configuration, shoul
 ```
 
 ```scss
-@mixin accordion($custom: ()) {
-  $accordion: create-config((
-    name: 'accordion',
-    color: red
-  ), $custom, 'config-middleware');
+$config: create-config((
+  name: 'accordion',
+  color: red
+), $parser: 'config-middleware');
 
-  @include module {
-    ...
-  }
+@include module {
+  ...
 }
-```
-
-```scss
-@include accordion((
-  name: 'collapsable'
-  color: #0083FF
-));
 ```
 
 ###### Output
 
 ```css
-.COLLAPSABLE, [class*="COLLAPSABLE--"] {
-  color: #0083FF
+.ACCORDION, [class*="ACCORDION--"] {
+  color: red;
 }
 ```
 
@@ -130,12 +121,12 @@ The value will be determined to be enabled if:
       <td>The option of interest</td>
     </tr>
     <tr>
-      <td><code>$true-value</code></td>
+      <td><code>$true—value</code></td>
       <td><code>*</td>
       <td>The value to return if <code>$option</code> is determined to be <code>enabled</code></td>
     </tr>
     <tr>
-      <td><code>$false-value</code></td>
+      <td><code>$false—value</code></td>
       <td><code>*</td>
       <td>The value to return if <code>$option</code> is not determined to be <code>enabled</code></td>
     </tr>
@@ -279,7 +270,7 @@ However, the recommendation in this case would be to extract the common value to
 this($options...)
 ```
 
-This is similar to the `option()` function except you don't need to pass the first argument - the function will always use the current module's configuration (assuming the [`create-config()`](#create-config) function has been called).
+This is similar to the `option()` function except you don't need to pass the first argument - the function will always use the current module's configuration (i.e `$config`).
 
 ### Example
 
