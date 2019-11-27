@@ -152,7 +152,7 @@ Which is equivalent to (in the sense they output the same CSS):
   </tr>
   <tr>
     <td><b>Description</b></td>
-    <td>The name of a modifier of pseudo-state (pseudo-state must be prepended with `:`)</td>
+    <td>The name of a modifier of pseudo-state (pseudo-state must be prepended with <code>:</code>)</td>
   </tr>
   <tr>
     <td><b>Default</b></td>
