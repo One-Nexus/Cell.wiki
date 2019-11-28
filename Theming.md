@@ -135,7 +135,7 @@ $theme: (
   ),
   'modules': (
     'myModule': (
-      'color': theme('colors', 'secondary') // trying to get 'blue'
+      'color': theme('colors', 'secondary') // returns 'blue'
     )
   )
 );
