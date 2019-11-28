@@ -107,19 +107,13 @@ $theme: (
 ###### Module
 
 ```scss
-// Default module configuration
-$default: (
+// Calling `create-config` automatically merges module values from `$theme`
+$config: create-config((
   'name': 'myModule',
    // `theme()` utility is used to get theme values
   'color': theme('colors', 'primary')
   ...
-);
-
-// Custom module configuration from theme using `theme()` utility
-$custom: theme('modules', 'myModule');
-
-// Merge $default and $custom using `create-config()` utility
-$config: create-config($default, $custom);
+));
 
 // Create module styles
 @include module {
