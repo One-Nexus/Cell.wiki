@@ -1,3 +1,10 @@
+* [Overview](#overview)
+* [How Theming Works](#how-themeing-works)
+* [Sass Themes](#sass-themes)
+* [JavaScript/JSON Themes](#javascriptjson-themes)
+
+## Overview
+
 Theming is a generalised concept in web design/development. When using Cell, we might consider using a theme if we need to:
 
 * Share common properties between different modules
@@ -25,7 +32,7 @@ font-size: theme('colors', 'primary');
 font-size: map-get-deep($theme, 'colors', 'primary');
 ```
 
-## Style individual modules
+## Style Individual Modules
 
 Thanks to the [Cell Query Draft (CQD)](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft), you can write to CSS from configuration. This means we can store CQD configuration within a theme, where it can be automatically [merged it into a module's configuration later](https://github.com/One-Nexus/Cell/wiki/Module-Configuration).
 
