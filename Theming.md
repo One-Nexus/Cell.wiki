@@ -127,8 +127,6 @@ $config: create-config((
 
 Sometimes you may wish to access theme values within the theme itself, as in the below example:
 
-> Note: This will **not** work
-
 ```scss
 $theme: (
   'colors': (
