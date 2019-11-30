@@ -18,7 +18,7 @@ If you use JavaScript for theming, Cell will ultimately convert your theme to a 
 
 ### Access Theme From Inside Modules
 
-Cell provides the [`theme()`](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#theme) utility function which is used for retreiving values from the theme. You can also use the `map-get()` or `map-get-deep()` functions to rereive a value from `$theme`:
+Cell provides the [`theme()`](https://github.com/One-Nexus/Cell/wiki/utilities#theme) utility function which is used for retreiving values from the theme. You can also use the `map-get()` or `map-get-deep()` functions to rereive a value from `$theme`:
 
 ###### Inside Your Module
 
@@ -128,7 +128,7 @@ $config: create-config((
 }
 ```
 
-> See the [`theme()`](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#theme) and [`create-config()`](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#create-config) utility functions for more information
+> See the [`theme()`](https://github.com/One-Nexus/Cell/wiki/utilities#theme) and [`create-config()`](https://github.com/One-Nexus/Cell/wiki/utilities#create-config) utility functions for more information
 
 ### Dynamically Evaluating Properties/Accessing Theme Values From Within Theme
 
@@ -148,7 +148,7 @@ $theme: (
 );
 ```
 
-> See the [`theme()`](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#theme) utility function for more information
+> See the [`theme()`](https://github.com/One-Nexus/Cell/wiki/utilities#theme) utility function for more information
 
 ## JavaScript/JSON Themes
 

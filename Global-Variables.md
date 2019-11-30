@@ -80,7 +80,7 @@ $moduleNamespace: 'CELL-';
 
 ## `$sassConfigParser`
 
-> When using [`this()`](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#this) to retreive a configuration value or using [`create-config()`](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#create-config) to generate configuration, optionally parse the value(s) using a custom function
+> When using [`this()`](https://github.com/One-Nexus/Cell/wiki/utilities#this) to retreive a configuration value or using [`create-config()`](https://github.com/One-Nexus/Cell/wiki/utilities#create-config) to generate configuration, optionally parse the value(s) using a custom function
 
 <table>
   <tr>

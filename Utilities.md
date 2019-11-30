@@ -5,6 +5,7 @@
 * [setting](#setting)
 * [this](#this)
 * [theme](#theme)
+* [show](#show)
 
 ## Create-Config
 
@@ -299,7 +300,6 @@ theme($options...)
 
 This is similar to the `option()` function except you don't need to pass the first argument - the function will always use `$theme` as the first argument (this is useful when [using JavaScript for configuration](https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration#javascript)).
 
-
 ### Example
 
 ```scss
@@ -312,5 +312,59 @@ This is similar to the `option()` function except you don't need to pass the fir
   color: option($theme, 'primaryColor');
   // which in turn is equivalent to:
   color: map-get-deep($theme, 'primaryColor');
+}
+```
+
+## Show
+
+> Used to hide/show an element
+
+```scss
+@include show($context...);
+```
+
+This is just syntactic sugar for the following:
+
+```scss
+  ...
+  
+  @include component('myComponent') {
+    display: none;
+
+    @include context($context...) {
+      display: block;
+    }
+  }
+```
+
+> See the [context() mixin](https://github.com/One-Nexus/Cell/wiki/Context()) for more information
+
+### Example
+
+```html
+<div class="accordion">
+  <div class="accordion__panel">
+    <div class="accordion__title">Accordion title 1</div>
+    <div class="accordion__content">
+      ...
+    </div>
+  </div>
+  <div class="accordion__panel--active">
+    <div class="accordion__title">Accordion title 2</div>
+    <div class="accordion__content">
+      ...
+    </div>
+  </div>
+</div>
+```
+
+```scss
+@include module('accordion') {
+  ...
+
+  @include component('content') {
+    ...
+    @include show(($this, 'panel'), 'active');
+  }
 }
 ```

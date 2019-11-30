@@ -274,7 +274,7 @@ Let's say we want to use the core of this module to create two different modules
 
 * Wrapping the above code in a mixin
 * Passing a `$custom` parameter to the mixin
-* Calling the [`create-config()` utility function](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#create-config) passing the module's default configuration and the `$custom` argument 
+* Calling the [`create-config()` utility function](https://github.com/One-Nexus/Cell/wiki/utilities#create-config) passing the module's default configuration and the `$custom` argument 
 * ...and assiging the result to the `$config` variable
 
 ```scss
@@ -339,7 +339,7 @@ To call the module with a different configuration set, pass the new values when 
 
 This is useful when using [themes](https://github.com/One-Nexus/Cell/wiki/Theming), as you can store new configuration for a module inside your theme and pass it when calling the module mixin:
 
-> See the [`theme()` utility function](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#theme) for more information
+> See the [`theme()` utility function](https://github.com/One-Nexus/Cell/wiki/utilities#theme) for more information
 
 ###### themes/myTheme.scss
 

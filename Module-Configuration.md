@@ -56,7 +56,7 @@ $config: map-merge-deep(
 
 ### Accessing Configuration From Inside Modules
 
-Cell provides the [`this()`](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#this) utility function which is used for retreiving values from configuration. You can also use the `map-get()` or `map-get-deep()` functions to retreive a value from `$config`:
+Cell provides the [`this()`](https://github.com/One-Nexus/Cell/wiki/utilities#this) utility function which is used for retreiving values from configuration. You can also use the `map-get()` or `map-get-deep()` functions to retreive a value from `$config`:
 
 ###### Inside Your Module
 
@@ -74,7 +74,7 @@ font-size: this('size')
 
 Depending on your workflow and how you intend to use Cell, the `$config` map can either be created manually or automatically. 
 
-If you want to [use JavaScript/JSON for configuration](https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration), the `$config` variable will be created automatically using the values from your JavaScript/JSON. Otherwise, the variable can be created by calling the [`create-config()` utility function](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#create-config) when creating a [Module Mixin](https://github.com/One-Nexus/Cell/wiki/Creating-a-Module#creating-a-module-mixin).
+If you want to [use JavaScript/JSON for configuration](https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration), the `$config` variable will be created automatically using the values from your JavaScript/JSON. Otherwise, the variable can be created by calling the [`create-config()` utility function](https://github.com/One-Nexus/Cell/wiki/utilities#create-config) when creating a [Module Mixin](https://github.com/One-Nexus/Cell/wiki/Creating-a-Module#creating-a-module-mixin).
 
 For all other advanced scenarios, the variable can be created manually.
 

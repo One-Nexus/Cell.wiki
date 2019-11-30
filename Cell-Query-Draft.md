@@ -35,7 +35,7 @@ $header-height: 100px !default;
 }
 ```
 
-...i.e extract the *values* away from the source code and into variables. This is good as it allows you to keep all configurable values in one place. Using [Cell's utilities](https://github.com/One-Nexus/Cell/wiki/Utility-FunctionsODO), the same thing could be achieved in a slightly different flavour:
+...i.e extract the *values* away from the source code and into variables. This is good as it allows you to keep all configurable values in one place. Using [Cell's utilities](https://github.com/One-Nexus/Cell/wiki/utilitiesODO), the same thing could be achieved in a slightly different flavour:
 
 ```scss
 $config: (

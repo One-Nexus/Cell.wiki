@@ -11,7 +11,7 @@
 * [Installation & Setup](#installation--setup)
 * [Creating a Module](https://github.com/One-Nexus/Cell/wiki/Creating-a-Module)
 * [Mixins](#mixins)
-* [Utility Functions](#utility-functions)
+* [Utility Functions](#utilities)
 
 <table>
   <thead>
@@ -314,13 +314,13 @@ Cell comes with the following mixins to help create and structure your modules i
 
 ## Utility Functions
 
-* [Create Config](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#create-config)
-* [Enabled](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#enabled)
-* [Value Enabled](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#value-enabled)
-* [Option](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#option)
-* [Setting](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#setting)
-* [This](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#this)
-* [Theme](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#theme)
+* [Create Config](https://github.com/One-Nexus/Cell/wiki/utilities#create-config)
+* [Enabled](https://github.com/One-Nexus/Cell/wiki/utilities#enabled)
+* [Value Enabled](https://github.com/One-Nexus/Cell/wiki/utilities#value-enabled)
+* [Option](https://github.com/One-Nexus/Cell/wiki/utilities#option)
+* [Setting](https://github.com/One-Nexus/Cell/wiki/utilities#setting)
+* [This](https://github.com/One-Nexus/Cell/wiki/utilities#this)
+* [Theme](https://github.com/One-Nexus/Cell/wiki/utilities#theme)
 
 ## BEM Inspired Motivation
 
