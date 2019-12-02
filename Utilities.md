@@ -319,8 +319,16 @@ This is similar to the `option()` function except you don't need to pass the fir
 
 > Used to hide/show an element
 
+### @include show($block, $context)
+
+> Show an element when a parent element matches the specified context (e.g. when parent element has specified modifier)
+
 ```scss
-@include show($context...);
+  ...
+
+  @include component('myComponent') {
+    @include show($block, $context);
+  }
 ```
 
 This is just syntactic sugar for the following:
@@ -331,7 +339,7 @@ This is just syntactic sugar for the following:
   @include component('myComponent') {
     display: none;
 
-    @include context($context...) {
+    @include context($block, $context) {
       display: block;
     }
   }
@@ -339,7 +347,7 @@ This is just syntactic sugar for the following:
 
 > See the [context() mixin](https://github.com/One-Nexus/Cell/wiki/Context()) for more information
 
-### Example
+#### Example
 
 ```html
 <div class="accordion">
@@ -367,4 +375,28 @@ This is just syntactic sugar for the following:
     @include show(($this, 'panel'), 'active');
   }
 }
+```
+
+### @include show($modifier)
+
+> Show an element when it has the specified modifier
+
+```scss
+@include show($modifier);
+```
+
+### Customize Display Value
+
+> Pass the `$display` argument
+
+```scss
+@include show($block, $context, $display: 'flex');
+// Shorthand:
+@include show($block, $context, 'flex');
+```
+
+Or:
+
+```scss
+@include show($modifier, $display: 'flex');
 ```
