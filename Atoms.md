@@ -8,6 +8,8 @@ A Cell Atom is a single CSS property that outputs two different values that will
 
 ### Example
 
+> See the [`context()`](https://github.com/One-Nexus/Cell/wiki/Context()) mixin for more information
+
 ```scss
 @include module('myElement') {
   color: blue;
