@@ -297,6 +297,7 @@ This solution offers all the practical benefits of scoped styling (thanks to the
 * [Theming](https://github.com/One-Nexus/Cell/wiki/Theming)
 * [Cell Query Draft (CQD)](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft)
 * [Using with JavaScript](https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration)
+* [Atoms](https://github.com/One-Nexus/Cell/wiki/Atoms)
 
 ## Mixins
 

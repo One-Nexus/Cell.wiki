@@ -5,7 +5,8 @@
 * [Theming](https://github.com/One-Nexus/Cell/wiki/Theming)
 * [Cell Query Draft (CQD)](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft)
 * [Using with JavaScript](https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration)
-* [Utility Functions](https://github.com/One-Nexus/Cell/wiki/utilities)
+* [Utility Functions](https://github.com/One-Nexus/Cell/wiki/Utilities)
+* [Atoms](https://github.com/One-Nexus/Cell/wiki/Atoms)
 
 ----
 
