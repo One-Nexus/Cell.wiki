@@ -3,7 +3,7 @@
 [![npm version](https://badge.fury.io/js/%40onenexus%2Fcell.svg)]((https://www.npmjs.com/package/@onenexus/cell))
 [![npm downloads](https://img.shields.io/npm/dm/@onenexus/cell.svg)](https://www.npmjs.com/package/@onenexus/cell)
 
-> Style BEM DOM elements using Sass
+> Style BEM DOM elements using Sass [[View SassDocs](https://one-nexus.github.io/Cell/sass/)]
 
 <img height="80px" src="http://onenexus.io/cell/images/cell-logo.png" />
 
@@ -81,8 +81,8 @@ This can be styled with Cell like so:
   }
 
   @include component('content') {
-    display: none;
     ...
+    display: none;
   }
 }
 ```
@@ -104,12 +104,35 @@ Cell allows you to go about this in a dfferent way, allowing you to keep all sty
   }
 
   @include component('content') {
-    display: none;
     ...
+    display: none;
 
     @include context(($this, 'panel'), 'active') {
       display: block;
     }
+  }
+}
+```
+
+### Using [Cell Atoms](https://github.com/One-Nexus/Cell/wiki/Atoms)
+
+> [Learn more about Cell Atoms](https://github.com/One-Nexus/Cell/wiki/Atoms)
+
+Continuing from the previous example, the `display` Atom can instead be used to handle the `display` property:
+
+```scss
+@include module('accordion') {
+  @include component('panel') {
+    ...
+  }
+
+  @include component('title') {
+    ...
+  }
+
+  @include component('content') {
+    ...
+    @include display((($this, 'panel'), 'active'), block, none);
   }
 }
 ```
