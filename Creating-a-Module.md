@@ -254,7 +254,7 @@ In case you need to call a module multiple times with different [configurations]
 
 First let's take a base module with some configuration as an example (read the [Module Configuration](https://github.com/One-Nexus/Cell/wiki/Module-Configuration) page for more information):
 
-> [Configuraton properties which correspond to CSS properties (e.g. `font-size` and `background-color`) do not need to be hard coded into the module's source](#TODO)
+> [Configuraton properties which correspond to CSS properties (e.g. `font-size` and `background-color`) do not need to be hard coded into the module's source](https://github.com/One-Nexus/Cell/wiki/Cell-Query#2-using-configuration-opt-in)
 
 ```scss
 $config: (

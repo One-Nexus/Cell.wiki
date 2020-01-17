@@ -10,7 +10,7 @@ The first way is by passing a CQ compatible Sass map to the `$content` parameter
 
 ### 2. Using Configuration (Opt-In)
 
-CQ is ideal to store in your [module's configuration](https://github.com/One-Nexus/Cell/wiki/Module-Configuration), where Cell can read the configuration and subsequently parse any CQ as CSS. This is an opt-in feature, and can be used in conjunction with the previous `$content` method. To opt-in to this feature, the [`$outputCSSFromConfig` Global Variable](#TODO) should be set to `true`.
+CQ is ideal to store in your [module's configuration](https://github.com/One-Nexus/Cell/wiki/Module-Configuration), where Cell can read the configuration and subsequently parse any CQ as CSS. This is an opt-in feature, and can be used in conjunction with the previous `$content` method. To opt-in to this feature, the [`$outputCSSFromConfig` Global Variable](https://github.com/One-Nexus/Cell/wiki/Global-Variables#outputcssfromconfig) should be set to `true`.
 
 This feature gives you more flexibility and hence control over authoring the styles for your modules. The purpose **isn't** to simply allow you to author all of your styles as objects (like with the previous `$content` method), but is rather to [allow you to abstract configurable CSS properties from your source code](https://levelup.gitconnected.com/css-at-scale-cosmetic-vs-layout-properties-a1c8acc875d7) and keep them separate as configutation. In short, if a CSS property is prone to changing for cosmetic purposes, it can be considered "configurable" and can be kept inside the module's configuration, instead of within the module's source code.
 

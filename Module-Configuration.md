@@ -115,7 +115,9 @@ $config: (
 
 ### Style modules/components using configuration
 
-Internally Cell has a powerful utility mixin called [`get-css-from-map`](https://one-nexus.github.io/Cell/sass/#mixin-get-css-from-map). This mixin can accept a Sass map and invoke standard Cell mixins like [`modifier()`](https://github.com/One-Nexus/Cell/wiki/Modifier()), [`component()`](https://github.com/One-Nexus/Cell/wiki/Component()), [`sub-component()`](https://github.com/One-Nexus/Cell/wiki/Component()#nested-components), [`hover()`](https://github.com/One-Nexus/Cell/wiki/Pseudo-State()#hover) and [`context()`](https://github.com/One-Nexus/Cell/wiki/Context()), depending on the keys within the map.
+> [Read the Cell Query page for more information](https://github.com/One-Nexus/Cell/wiki/Cell-Query#2-using-configuration-opt-in)
+
+Internally Cell has a powerful utility mixin called [`parse-cq`](https://one-nexus.github.io/Cell/sass/#mixin-parse-cq). This mixin can accept a Sass map and invoke standard Cell mixins like [`modifier()`](https://github.com/One-Nexus/Cell/wiki/Modifier()), [`component()`](https://github.com/One-Nexus/Cell/wiki/Component()), [`sub-component()`](https://github.com/One-Nexus/Cell/wiki/Component()#nested-components), [`hover()`](https://github.com/One-Nexus/Cell/wiki/Pseudo-State()#hover) and [`context()`](https://github.com/One-Nexus/Cell/wiki/Context()), depending on the keys within the map.
 
 This mixin gets invoked internally whenever the `module()` mixin is invoked, just after the `@content` directive is called, like so:
 
@@ -125,7 +127,7 @@ This mixin gets invoked internally whenever the `module()` mixin is invoked, jus
   // The internal `content` directive of the `module()` mixin
   @content;
 
-  @include get-css-from-map($config);
+  @include parse-cq($config);
 }
 ```
 
