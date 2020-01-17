@@ -34,11 +34,11 @@ font-size: map-get-deep($theme, 'colors', 'primary');
 
 ## Style Individual Modules
 
-Thanks to the [Cell Query Draft (CQD)](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft), you can write to CSS from configuration. This means we can store CQD configuration within a theme, where it can be automatically [merged it into a module's configuration later](https://github.com/One-Nexus/Cell/wiki/Module-Configuration).
+Thanks to [Cell Query (CQ)](https://github.com/One-Nexus/Cell/wiki/Cell-Query), you can write to CSS from configuration. This means we can store CQ configuration within a theme, where it can be automatically [merged it into a module's configuration later](https://github.com/One-Nexus/Cell/wiki/Module-Configuration).
 
-> It's important to only include [cosmetic CSS properties](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft#introduction) in themes; manipulating layout properties with themes breaks theme semantics
+> It's important to only include [cosmetic CSS properties](https://github.com/One-Nexus/Cell/wiki/Cell-Query#introduction) in themes; manipulating layout properties with themes breaks theme semantics
 
-In order to do this, your theme should have a `modules` property which stores your modules' _CQD_ configuration (as well as any normal configuration for your module(s)):
+In order to do this, your theme should have a `modules` property which stores your modules' _CQ_ configuration (as well as any normal configuration for your module(s)):
 
 ###### Sass Theme
 
@@ -76,7 +76,7 @@ export default {
 }
 ```
 
-Thanks to the [Cell Query Draft (CQD)](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft), when the above theme is applied it would write the following to CSS:
+Thanks to [Cell Query (CQ)](https://github.com/One-Nexus/Cell/wiki/Cell-Query), when the above theme is applied it would write the following to CSS:
 
 ```css
 .myModule, [class*="myModule--"] {

@@ -2,7 +2,7 @@
 * [Parameters](#parameters)
 * [Nested Modules](#nested-modules)
 
-> This mixin is part of the [Cell Query Draft](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft)
+> This mixin is part of [Cell Query](https://github.com/One-Nexus/Cell/wiki/Cell-Query)
 
 ## Overview
 
@@ -87,7 +87,7 @@ $config: (
   </tr>
   <tr>
     <td><b>Description</b></td>
-    <td>[optional] pass a <a href="https://github.com/One-Nexus/Cell/wiki/Module-Configuration#style-modulescomponents-using-configuration">CQD map</a> from which to generate CSS for the module(s)</td>
+    <td>[optional] pass a <a href="https://github.com/One-Nexus/Cell/wiki/Module-Configuration#style-modulescomponents-using-configuration">CQ map</a> from which to generate CSS for the module(s)</td>
   </tr>
   <tr>
     <td><b>Default</b></td>
@@ -106,7 +106,7 @@ Instead of passing content via the module's `@content` directive, you can option
 ));
 ```
 
-> The map you pass to `$content` will be parsed as [Cell Query Draft](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft)
+> The map you pass to `$content` will be parsed as [Cell Query](https://github.com/One-Nexus/Cell/wiki/Cell-Query)
 
 ###### With Regular Content
 
@@ -123,7 +123,7 @@ Instead of passing content via the module's `@content` directive, you can option
 
 ###### With Components/Modifiers
 
-> ...as documented by the [Cell Query Draft](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft) page
+> ...as documented by the [Cell Query](https://github.com/One-Nexus/Cell/wiki/Cell-Query) page
 
 ```sass
 @include module('accordion', (

@@ -23,6 +23,8 @@ The naming convention as required by your markup/HTML when using by Cell is a va
 
 > Read the [BEM page](http://getbem.com/naming/) for more information, keeping in mind that Cell refers to Blocks as _Modules_, and Elements as _Components_
 
+The Cell Naming Convention adheres to the principles of [Cell Query](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Cell-Query#introduction). You can learn more about the theory behind the Cell Naming Convention by reading the [Cell Query Introduction](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Cell-Query#introduction).
+
 ###### Next steps...
 
 Checkout the [Creating a Module](https://github.com/One-Nexus/Cell/wiki/Creating-a-Module) page.

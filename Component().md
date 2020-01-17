@@ -4,7 +4,7 @@
 * [Add Modifiers](#add-modifiers)
 * [Style All Components](#style-all-components)
 
-> This mixin is part of the [Cell Query Draft](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft#component-mixin)
+> This mixin is part of [Cell Query](https://github.com/One-Nexus/Cell/wiki/Cell-Query#component-mixin)
 
 ## Overview
 
@@ -96,7 +96,7 @@
   </tr>
   <tr>
     <td><b>Description</b></td>
-    <td>[optional] pass a <a href="https://github.com/One-Nexus/Cell/wiki/Module-Configuration#style-modulescomponents-using-configuration">CQD map</a> from which to generate CSS for the component(s)</td>
+    <td>[optional] pass a <a href="https://github.com/One-Nexus/Cell/wiki/Module-Configuration#style-modulescomponents-using-configuration">CQ map</a> from which to generate CSS for the component(s)</td>
   </tr>
   <tr>
     <td><b>Default</b></td>
@@ -115,7 +115,7 @@ Instead of passing content via the module's `@content` directive, you can option
 ));
 ```
 
-> The map you pass to `$content` will be parsed as [Cell Query Draft](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft)
+> The map you pass to `$content` will be parsed as [Cell Query](https://github.com/One-Nexus/Cell/wiki/Cell-Query)
 
 ###### Shorthand
 

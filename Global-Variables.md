@@ -93,6 +93,21 @@ $moduleNamespace: 'CELL-';
   </tr>
 </table>
 
+## `$outputCSSFromConfig`
+
+> When enabled, module configuration will be parsed as [Cell Query](https://github.com/One-Nexus/Cell/wiki/Cell-Query)
+
+<table>
+  <tr>
+    <th>Default</th>
+    <td><code>false</code></td>
+  </tr>
+  <tr>
+    <th>Type</th>
+    <td><code>Bool</code></td>
+  </tr>
+</table>
+
 ## `$module`
 
 > WARNING: Do not manually overwrite this variable

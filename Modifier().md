@@ -2,7 +2,7 @@
 * [Parameters](#parameters)
 * [Nested Modifiers](#nested-modifiers)
 
-> This mixin is part of the [Cell Query Draft](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft#ismodifier-mixin)
+> This mixin is part of [Cell Query](https://github.com/One-Nexus/Cell/wiki/Cell-Query#ismodifier-mixin)
 
 ## Overview
 

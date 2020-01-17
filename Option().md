@@ -55,7 +55,7 @@ $config: (
 }
 ```
 
-Note that the values for the option when passed this way will be [parsed as CQD](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft), so the above output could also be achieved with:
+Note that the values for the option when passed this way will be [parsed as CQ](https://github.com/One-Nexus/Cell/wiki/Cell-Query), so the above output could also be achieved with:
 
 ```scss
 $config: (

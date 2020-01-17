@@ -1,10 +1,18 @@
 ## Introduction
 
-The Cell Query Draft (CQD) is an abstraction of Cell's mixins' behaviour in the form of plain keys and values, allowing them to be authorable in most programming languages as objects (or "maps" in Sass). 
+Cell implements [Cell Query (CQ)](https://github.com/One-Nexus/Cell/wiki/Cell-Query), which is an abstraction of Cell's mixins' behaviour in the form of plain keys and values, allowing them to be authorable in most programming languages as objects (or "maps" in Sass).
 
-This makes the CQD abstraction ideal to store in your [module's configuration](https://github.com/One-Nexus/Cell/wiki/Module-Configuration), where Cell can read the configuration and subsequently parse any CQD as CSS.
+There are two main ways to utilise CQ within Cell:
 
-This gives you more flexibility and hence control over authoring the styles for your modules. The purpose **isn't** to simply allow you to author all of your styles as objects (such as JSON), as possible as it may be, but is rather to [allow you to abstract configurable CSS properties from your source code](https://levelup.gitconnected.com/css-at-scale-cosmetic-vs-layout-properties-a1c8acc875d7) and keep them separate as configutation. In short, if a CSS property is prone to changing for cosmetic purposes, it can be considered "configurable" and can be kept inside the module's configuration, instead of within the module's source code.
+### 1. Using `$content` Parameter (Out-The-Box)
+
+The first way is by passing a CQ compatible Sass map to the `$content` parameter of either the [Module](https://github.com/One-Nexus/Cell/wiki/Module()#content) or [Component](https://github.com/One-Nexus/Cell/wiki/Component()#content) mixins. These maps will automatically be parsed as CQ.
+
+### 2. Using Configuration (Opt-In)
+
+CQ is ideal to store in your [module's configuration](https://github.com/One-Nexus/Cell/wiki/Module-Configuration), where Cell can read the configuration and subsequently parse any CQ as CSS. This is an opt-in feature, and can be used in conjunction with the previous `$content` method. To opt-in to this feature, the [`$outputCSSFromConfig` Global Variable](#TODO) should be set to `true`.
+
+This feature gives you more flexibility and hence control over authoring the styles for your modules. The purpose **isn't** to simply allow you to author all of your styles as objects (like with the previous `$content` method), but is rather to [allow you to abstract configurable CSS properties from your source code](https://levelup.gitconnected.com/css-at-scale-cosmetic-vs-layout-properties-a1c8acc875d7) and keep them separate as configutation. In short, if a CSS property is prone to changing for cosmetic purposes, it can be considered "configurable" and can be kept inside the module's configuration, instead of within the module's source code.
 
 Consider the following example of a hypothetical `header` module:
 
@@ -77,11 +85,11 @@ Distinguising between CSS properties in these terms grants the power of changing
 
 > Check out the [CSS at Scale: Cosmetic vs Layout Properties](https://levelup.gitconnected.com/css-at-scale-cosmetic-vs-layout-properties-a1c8acc875d7) article for more information on this concept
 
-Combined with the CQD API, this allows you to style your modules like a superhero.
+Combined with the CQ API, this allows you to style your modules like a superhero.
 
-## The CQD API
+## The CQ API
 
-See the following sections to learn how each Cell mixin can be represented as CQD:
+See the following sections to learn how each Cell mixin can be represented as CQ:
 
 * [Component Mixin](#component-mixin)
 * [Is/Modifier Mixin](#ismodifier-mixin)
@@ -94,7 +102,7 @@ See the following sections to learn how each Cell mixin can be represented as CQ
 
 > See the [`Component()`](https://github.com/One-Nexus/Cell/wiki/Component()) page for more information on this mixin
 
-The Component mixin is represented in CQD as:
+The Component mixin is represented in CQ as:
 
 ```js
 '{COMPONENT}': {
@@ -159,7 +167,7 @@ $config: (
 
 > See the [`Modifier()`](https://github.com/One-Nexus/Cell/wiki/Modifier()) page for more information on this mixin
 
-The Modifier mixin is represented in CQD as:
+The Modifier mixin is represented in CQ as:
 
 ```js
 'is-{MODIFIER}': {
@@ -231,12 +239,58 @@ $config: (
 
 > See the [`Context()`](https://github.com/One-Nexus/Cell/wiki/Context()) page for more information on this mixin
 
-The Context mixin can be represented in CQD in several ways depending on the desired behaviour.
+The Context mixin can be represented in CQ in several ways depending on the desired behaviour.
 
-#### Style element when it is within the specified module
+#### Style element when it is a child of the specified component
 
 ```js
-'within-{MODULE}': {
+'in-{COMPONENT}': {
+  ...
+}
+```
+
+###### Equivalent Sass
+
+```scss
+@include context(($this, #{COMPONENT})) {
+  ...
+}
+```
+
+##### Example
+
+```scss
+$config: (
+  'name': 'post',
+  'heading': (
+    'in-tile': (
+      'margin-left': 1em
+    )
+  )
+);
+
+@include module {
+  display: inline-block;
+}
+```
+
+###### CSS Output
+
+```css
+.post, [class*="post--"] {
+  display: inline-block;
+}
+
+[class*="post__"][class*="__tile"] .post__heading, 
+[class*="post__"][class*="__tile"] [class*="post__heading--"] {
+  margin-left: 1em;
+}
+```
+
+#### Style element when it is a child of the specified module
+
+```js
+'in-${MODULE}': {
   ...
 }
 ```
@@ -254,7 +308,7 @@ The Context mixin can be represented in CQD in several ways depending on the des
 ```scss
 $config: (
   'name': 'icon',
-  'within-button': (
+  'in-$button': (
     'margin-right': 1em
   )
 );
@@ -267,26 +321,28 @@ $config: (
 ###### CSS Output
 
 ```css
-.icon, 
-[class*="icon--"] {
+.icon, [class*="icon--"] {
   display: inline-block;
 }
 
 .button .icon, 
-.button [class*="icon--"] {
-  margin-right: 1em;
-}
-
+.button [class*="icon--"], 
 [class*="button--"] .icon, 
 [class*="button--"] [class*="icon--"] {
   margin-right: 1em;
 }
 ```
 
-#### Style component when parent module has specified modifier/pseudo-state
+#### Style element when parent module has specified modifier/pseudo-state
 
 ```js
-'with-{CONTEXT}': {
+'$-is-{MODIFIER}': {
+  ...
+}
+```
+
+```js
+'$:{PSEUDO-STATE}': {
   ...
 }
 ```
@@ -305,10 +361,10 @@ $config: (
 $config: (
   'name': 'myModule',
   'myComponent': (
-    'with-highlight': (
+    '$-is-highlight': (
       'background': limegreen
     ),
-    'with-:hover': (
+    '$:hover': (
       'background': dodgerblue
     )
   )
@@ -333,17 +389,14 @@ $config: (
 }
 
 .myModule:hover .myModule__myComponent, 
-.myModule:hover [class*="myModule__myComponent--"] {
-  background: dodgerblue;
-}
-
+.myModule:hover [class*="myModule__myComponent--"], 
 [class*="myModule--"]:hover .myModule__myComponent, 
 [class*="myModule--"]:hover [class*="myModule__myComponent--"] {
   background: dodgerblue;
 }
 ```
 
-#### Style component when specified parent component has specified modifier/pseudo-state
+#### Style element when specified parent component has specified modifier/pseudo-state
 
 ```js
 '{COMPONENT}-is-{CONTEXT}': {
@@ -403,11 +456,25 @@ $config: (
 }
 ```
 
+#### Nesting/Chaining Contexts (Modifiers/Pseudo-States)
+
+```js
+'and-is-{MODIFIER}': {
+  ...
+}
+```
+
+```js
+'and:{PSEUDO-STATE}': {
+  ...
+}
+```
+
 ### Sub-Component Mixin
 
 > See the [`Component()`](https://github.com/One-Nexus/Cell/wiki/Component()) page for more information on this mixin
 
-The Sub-Component mixin is represented in CQD as:
+The Sub-Component mixin is represented in CQ as:
 
 ```js
 '{COMPONENT}': {
@@ -466,7 +533,7 @@ $config: (
 
 > See the [`Pseudo-State()`](https://github.com/One-Nexus/Cell/wiki/Pseudo-State()) page for more information on this mixin
 
-The Pseudo-State mixin is represented in CQD as:
+The Pseudo-State mixin is represented in CQ as:
 
 ```js
 ':{PSEUDO-STATE}': {

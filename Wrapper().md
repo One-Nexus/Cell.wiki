@@ -7,7 +7,7 @@
 The `wrapper()` mixin allows you to wrap a module (or a collection of the same module) within a wrapper *element*. This element acts as a Cell module, and is passed a modifier corresponding to the name of the wrapped module.
 
 ```scss
-@include wrapper($namespace);
+@include wrapper($namespace, $scope);
 ```
 
 ###### Example
@@ -42,6 +42,7 @@ The `wrapper()` mixin allows you to wrap a module (or a collection of the same m
 ## Parameters
 
 * [`$namespace`](#namespace)
+* [`$scope`](#scope)
 
 ### `$namespace`
 
@@ -52,11 +53,28 @@ The `wrapper()` mixin allows you to wrap a module (or a collection of the same m
   </tr>
   <tr>
     <td><b>Description</b></td>
-    <td>[required] the namespace to use when rendering the wrapper</td>
+    <td>[required] the module name to use when rendering the wrapper</td>
   </tr>
   <tr>
     <td><b>Default</b></td>
     <td><code>'wrapper'</code></td>
+  </tr>
+</table>
+
+### `$scope`
+
+<table>
+  <tr>
+    <td><b>Type</b></td>
+    <td><code>string</code></td>
+  </tr>
+  <tr>
+    <td><b>Description</b></td>
+    <td>[required] the scope/modifier to use when rendering the wrapper</td>
+  </tr>
+  <tr>
+    <td><b>Default</b></td>
+    <td><code>$module</code></td>
   </tr>
 </table>
 

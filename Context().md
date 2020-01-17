@@ -1,7 +1,7 @@
 * [Overview](#overview)
 * [Parameters](#parameters)
 
-> This mixin is part of the [Cell Query Draft](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft#context-mixin)
+> This mixin is part of [Cell Query](https://github.com/One-Nexus/Cell/wiki/Cell-Query#context-mixin)
 
 ## Overview
 

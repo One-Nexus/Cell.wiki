@@ -3,7 +3,7 @@
 * [Creating a Cell Module](https://github.com/One-Nexus/Cell/wiki/Creating-a-Module)
 * [Module Configuration](https://github.com/One-Nexus/Cell/wiki/Module-Configuration)
 * [Theming](https://github.com/One-Nexus/Cell/wiki/Theming)
-* [Cell Query Draft (CQD)](https://github.com/One-Nexus/Cell/wiki/Cell-Query-Draft)
+* [Cell Query (CQ)](https://github.com/One-Nexus/Cell/wiki/Cell-Query)
 * [Using with JavaScript](https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration)
 * [Utility Functions](https://github.com/One-Nexus/Cell/wiki/Utilities)
 * [Atoms](https://github.com/One-Nexus/Cell/wiki/Atoms)
