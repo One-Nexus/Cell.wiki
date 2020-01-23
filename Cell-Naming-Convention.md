@@ -27,7 +27,7 @@ The Cell Naming Convention adheres to the principles of [Cell Query](https://git
 
 ## Module/Component Semantics/Gotchas
 
-Due to the way Cell generates the selectors for your Modules and Components, you must take care to ensure your Component names do not conflict with any Module names. For example, if you have a `button` Module, you should not also have a `header__button` Component. This may seem draconian, but it's actually a featural byproduct of how Cell is built as it prevents accidental semantic confusions from occuring (you as the author may know that a `header__button` Component shouldn't receive `button` styles, but to Cell and other potential developers, it could be unclear).
+Due to the way Cell generates the selectors for your Modules and Components, you must take care to ensure your Component names do not conflict with any Module names. For example, if you have a `button` Module, you should not also have a `header__button` Component. This may seem draconian, but it's actually a featural byproduct of how Cell is built as it prevents accidental semantic confusions from occuring (you as the author may intend for a `header__button` Component to not receive `button` Module styles, but to Cell and other potential developers, it could be unclear).
 
 The issue would be that the `header__button` Component may or may not receive the styles of the `button` Module (depending on whether the `header__button` Component had any Modifiers, as it would be matched by the `[class*="button--"]` part of the `button` selector). It's not clear from this case whether `header__button` should receive the `button` styles (i.e Cell is unable to determine if the author intends it), so it should be avoided.
 
