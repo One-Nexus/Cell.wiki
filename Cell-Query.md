@@ -1,6 +1,6 @@
 ## Introduction
 
-Cell implements [Cell Query (CQ)](https://github.com/One-Nexus/Cell/wiki/Cell-Query), which is an abstraction of Cell's mixins' behaviour in the form of plain keys and values, allowing them to be authorable in most programming languages as objects (or "maps" in Sass).
+Cell implements [Cell Query (CQ)](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Cell-Query), which is an abstraction of Cell's mixins' behaviour in the form of plain keys and values, allowing them to be authorable in most programming languages as objects (or "maps" in Sass).
 
 There are two main ways to utilise CQ within Cell:
 
