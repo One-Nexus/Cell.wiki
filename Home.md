@@ -5,7 +5,7 @@
 
 > Style BEM DOM elements using Sass [[View SassDocs](https://one-nexus.github.io/Cell/sass/)]
 
-<img height="80px" src="http://onenexus.io/cell/images/cell-logo.png" />
+<img src="https://edmundreed.com/projects/cell/banner.png" />
 
 * [Overview](#overview)
 * [Installation & Setup](#installation--setup)
