@@ -2,41 +2,19 @@
 
 <br />
 
-<sup>
   <ul>
     <li><a href="https://github.com/One-Nexus/Cell/wiki/Creating-a-Module">Creating a Cell Module</a></li>
-  </ul>
-</sup>
 
-<sup>
-  <ul>
     <li><a href="https://github.com/One-Nexus/Cell/wiki/Theming">Theming</a></li>
-  </ul>
-</sup>
 
-<sup>
-  <ul>
     <li><a href="https://github.com/One-Nexus/Cell/wiki/Cell-Query">Cell Query (CQ)</a></li>
-  </ul>
-</sup>
 
-<sup>
-  <ul>
     <li><a href="https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration">Using with JavaScript</a></li>
-  </ul>
-</sup>
 
-<sup>
-  <ul>
     <li><a href="https://github.com/One-Nexus/Cell/wiki/Utilities">Utility Functions</a></li>
-  </ul>
-</sup>
 
-<sup>
-  <ul>
     <li><a href="https://github.com/One-Nexus/Cell/wiki/Atoms">Atoms</a></li>
   </ul>
-</sup>
 
 ----
 
